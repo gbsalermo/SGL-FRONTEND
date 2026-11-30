@@ -10,6 +10,7 @@ import ManutencaoFormDialog from '@/modules/equipamentos/components/ManutencaoFo
 import PlanoManutencaoDialog from '@/modules/equipamentos/components/PlanoManutencaoDialog.vue'
 import PrazoChip from '@/modules/equipamentos/components/PrazoChip.vue'
 import ReagendarManutencaoDialog from '@/modules/equipamentos/components/ReagendarManutencaoDialog.vue'
+import SuspenderPlanoDialog from '@/modules/equipamentos/components/SuspenderPlanoDialog.vue'
 import ReativarPlanoDialog from '@/modules/equipamentos/components/ReativarPlanoDialog.vue'
 import { equipamentoService } from '@/modules/equipamentos/services/equipamentoService'
 import {
@@ -57,6 +58,7 @@ const reagendando = ref<ManutencaoResponse | null>(null)
 const planoFormAberto = ref(false)
 const editandoPlano = ref<PlanoManutencaoResponse | null>(null)
 const reativando = ref<PlanoManutencaoResponse | null>(null)
+const suspendendo = ref<PlanoManutencaoResponse | null>(null)
 const enviando = ref(false)
 const erroDialogo = ref('')
 const erroAcao = ref('')
@@ -156,8 +158,9 @@ const salvarPlano = (payload: PlanoManutencaoRequest) =>
     'Não foi possível salvar o plano.',
   )
 
-// Suspender não abre diálogo, então o erro aparece num alerta na seção de planos.
+// O diálogo de confirmação fecha antes da chamada, então o erro aparece num alerta na seção de planos.
 async function suspenderPlano(plano: PlanoManutencaoResponse) {
+  suspendendo.value = null
   enviando.value = true
   erroAcao.value = ''
   try {
@@ -177,6 +180,11 @@ const reativarPlano = (payload: ReativacaoPlanoRequest) =>
 const cancelar = (payload: CancelamentoManutencaoRequest) =>
   executar(() => equipamentoService.cancelarManutencao(cancelando.value!.id, payload), () => { cancelando.value = null },
     'Não foi possível cancelar a manutenção.')
+
+// Periodicidade do plano da manutenção (para o aviso do diálogo de cancelamento).
+function periodicidadeDoPlano(m: ManutencaoResponse | null) {
+  return planos.value.find((p) => p.id === m?.planoId)?.periodicidadeMeses ?? null
+}
 
 // O plano só traz a data; o prazo vem da manutenção AGENDADA correspondente na linha do tempo.
 function situacaoDaProxima(plano: PlanoManutencaoResponse) {
@@ -237,7 +245,7 @@ onMounted(carregar)
           </div>
           <div v-if="podeEscrever" class="manutencao__acoes">
             <button type="button" data-test="editar-plano" @click="abrirPlano(p)">Editar</button>
-            <button v-if="p.ativo" type="button" data-test="suspender-plano" :disabled="enviando" @click="suspenderPlano(p)">Suspender</button>
+            <button v-if="p.ativo" type="button" data-test="suspender-plano" :disabled="enviando" @click="suspendendo = p">Suspender</button>
             <button v-else type="button" data-test="reativar-plano" @click="reativando = p; erroDialogo = ''">Reativar</button>
           </div>
         </li>
@@ -351,8 +359,16 @@ onMounted(carregar)
       @fechar="concluindo = null"
       @salvar="concluir"
     />
+    <SuspenderPlanoDialog
+      :aberto="suspendendo !== null"
+      :enviando="enviando"
+      @fechar="suspendendo = null"
+      @confirmar="suspenderPlano(suspendendo!)"
+    />
     <CancelarManutencaoDialog
       :aberto="cancelando !== null"
+      :manutencao="cancelando"
+      :periodicidade-meses="periodicidadeDoPlano(cancelando)"
       :enviando="enviando"
       :erro="erroDialogo"
       @fechar="cancelando = null"

@@ -59,6 +59,11 @@
   gap: 6px;
 }
 
+.eq-dica {
+  margin: 0;
+  color: var(--sgl-text-muted);
+}
+
 .eq-erro {
   margin: 0;
   color: var(--sgl-error);
