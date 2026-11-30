@@ -12,7 +12,7 @@ import './dialogo.css'
 
 const props = defineProps<{
   aberto: boolean
-  /** A manutenção aberta que será concluída (usada para validar contra a data de abertura). */
+  /** A manutenção aberta (ou agendada) que será concluída (usada para validar contra a data de abertura). */
   manutencao: ManutencaoResponse | null
   enviando?: boolean
   erro?: string
@@ -24,6 +24,8 @@ const emit = defineEmits<{
 }>()
 
 const dataConclusao = ref(hojeIso())
+// Só para manutenção AGENDADA (que ainda não tem data de abertura). Vazio = igual à conclusão.
+const dataInicio = ref('')
 const servicoRealizado = ref('')
 const executorTipo = ref<ExecutorManutencao | ''>('')
 const empresaExecutora = ref('')
@@ -34,10 +36,14 @@ const custo = ref<number | null>(null)
 const antesDaAbertura = computed(
   () => Boolean(props.manutencao?.dataAbertura && dataConclusao.value) && dataConclusao.value < (props.manutencao?.dataAbertura ?? ''),
 )
+const agendada = computed(() => props.manutencao?.status === 'AGENDADA')
+const inicioDepoisDaConclusao = computed(
+  () => agendada.value && dataInicio.value !== '' && dataInicio.value > dataConclusao.value,
+)
 const dataFutura = computed(() => dataConclusao.value > hojeIso())
 const podeSalvar = computed(
   () => Boolean(dataConclusao.value) && servicoRealizado.value.trim() !== ''
-    && !antesDaAbertura.value && !dataFutura.value && !props.enviando,
+    && !antesDaAbertura.value && !dataFutura.value && !inicioDepoisDaConclusao.value && !props.enviando,
 )
 
 watch(
@@ -45,6 +51,7 @@ watch(
   (aberto) => {
     if (!aberto) return
     dataConclusao.value = hojeIso()
+    dataInicio.value = ''
     servicoRealizado.value = ''
     executorTipo.value = ''
     empresaExecutora.value = ''
@@ -60,6 +67,8 @@ function salvar() {
   if (!podeSalvar.value) return
   emit('salvar', {
     dataConclusao: dataConclusao.value,
+    // Só envia a data de início quando a manutenção estava agendada e a pessoa informou uma.
+    dataAbertura: agendada.value && dataInicio.value !== '' ? dataInicio.value : null,
     servicoRealizado: servicoRealizado.value.trim(),
     executorTipo: executorTipo.value || null,
     // Empresa só faz sentido para executor EXTERNO; senão vai nula (evita dado velho de campo oculto).
@@ -86,6 +95,14 @@ function salvar() {
           A data de conclusão não pode ser anterior à data de abertura.
         </small>
         <small v-if="dataFutura" class="eq-erro">A data de conclusão não pode ser futura.</small>
+        <label v-if="agendada">
+          <span>Data de início (opcional)</span>
+          <input v-model="dataInicio" type="date" :max="dataConclusao" data-test="data-inicio" />
+        </label>
+        <small v-if="agendada">Se ficar em branco, usamos a data de conclusão.</small>
+        <small v-if="inicioDepoisDaConclusao" class="eq-erro">
+          A data de início não pode ser posterior à data de conclusão.
+        </small>
         <label>
           <span>Serviço realizado *</span>
           <textarea v-model="servicoRealizado" rows="3" data-test="servico-realizado" />
