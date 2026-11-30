@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { ehGestao } from '@/modules/auth/papeis'
 import BaixaEquipamentoDialog from '@/modules/equipamentos/components/BaixaEquipamentoDialog.vue'
+import PrazoChip from '@/modules/equipamentos/components/PrazoChip.vue'
 import EquipamentoFormDialog from '@/modules/equipamentos/components/EquipamentoFormDialog.vue'
 import { equipamentoService } from '@/modules/equipamentos/services/equipamentoService'
 import {
@@ -13,6 +14,7 @@ import {
   type EquipamentoResponse,
   type SituacaoEquipamento,
 } from '@/modules/equipamentos/types/equipamento'
+import { formatarData } from '@/modules/equipamentos/utils/datas'
 import { podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { listarLaboratoriosOperacionais } from '@/modules/operacao/services/laboratoriosOperacionais'
@@ -192,7 +194,7 @@ onMounted(async () => {
       <table v-else class="equipamentos__tabela">
         <thead>
           <tr>
-            <th>Nome</th><th>Marca / modelo</th><th>Nº de série</th><th>Patrimônio</th><th>Situação</th><th />
+            <th>Nome</th><th>Marca / modelo</th><th>Nº de série</th><th>Patrimônio</th><th>Situação</th><th>Próxima manutenção</th><th />
           </tr>
         </thead>
         <tbody>
@@ -202,6 +204,12 @@ onMounted(async () => {
             <td>{{ e.numeroSerie ?? '—' }}</td>
             <td>{{ e.patrimonio ?? '—' }}</td>
             <td><span class="chip" :class="CHIP[e.situacao]">{{ ROTULO_SITUACAO[e.situacao] }}</span></td>
+            <td>
+              <template v-if="e.proximaDataPrevista">
+                {{ formatarData(e.proximaDataPrevista) }} <PrazoChip :situacao="e.situacaoPrazo" />
+              </template>
+              <template v-else>—</template>
+            </td>
             <td class="equipamentos__acoes">
               <template v-if="podeEscrever && e.situacao !== 'INATIVO'">
                 <button type="button" data-test="editar" @click="abrirEdicao(e)">Editar</button>

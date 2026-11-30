@@ -4,17 +4,30 @@ import { useRoute } from 'vue-router'
 
 import CancelarManutencaoDialog from '@/modules/equipamentos/components/CancelarManutencaoDialog.vue'
 import ConcluirManutencaoDialog from '@/modules/equipamentos/components/ConcluirManutencaoDialog.vue'
+import AgendarManutencaoDialog from '@/modules/equipamentos/components/AgendarManutencaoDialog.vue'
+import IniciarManutencaoDialog from '@/modules/equipamentos/components/IniciarManutencaoDialog.vue'
 import ManutencaoFormDialog from '@/modules/equipamentos/components/ManutencaoFormDialog.vue'
+import PlanoManutencaoDialog from '@/modules/equipamentos/components/PlanoManutencaoDialog.vue'
+import PrazoChip from '@/modules/equipamentos/components/PrazoChip.vue'
+import ReagendarManutencaoDialog from '@/modules/equipamentos/components/ReagendarManutencaoDialog.vue'
+import SuspenderPlanoDialog from '@/modules/equipamentos/components/SuspenderPlanoDialog.vue'
+import ReativarPlanoDialog from '@/modules/equipamentos/components/ReativarPlanoDialog.vue'
 import { equipamentoService } from '@/modules/equipamentos/services/equipamentoService'
 import {
   ROTULO_SITUACAO,
   ROTULO_STATUS_MANUTENCAO,
   ROTULO_TIPO_MANUTENCAO,
+  type AgendamentoManutencaoRequest,
   type CancelamentoManutencaoRequest,
   type ConclusaoManutencaoRequest,
   type EquipamentoResponse,
   type ManutencaoRequest,
+  type InicioManutencaoRequest,
   type ManutencaoResponse,
+  type PlanoManutencaoRequest,
+  type PlanoManutencaoResponse,
+  type ReagendamentoManutencaoRequest,
+  type ReativacaoPlanoRequest,
   type SituacaoEquipamento,
   type StatusManutencao,
 } from '@/modules/equipamentos/types/equipamento'
@@ -31,14 +44,24 @@ const route = useRoute()
 
 const equipamento = ref<EquipamentoResponse | null>(null)
 const manutencoes = ref<ManutencaoResponse[]>([])
+const planos = ref<PlanoManutencaoResponse[]>([])
 const carregando = ref(true)
 const erro = ref('')
 
 const novaAberta = ref(false)
 const concluindo = ref<ManutencaoResponse | null>(null)
 const cancelando = ref<ManutencaoResponse | null>(null)
+const agendandoAberto = ref(false)
+const iniciando = ref<ManutencaoResponse | null>(null)
+const reagendando = ref<ManutencaoResponse | null>(null)
+// Plano em edição; `planoFormAberto` com `editandoPlano` nulo significa "novo plano".
+const planoFormAberto = ref(false)
+const editandoPlano = ref<PlanoManutencaoResponse | null>(null)
+const reativando = ref<PlanoManutencaoResponse | null>(null)
+const suspendendo = ref<PlanoManutencaoResponse | null>(null)
 const enviando = ref(false)
 const erroDialogo = ref('')
+const erroAcao = ref('')
 
 const CHIP: Record<SituacaoEquipamento, string> = {
   EM_USO: 'chip--verde',
@@ -67,9 +90,10 @@ async function carregar() {
   carregando.value = true
   erro.value = ''
   try {
-    ;[equipamento.value, manutencoes.value] = await Promise.all([
+    ;[equipamento.value, manutencoes.value, planos.value] = await Promise.all([
       equipamentoService.buscar(props.id),
       equipamentoService.listarManutencoes(props.id),
+      equipamentoService.listarPlanos(props.id),
     ])
   } catch (e) {
     erro.value = mensagemDeErro(e, 'Não foi possível carregar o equipamento.')
@@ -106,9 +130,66 @@ const concluir = (payload: ConclusaoManutencaoRequest) =>
   executar(() => equipamentoService.concluirManutencao(concluindo.value!.id, payload), () => { concluindo.value = null },
     'Não foi possível concluir a manutenção.')
 
+const agendar = (payload: AgendamentoManutencaoRequest) =>
+  executar(() => equipamentoService.agendarManutencao(props.id, payload), () => { agendandoAberto.value = false },
+    'Não foi possível agendar a manutenção.')
+
+const iniciar = (payload: InicioManutencaoRequest) =>
+  executar(() => equipamentoService.iniciarManutencao(iniciando.value!.id, payload), () => { iniciando.value = null },
+    'Não foi possível iniciar a manutenção.')
+
+const reagendar = (payload: ReagendamentoManutencaoRequest) =>
+  executar(() => equipamentoService.reagendarManutencao(reagendando.value!.id, payload), () => { reagendando.value = null },
+    'Não foi possível reagendar a manutenção.')
+
+function abrirPlano(plano: PlanoManutencaoResponse | null) {
+  editandoPlano.value = plano
+  erroDialogo.value = ''
+  planoFormAberto.value = true
+}
+
+// Criar e editar usam o mesmo diálogo; a presença de `editandoPlano` decide qual chamada fazer.
+const salvarPlano = (payload: PlanoManutencaoRequest) =>
+  executar(
+    () => editandoPlano.value
+      ? equipamentoService.atualizarPlano(editandoPlano.value.id, payload)
+      : equipamentoService.criarPlano(props.id, payload),
+    () => { planoFormAberto.value = false },
+    'Não foi possível salvar o plano.',
+  )
+
+// O diálogo de confirmação fecha antes da chamada, então o erro aparece num alerta na seção de planos.
+async function suspenderPlano(plano: PlanoManutencaoResponse) {
+  suspendendo.value = null
+  enviando.value = true
+  erroAcao.value = ''
+  try {
+    await equipamentoService.desativarPlano(plano.id)
+    await carregar()
+  } catch (e) {
+    erroAcao.value = mensagemDeErro(e, 'Não foi possível suspender o plano.')
+  } finally {
+    enviando.value = false
+  }
+}
+
+const reativarPlano = (payload: ReativacaoPlanoRequest) =>
+  executar(() => equipamentoService.reativarPlano(reativando.value!.id, payload), () => { reativando.value = null },
+    'Não foi possível reativar o plano.')
+
 const cancelar = (payload: CancelamentoManutencaoRequest) =>
   executar(() => equipamentoService.cancelarManutencao(cancelando.value!.id, payload), () => { cancelando.value = null },
     'Não foi possível cancelar a manutenção.')
+
+// Periodicidade do plano da manutenção (para o aviso do diálogo de cancelamento).
+function periodicidadeDoPlano(m: ManutencaoResponse | null) {
+  return planos.value.find((p) => p.id === m?.planoId)?.periodicidadeMeses ?? null
+}
+
+// O plano só traz a data; o prazo vem da manutenção AGENDADA correspondente na linha do tempo.
+function situacaoDaProxima(plano: PlanoManutencaoResponse) {
+  return manutencoes.value.find((m) => m.planoId === plano.id && m.status === 'AGENDADA')?.situacaoPrazo ?? null
+}
 
 onMounted(carregar)
 </script>
@@ -140,10 +221,46 @@ onMounted(carregar)
       </dl>
 
       <div class="detalhe__titulo-secao">
-        <h2>Manutenções</h2>
-        <button v-if="podeEscrever" type="button" class="btn-primario" data-test="registrar-manutencao" @click="abrirNova">
-          Registrar manutenção
+        <h2>Planos de manutenção</h2>
+        <button v-if="podeEscrever" type="button" class="btn-primario" data-test="novo-plano" @click="abrirPlano(null)">
+          Novo plano
         </button>
+      </div>
+      <p v-if="erroAcao" class="detalhe__erro" role="alert">{{ erroAcao }}</p>
+
+      <p v-if="planos.length === 0" class="detalhe__vazio" data-test="sem-planos">
+        Nenhum plano de manutenção. Cadastre um para que o sistema agende as próximas manutenções.
+      </p>
+      <ul v-else class="planos">
+        <li v-for="p in planos" :key="p.id" class="plano" :class="{ 'plano--inativo': !p.ativo }" data-test="plano">
+          <div>
+            <strong>{{ ROTULO_TIPO_MANUTENCAO[p.tipo] }}</strong>
+            <span v-if="!p.ativo" class="manutencao__status">Suspenso</span>
+            <p>A cada {{ p.periodicidadeMeses }} meses · Aviso {{ p.antecedenciaAvisoDias }} dias antes</p>
+            <p v-if="p.descricao">{{ p.descricao }}</p>
+            <p v-if="p.ativo && p.proximaDataPrevista">
+              Próxima: {{ formatarData(p.proximaDataPrevista) }}
+              <PrazoChip :situacao="situacaoDaProxima(p)" />
+            </p>
+          </div>
+          <div v-if="podeEscrever" class="manutencao__acoes">
+            <button type="button" data-test="editar-plano" @click="abrirPlano(p)">Editar</button>
+            <button v-if="p.ativo" type="button" data-test="suspender-plano" :disabled="enviando" @click="suspendendo = p">Suspender</button>
+            <button v-else type="button" data-test="reativar-plano" @click="reativando = p; erroDialogo = ''">Reativar</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="detalhe__titulo-secao">
+        <h2>Manutenções</h2>
+        <div v-if="podeEscrever" class="manutencao__acoes">
+          <button type="button" data-test="agendar-manutencao" @click="agendandoAberto = true; erroDialogo = ''">
+            Agendar manutenção
+          </button>
+          <button type="button" class="btn-primario" data-test="registrar-manutencao" @click="abrirNova">
+            Registrar manutenção
+          </button>
+        </div>
       </div>
 
       <p v-if="manutencoes.length === 0" class="detalhe__vazio">Nenhuma manutenção registrada.</p>
@@ -159,8 +276,14 @@ onMounted(carregar)
           <div class="manutencao">
             <strong>{{ ROTULO_TIPO_MANUTENCAO[m.tipo] }}</strong>
             <span class="manutencao__status">{{ ROTULO_STATUS_MANUTENCAO[m.status] }}</span>
-            <p>
+            <p v-if="m.status === 'AGENDADA'">
+              Prevista para {{ formatarData(m.dataPrevista) }}
+              <PrazoChip :situacao="m.situacaoPrazo" />
+              <span v-if="m.planoId" class="manutencao__status">Plano</span>
+            </p>
+            <p v-else>
               Abertura: {{ formatarData(m.dataAbertura) }}
+              <PrazoChip v-if="m.status === 'ABERTA' && m.dataPrevista" :situacao="m.situacaoPrazo" />
               <template v-if="m.dataConclusao"> · Conclusão: {{ formatarData(m.dataConclusao) }}</template>
             </p>
             <p v-if="m.equipamentoParado">
@@ -170,7 +293,13 @@ onMounted(carregar)
             <p v-if="m.servicoRealizado">Serviço: {{ m.servicoRealizado }}</p>
             <p v-if="m.custo !== null">Custo: {{ formatarCusto(m.custo) }}</p>
             <p v-if="m.motivoCancelamento">Motivo do cancelamento: {{ m.motivoCancelamento }}</p>
-            <div v-if="podeEscrever && m.status === 'ABERTA'" class="manutencao__acoes">
+            <div v-if="podeEscrever && m.status === 'AGENDADA'" class="manutencao__acoes">
+              <button type="button" data-test="iniciar" @click="iniciando = m; erroDialogo = ''">Iniciar</button>
+              <button type="button" data-test="concluir" @click="concluindo = m; erroDialogo = ''">Concluir</button>
+              <button type="button" data-test="reagendar" @click="reagendando = m; erroDialogo = ''">Reagendar</button>
+              <button type="button" data-test="cancelar-manutencao" @click="cancelando = m; erroDialogo = ''">Cancelar</button>
+            </div>
+            <div v-else-if="podeEscrever && m.status === 'ABERTA'" class="manutencao__acoes">
               <button type="button" data-test="concluir" @click="concluindo = m; erroDialogo = ''">Concluir</button>
               <button type="button" data-test="cancelar-manutencao" @click="cancelando = m; erroDialogo = ''">Cancelar</button>
             </div>
@@ -186,6 +315,42 @@ onMounted(carregar)
       @fechar="novaAberta = false"
       @salvar="registrar"
     />
+    <AgendarManutencaoDialog
+      :aberto="agendandoAberto"
+      :enviando="enviando"
+      :erro="erroDialogo"
+      @fechar="agendandoAberto = false"
+      @salvar="agendar"
+    />
+    <IniciarManutencaoDialog
+      :aberto="iniciando !== null"
+      :enviando="enviando"
+      :erro="erroDialogo"
+      @fechar="iniciando = null"
+      @salvar="iniciar"
+    />
+    <ReagendarManutencaoDialog
+      :aberto="reagendando !== null"
+      :enviando="enviando"
+      :erro="erroDialogo"
+      @fechar="reagendando = null"
+      @salvar="reagendar"
+    />
+    <PlanoManutencaoDialog
+      :aberto="planoFormAberto"
+      :plano="editandoPlano"
+      :enviando="enviando"
+      :erro="erroDialogo"
+      @fechar="planoFormAberto = false"
+      @salvar="salvarPlano"
+    />
+    <ReativarPlanoDialog
+      :aberto="reativando !== null"
+      :enviando="enviando"
+      :erro="erroDialogo"
+      @fechar="reativando = null"
+      @salvar="reativarPlano"
+    />
     <ConcluirManutencaoDialog
       :aberto="concluindo !== null"
       :manutencao="concluindo"
@@ -194,8 +359,16 @@ onMounted(carregar)
       @fechar="concluindo = null"
       @salvar="concluir"
     />
+    <SuspenderPlanoDialog
+      :aberto="suspendendo !== null"
+      :enviando="enviando"
+      @fechar="suspendendo = null"
+      @confirmar="suspenderPlano(suspendendo!)"
+    />
     <CancelarManutencaoDialog
       :aberto="cancelando !== null"
+      :manutencao="cancelando"
+      :periodicidade-meses="periodicidadeDoPlano(cancelando)"
       :enviando="enviando"
       :erro="erroDialogo"
       @fechar="cancelando = null"
@@ -217,6 +390,10 @@ onMounted(carregar)
 .detalhe__titulo-secao { display: flex; align-items: center; justify-content: space-between; }
 .detalhe__titulo-secao h2 { margin: 0; }
 .detalhe__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }
+.planos { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.plano { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 12px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); color: var(--sgl-text); }
+.plano p { margin: 2px 0; font-size: 14px; }
+.plano--inativo { opacity: 0.7; }
 .manutencao p { margin: 2px 0; font-size: 14px; }
 .manutencao__status { margin-left: 8px; font-size: 12px; color: var(--sgl-text-muted); }
 .manutencao__acoes { display: flex; gap: 8px; margin-top: 6px; }
