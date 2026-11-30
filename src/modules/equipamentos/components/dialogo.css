@@ -1,0 +1,91 @@
+/* Cores vêm dos tokens (src/styles/tokens.css) para funcionar nos temas claro e escuro. */
+/* Estilo compartilhado pelos diálogos de equipamentos (importado em cada componente). */
+.eq-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgb(15 23 42 / 45%);
+}
+
+.eq-card {
+  width: min(560px, 94vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 20px 24px;
+  border-radius: 11px;
+  background: var(--sgl-surface-elevated);
+  color: var(--sgl-text);
+}
+
+.eq-card h2 {
+  margin: 0 0 12px;
+}
+
+.eq-form {
+  display: grid;
+  gap: 12px;
+}
+
+.eq-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.eq-form input[type='date'],
+.eq-form input[type='text'],
+.eq-form input[type='number'],
+.eq-form select,
+.eq-form textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--sgl-border-strong);
+  border-radius: 8px;
+  background: var(--sgl-surface);
+  color: var(--sgl-text);
+  font: inherit;
+}
+
+.eq-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.eq-check {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.eq-erro {
+  margin: 0;
+  color: var(--sgl-error);
+}
+
+.eq-form footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.eq-form footer button {
+  padding: 8px 16px;
+  border: 1px solid var(--sgl-border-strong);
+  border-radius: 8px;
+  background: var(--sgl-surface-elevated);
+  color: var(--sgl-text);
+  cursor: pointer;
+}
+
+.eq-form footer button[data-test='salvar'] {
+  border-color: var(--sgl-action-primary-border, var(--sgl-primary));
+  background: var(--sgl-action-primary, var(--sgl-primary));
+  color: #fff;
+}
+
+.eq-form footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

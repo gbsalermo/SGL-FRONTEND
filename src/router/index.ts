@@ -108,6 +108,19 @@ export const router = createRouter({
           meta: { exigeResponsavelOuAdmin: true },
         },
         {
+          path: 'meus-laboratorios/equipamentos',
+          name: 'solicitante-equipamentos',
+          component: () => import('@/modules/equipamentos/views/EquipamentosView.vue'),
+          meta: { exigeResponsavelOuAdmin: true },
+        },
+        {
+          path: 'meus-laboratorios/equipamentos/:id',
+          name: 'solicitante-equipamento-detalhe',
+          component: () => import('@/modules/equipamentos/views/EquipamentoDetalheView.vue'),
+          props: true,
+          meta: { exigeResponsavelOuAdmin: true },
+        },
+        {
           path: 'meus-pedidos',
           name: 'meus-pedidos',
           component: () => import('@/modules/pedidos/views/solicitante/MeusPedidosView.vue'),
@@ -237,6 +250,17 @@ export const router = createRouter({
           name: 'gestao-vinculos-cadastros',
           component: () => import('@/modules/admin/views/VinculosOperacionaisGestaoView.vue'),
           meta: { requiresSession: true, papeis: PAPEIS_ADMIN },
+        },
+        {
+          path: 'equipamentos',
+          name: 'gestao-equipamentos',
+          component: () => import('@/modules/equipamentos/views/EquipamentosView.vue'),
+        },
+        {
+          path: 'equipamentos/:id',
+          name: 'gestao-equipamento-detalhe',
+          component: () => import('@/modules/equipamentos/views/EquipamentoDetalheView.vue'),
+          props: true,
         },
         {
           // Same screen as /meu-laboratorio, inside the gestão layout (a GESTOR or admin who is responsável).
