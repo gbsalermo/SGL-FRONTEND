@@ -2,10 +2,17 @@ import type {
   BaixaEquipamentoRequest,
   CancelamentoManutencaoRequest,
   ConclusaoManutencaoRequest,
+  AgendamentoManutencaoRequest,
   EquipamentoRequest,
   EquipamentoResponse,
   ManutencaoRequest,
+  InicioManutencaoRequest,
   ManutencaoResponse,
+  PainelManutencoes,
+  PlanoManutencaoRequest,
+  PlanoManutencaoResponse,
+  ReagendamentoManutencaoRequest,
+  ReativacaoPlanoRequest,
 } from '@/modules/equipamentos/types/equipamento'
 import { http } from '@/services/http'
 
@@ -62,6 +69,56 @@ export const equipamentoService = {
 
   async cancelarManutencao(id: string, payload: CancelamentoManutencaoRequest) {
     const { data } = await http.post<ManutencaoResponse>(`/v1/manutencoes-equipamento/${id}/cancelamento`, payload)
+    return data
+  },
+
+  // ----- Planos de manutenção periódica -----
+  async listarPlanos(equipamentoId: string) {
+    const { data } = await http.get<PlanoManutencaoResponse[]>(`/v1/equipamentos/${equipamentoId}/planos-manutencao`)
+    return data
+  },
+
+  async criarPlano(equipamentoId: string, payload: PlanoManutencaoRequest) {
+    const { data } = await http.post<PlanoManutencaoResponse>(`/v1/equipamentos/${equipamentoId}/planos-manutencao`, payload)
+    return data
+  },
+
+  async atualizarPlano(id: string, payload: PlanoManutencaoRequest) {
+    const { data } = await http.put<PlanoManutencaoResponse>(`/v1/planos-manutencao/${id}`, payload)
+    return data
+  },
+
+  async desativarPlano(id: string) {
+    const { data } = await http.post<PlanoManutencaoResponse>(`/v1/planos-manutencao/${id}/desativacao`)
+    return data
+  },
+
+  async reativarPlano(id: string, payload: ReativacaoPlanoRequest) {
+    const { data } = await http.post<PlanoManutencaoResponse>(`/v1/planos-manutencao/${id}/reativacao`, payload)
+    return data
+  },
+
+  // ----- Agenda de manutenções -----
+  async agendarManutencao(equipamentoId: string, payload: AgendamentoManutencaoRequest) {
+    const { data } = await http.post<ManutencaoResponse>(`/v1/equipamentos/${equipamentoId}/agendamentos`, payload)
+    return data
+  },
+
+  async iniciarManutencao(id: string, payload: InicioManutencaoRequest) {
+    const { data } = await http.post<ManutencaoResponse>(`/v1/manutencoes-equipamento/${id}/inicio`, payload)
+    return data
+  },
+
+  async reagendarManutencao(id: string, payload: ReagendamentoManutencaoRequest) {
+    const { data } = await http.post<ManutencaoResponse>(`/v1/manutencoes-equipamento/${id}/reagendamento`, payload)
+    return data
+  },
+
+  // Sem laboratorioId, a API devolve o painel de todos os laboratórios que o usuário enxerga.
+  async painelManutencoes(laboratorioId?: string) {
+    const { data } = await http.get<PainelManutencoes>('/v1/manutencoes-equipamento/painel', {
+      params: laboratorioId ? { laboratorioId } : undefined,
+    })
     return data
   },
 }

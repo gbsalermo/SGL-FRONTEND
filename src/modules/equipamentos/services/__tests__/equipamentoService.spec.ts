@@ -42,3 +42,76 @@ describe('equipamentoService', () => {
     expect(fake.requests[1].url).toBe('/v1/equipamentos/eq-1/baixa')
   })
 })
+
+describe('equipamentoService - planos, agenda e painel', () => {
+  const adapterOriginal = http.defaults.adapter
+  beforeEach(() => localStorage.clear())
+  afterEach(() => { http.defaults.adapter = adapterOriginal })
+
+  it('criarPlano faz POST aninhado no equipamento com o corpo', async () => {
+    const fake = fakeAdapter(() => ({ status: 201, data: { id: 'p-1' } }))
+    http.defaults.adapter = fake.adapter
+    const corpo = { tipo: 'CALIBRACAO' as const, periodicidadeMeses: 12, primeiraDataPrevista: '2026-12-15' }
+
+    await equipamentoService.criarPlano('eq-1', corpo)
+
+    expect(fake.requests[0].method).toBe('post')
+    expect(fake.requests[0].url).toBe('/v1/equipamentos/eq-1/planos-manutencao')
+    expect(JSON.parse(fake.requests[0].data)).toEqual(corpo)
+  })
+
+  it('listarPlanos, atualizarPlano, desativarPlano e reativarPlano usam as rotas certas', async () => {
+    const fake = fakeAdapter(() => ({ status: 200, data: {} }))
+    http.defaults.adapter = fake.adapter
+
+    await equipamentoService.listarPlanos('eq-1')
+    await equipamentoService.atualizarPlano('p-1', { tipo: 'PREVENTIVA', periodicidadeMeses: 6 })
+    await equipamentoService.desativarPlano('p-1')
+    await equipamentoService.reativarPlano('p-1', { proximaDataPrevista: '2027-01-10' })
+
+    expect(fake.requests.map(r => [r.method, r.url])).toEqual([
+      ['get', '/v1/equipamentos/eq-1/planos-manutencao'],
+      ['put', '/v1/planos-manutencao/p-1'],
+      ['post', '/v1/planos-manutencao/p-1/desativacao'],
+      ['post', '/v1/planos-manutencao/p-1/reativacao'],
+    ])
+    expect(JSON.parse(fake.requests[3].data)).toEqual({ proximaDataPrevista: '2027-01-10' })
+  })
+
+  it('iniciarManutencao faz POST em /inicio com o corpo', async () => {
+    const fake = fakeAdapter(() => ({ status: 200, data: { id: 'm-1' } }))
+    http.defaults.adapter = fake.adapter
+    const corpo = { dataAbertura: '2026-11-30', equipamentoParado: true }
+
+    await equipamentoService.iniciarManutencao('m-1', corpo)
+
+    expect(fake.requests[0].method).toBe('post')
+    expect(fake.requests[0].url).toBe('/v1/manutencoes-equipamento/m-1/inicio')
+    expect(JSON.parse(fake.requests[0].data)).toEqual(corpo)
+  })
+
+  it('agendarManutencao e reagendarManutencao usam as rotas certas', async () => {
+    const fake = fakeAdapter(() => ({ status: 200, data: {} }))
+    http.defaults.adapter = fake.adapter
+
+    await equipamentoService.agendarManutencao('eq-1', { tipo: 'PREVENTIVA', dataPrevista: '2027-03-01' })
+    await equipamentoService.reagendarManutencao('m-1', { dataPrevista: '2027-04-01' })
+
+    expect(fake.requests[0].url).toBe('/v1/equipamentos/eq-1/agendamentos')
+    expect(fake.requests[1].url).toBe('/v1/manutencoes-equipamento/m-1/reagendamento')
+    expect(fake.requests.every(r => r.method === 'post')).toBe(true)
+  })
+
+  it('painelManutencoes envia laboratorioId só quando informado', async () => {
+    const fake = fakeAdapter(() => ({ status: 200, data: { atrasadas: [], proximas: [] } }))
+    http.defaults.adapter = fake.adapter
+
+    await equipamentoService.painelManutencoes('lab-1')
+    await equipamentoService.painelManutencoes()
+
+    expect(fake.requests[0].method).toBe('get')
+    expect(fake.requests[0].url).toBe('/v1/manutencoes-equipamento/painel')
+    expect(fake.requests[0].params).toEqual({ laboratorioId: 'lab-1' })
+    expect(fake.requests[1].params?.laboratorioId).toBeUndefined()
+  })
+})

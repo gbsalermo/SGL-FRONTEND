@@ -4,9 +4,10 @@
 
 export type SituacaoEquipamento = 'EM_USO' | 'EM_MANUTENCAO' | 'INATIVO'
 export type TipoManutencao = 'PREVENTIVA' | 'CORRETIVA' | 'CALIBRACAO' | 'VERIFICACAO'
-// AGENDADA já existe no enum da API, mas a fase 1 ainda não a utiliza.
 export type StatusManutencao = 'AGENDADA' | 'ABERTA' | 'CONCLUIDA' | 'CANCELADA'
 export type ExecutorManutencao = 'INTERNO' | 'EXTERNO'
+// Situação do prazo de uma manutenção pendente (calculada pela API; "hoje" é o de São Paulo).
+export type SituacaoPrazo = 'NO_PRAZO' | 'PROXIMA' | 'ATRASADA'
 
 /** Corpo de POST/PUT /v1/equipamentos. */
 export interface EquipamentoRequest {
@@ -34,6 +35,9 @@ export interface EquipamentoResponse {
   observacao: string | null
   dataBaixa: string | null
   motivoBaixa: string | null
+  // Nulos nas respostas de criar/atualizar/baixar (só a listagem e a busca calculam o prazo).
+  proximaDataPrevista: string | null
+  situacaoPrazo: SituacaoPrazo | null
 }
 
 /** Corpo de POST /v1/equipamentos/{id}/baixa. */
@@ -80,11 +84,17 @@ export interface ManutencaoResponse {
   atualizadoEm: string
   /** Só existe quando o equipamento parou e a manutenção já foi concluída. */
   diasParado: number | null
+  /** Plano periódico que originou a manutenção; nulo nas avulsas. */
+  planoId: string | null
+  /** Só existe em manutenções pendentes (agendada/aberta). */
+  situacaoPrazo: SituacaoPrazo | null
 }
 
 /** Corpo de POST /v1/manutencoes-equipamento/{id}/conclusao. */
 export interface ConclusaoManutencaoRequest {
   dataConclusao: string
+  /** Só vale ao concluir uma AGENDADA; se omitida, a API usa a dataConclusao. */
+  dataAbertura?: string | null
   servicoRealizado: string
   executorTipo?: ExecutorManutencao | null
   empresaExecutora?: string | null
@@ -96,6 +106,73 @@ export interface ConclusaoManutencaoRequest {
 /** Corpo de POST /v1/manutencoes-equipamento/{id}/cancelamento. */
 export interface CancelamentoManutencaoRequest {
   motivo: string
+}
+
+/** Corpo de POST/PUT de plano de manutenção periódica. */
+export interface PlanoManutencaoRequest {
+  /** Corretiva não é aceita em plano; o tipo não muda depois de criado. */
+  tipo: TipoManutencao
+  periodicidadeMeses: number
+  /** Vazio = 30 dias. */
+  antecedenciaAvisoDias?: number | null
+  descricao?: string | null
+  /** Obrigatória só na criação. */
+  primeiraDataPrevista?: string | null
+}
+
+export interface PlanoManutencaoResponse {
+  id: string
+  equipamentoId: string
+  tipo: TipoManutencao
+  periodicidadeMeses: number
+  antecedenciaAvisoDias: number
+  descricao: string | null
+  ativo: boolean
+  /** Data da manutenção AGENDADA do plano; nulo se não houver. */
+  proximaDataPrevista: string | null
+}
+
+/** Corpo de POST /v1/planos-manutencao/{id}/reativacao. */
+export interface ReativacaoPlanoRequest {
+  proximaDataPrevista: string
+}
+
+/** Corpo de POST /v1/equipamentos/{id}/agendamentos (manutenção avulsa). */
+export interface AgendamentoManutencaoRequest {
+  tipo: TipoManutencao
+  dataPrevista: string
+  descricaoProblema?: string | null
+}
+
+/** Corpo de POST /v1/manutencoes-equipamento/{id}/inicio. */
+export interface InicioManutencaoRequest {
+  dataAbertura: string
+  equipamentoParado: boolean
+  descricaoProblema?: string | null
+}
+
+/** Corpo de POST /v1/manutencoes-equipamento/{id}/reagendamento. */
+export interface ReagendamentoManutencaoRequest {
+  dataPrevista: string
+}
+
+/** Uma manutenção pendente exibida no painel. */
+export interface ItemPainelManutencao {
+  manutencaoId: string
+  equipamentoId: string
+  equipamentoNome: string
+  laboratorioId: string
+  laboratorioNome: string
+  tipo: TipoManutencao
+  status: StatusManutencao
+  dataPrevista: string
+  /** Dias entre hoje e a data prevista; negativo significa atraso. */
+  dias: number
+}
+
+export interface PainelManutencoes {
+  atrasadas: ItemPainelManutencao[]
+  proximas: ItemPainelManutencao[]
 }
 
 // Rótulos em português para exibir na tela.
@@ -117,4 +194,10 @@ export const ROTULO_STATUS_MANUTENCAO: Record<StatusManutencao, string> = {
   ABERTA: 'Aberta',
   CONCLUIDA: 'Concluída',
   CANCELADA: 'Cancelada',
+}
+
+export const ROTULO_SITUACAO_PRAZO: Record<SituacaoPrazo, string> = {
+  NO_PRAZO: 'No prazo',
+  PROXIMA: 'Próxima',
+  ATRASADA: 'Atrasada',
 }
