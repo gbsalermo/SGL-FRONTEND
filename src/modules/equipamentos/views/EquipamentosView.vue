@@ -237,20 +237,24 @@ onMounted(async () => {
 .equipamentos { display: flex; flex-direction: column; gap: 16px; }
 .equipamentos__cabecalho { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
 .equipamentos__cabecalho h1 { margin: 0 0 4px; }
-.equipamentos__cabecalho p { margin: 0; color: #64748b; }
+.equipamentos__cabecalho p { margin: 0; color: var(--sgl-text-muted); }
 .equipamentos__campo { display: grid; gap: 4px; font-size: 13px; }
-.equipamentos__campo select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+.equipamentos__campo select { padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
 .equipamentos__barra { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .equipamentos__check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.equipamentos__erro { color: #b42318; }
-.equipamentos__vazio { padding: 24px; border: 1px dashed #cbd5e1; border-radius: 10px; text-align: center; color: #64748b; }
-.equipamentos__tabela { width: 100%; border-collapse: collapse; background: #fff; }
-.equipamentos__tabela th, .equipamentos__tabela td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+.equipamentos__erro { color: var(--sgl-error); }
+.equipamentos__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }
+.equipamentos__tabela { width: 100%; border-collapse: collapse; background: var(--sgl-surface); color: var(--sgl-text); }
+.equipamentos__tabela th, .equipamentos__tabela td { padding: 10px 12px; border-bottom: 1px solid var(--sgl-border); text-align: left; font-size: 14px; }
 .equipamentos__acoes { display: flex; gap: 8px; justify-content: flex-end; }
-.equipamentos__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
-.btn-primario { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.equipamentos__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); cursor: pointer; }
+.btn-primario { border-color: var(--sgl-action-primary-border, var(--sgl-primary)); background: var(--sgl-action-primary, var(--sgl-primary)); color: #fff; }
 .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .chip--verde { background: #dcfce7; color: #166534; }
 .chip--laranja { background: #ffedd5; color: #9a3412; }
 .chip--cinza { background: #e2e8f0; color: #475569; }
+/* Tema escuro: chips com fundo sutil e texto claro (tokens do tema). */
+:root[data-theme='dark'] .chip--verde { background: var(--sgl-green-soft); color: var(--sgl-green); }
+:root[data-theme='dark'] .chip--laranja { background: #4a2a0e; color: var(--sgl-warning); }
+:root[data-theme='dark'] .chip--cinza { background: var(--sgl-neutral-soft); color: var(--sgl-neutral-strong); }
 </style>

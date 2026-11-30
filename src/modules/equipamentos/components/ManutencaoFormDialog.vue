@@ -85,10 +85,12 @@ function salvar() {
     descricaoProblema: opcional(descricaoProblema.value),
     servicoRealizado: jaConcluida.value ? servicoRealizado.value.trim() : null,
     executorTipo: executorTipo.value || null,
-    empresaExecutora: opcional(empresaExecutora.value),
+    // Empresa só faz sentido para executor EXTERNO; senão vai nula (evita dado velho de campo oculto).
+    empresaExecutora: executorTipo.value === 'EXTERNO' ? opcional(empresaExecutora.value) : null,
     tecnico: opcional(tecnico.value),
     numeroOsNf: opcional(numeroOsNf.value),
-    custo: custo.value ?? null,
+    // 0 é custo válido; qualquer coisa que não seja número (null, string vazia) vira null.
+    custo: typeof custo.value === 'number' ? custo.value : null,
   })
 }
 </script>

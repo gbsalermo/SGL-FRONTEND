@@ -207,23 +207,27 @@ onMounted(carregar)
 <style scoped>
 .detalhe { display: flex; flex-direction: column; gap: 16px; }
 .detalhe__voltar { font-size: 14px; }
-.detalhe__erro { color: #b42318; }
+.detalhe__erro { color: var(--sgl-error); }
 .detalhe__cabecalho { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .detalhe__cabecalho h1 { margin: 0 0 4px; }
-.detalhe__cabecalho p { margin: 0; color: #64748b; }
+.detalhe__cabecalho p { margin: 0; color: var(--sgl-text-muted); }
 .detalhe__ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0; }
-.detalhe__ficha dt { font-size: 12px; color: #64748b; }
+.detalhe__ficha dt { font-size: 12px; color: var(--sgl-text-muted); }
 .detalhe__ficha dd { margin: 0; }
 .detalhe__titulo-secao { display: flex; align-items: center; justify-content: space-between; }
 .detalhe__titulo-secao h2 { margin: 0; }
-.detalhe__vazio { padding: 24px; border: 1px dashed #cbd5e1; border-radius: 10px; text-align: center; color: #64748b; }
+.detalhe__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }
 .manutencao p { margin: 2px 0; font-size: 14px; }
-.manutencao__status { margin-left: 8px; font-size: 12px; color: #64748b; }
+.manutencao__status { margin-left: 8px; font-size: 12px; color: var(--sgl-text-muted); }
 .manutencao__acoes { display: flex; gap: 8px; margin-top: 6px; }
-.manutencao__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
-.btn-primario { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+.manutencao__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); cursor: pointer; }
+.btn-primario { border-color: var(--sgl-action-primary-border, var(--sgl-primary)); background: var(--sgl-action-primary, var(--sgl-primary)); color: #fff; }
 .chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .chip--verde { background: #dcfce7; color: #166534; }
 .chip--laranja { background: #ffedd5; color: #9a3412; }
 .chip--cinza { background: #e2e8f0; color: #475569; }
+/* Tema escuro: chips com fundo sutil e texto claro (tokens do tema). */
+:root[data-theme='dark'] .chip--verde { background: var(--sgl-green-soft); color: var(--sgl-green); }
+:root[data-theme='dark'] .chip--laranja { background: #4a2a0e; color: var(--sgl-warning); }
+:root[data-theme='dark'] .chip--cinza { background: var(--sgl-neutral-soft); color: var(--sgl-neutral-strong); }
 </style>

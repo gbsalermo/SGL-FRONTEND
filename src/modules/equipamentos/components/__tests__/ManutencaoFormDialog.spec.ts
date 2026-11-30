@@ -41,4 +41,28 @@ describe('ManutencaoFormDialog', () => {
     expect(emitido).toHaveLength(1)
     expect(emitido![0][0]).toMatchObject({ tipo: 'CORRETIVA', dataAbertura: '2026-11-01', dataConclusao: null })
   })
+
+  it('enviaEmpresaNulaQuandoExecutorNaoEExterno', async () => {
+    const wrapper = montar()
+    await wrapper.get('[data-test="data-abertura"]').setValue('2026-11-01')
+    await wrapper.get('[data-test="executor"]').setValue('EXTERNO')
+    await wrapper.get('[data-test="empresa"]').setValue('Oficina X')
+    // Troca para INTERNO: o campo some, mas o valor digitado ficou na memória.
+    await wrapper.get('[data-test="executor"]').setValue('INTERNO')
+    await wrapper.get('[data-test="salvar"]').trigger('click')
+
+    expect(wrapper.emitted('salvar')![0][0]).toMatchObject({ executorTipo: 'INTERNO', empresaExecutora: null })
+  })
+
+  it('mantemCustoZeroENormalizaVazioParaNulo', async () => {
+    const wrapper = montar()
+    await wrapper.get('[data-test="data-abertura"]').setValue('2026-11-01')
+    await wrapper.get('[data-test="custo"]').setValue('0')
+    await wrapper.get('[data-test="salvar"]').trigger('click')
+    expect(wrapper.emitted('salvar')![0][0]).toMatchObject({ custo: 0 })
+
+    await wrapper.get('[data-test="custo"]').setValue('')
+    await wrapper.get('[data-test="salvar"]').trigger('click')
+    expect(wrapper.emitted('salvar')![1][0]).toMatchObject({ custo: null })
+  })
 })
