@@ -682,6 +682,13 @@ onBeforeUnmount(() => {
           <span v-show="!recolhida">Resíduos</span>
         </router-link>
 
+        <router-link to="/equipamentos" title="Equipamentos">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z" />
+          </svg>
+          <span v-show="!recolhida">Equipamentos</span>
+        </router-link>
+
         <p v-show="!recolhida" class="gestao-nav__group">SOLICITAÇÕES</p>
         <router-link to="/residuos/informar" title="Informar resíduo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10v8m4-8v8M8 6l1-2h6l1 2M6 6l1 15h10l1-15"/></svg>
