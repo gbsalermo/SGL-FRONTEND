@@ -21,6 +21,9 @@ vi.mock('@/modules/residuos/services/residuoService', () => ({
 vi.mock('@/modules/movimentacoes/services/movimentacaoService', () => ({
   movimentacaoService: { listarTodos: vi.fn().mockResolvedValue([]) },
 }))
+vi.mock('@/modules/equipamentos/services/equipamentoService', () => ({
+  equipamentoService: { painelManutencoes: vi.fn().mockResolvedValue({ atrasadas: [], proximas: [] }) },
+}))
 vi.mock('@/modules/admin/services/cadastrosAdminService', () => ({
   cadastrosAdminService: { listarLaboratorios: mocks.listarLaboratorios, listarUsuarios: vi.fn().mockResolvedValue([]) },
 }))
