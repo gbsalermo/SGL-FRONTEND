@@ -65,6 +65,44 @@ describe('NotificacoesSino', () => {
     expect(wrapper.find('button').attributes('aria-label')).toBe('Notificações, 150 não lidas')
   })
 
+  it('usaSingularNoRotuloQuandoHaUmaNaoLida', async () => {
+    mocks.contagem.mockResolvedValue(1)
+    const wrapper = await montar()
+    expect(wrapper.find('button').attributes('aria-label')).toBe('Notificações, 1 não lida')
+  })
+
+  it('falhaEmMarcarTodasMostraErroSemEsconderALista', async () => {
+    mocks.contagem.mockResolvedValue(1)
+    mocks.listar.mockResolvedValue([notificacao()])
+    mocks.marcarTodasComoLidas.mockRejectedValue(new Error('offline'))
+    const wrapper = await montar()
+
+    await wrapper.find('button.sino-botao').trigger('click')
+    await flushPromises()
+    await wrapper.find('.sino-marcar-todas').trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('[role="alert"]').text()).toContain('Não foi possível marcar')
+    expect(wrapper.find('.sino-item').exists()).toBe(true)
+    expect(wrapper.find('.sino-badge').text()).toBe('1')
+  })
+
+  it('recargaPeriodicaComSucessoAtualizaOContador', async () => {
+    vi.useFakeTimers()
+    try {
+      mocks.contagem.mockResolvedValueOnce(4).mockResolvedValue(7)
+      const wrapper = await montar()
+      expect(wrapper.find('.sino-badge').text()).toBe('4')
+
+      await vi.advanceTimersByTimeAsync(300_000)
+      await flushPromises()
+
+      expect(wrapper.find('.sino-badge').text()).toBe('7')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('clicarNoItemMarcaComoLidaENavega', async () => {
     mocks.contagem.mockResolvedValue(1)
     mocks.listar.mockResolvedValue([notificacao()])

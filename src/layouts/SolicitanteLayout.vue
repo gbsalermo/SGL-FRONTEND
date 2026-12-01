@@ -641,14 +641,25 @@ function sair() {
   .solicitante-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
   .solicitante-nav__group,
   .solicitante-sidebar__user { display: none; }
-  .solicitante-topbar { position: static; min-height: 62px; padding-inline: 18px; }
+  /* The topbar is no longer sticky here, so it becomes the bell panel's anchor: the panel opens right
+     below the bar, spanning its width, and can never cover the bell. */
+  .solicitante-topbar {
+    position: relative;
+    min-height: 62px;
+    padding-inline: 18px;
+    --sino-ancora: static;
+    --sino-painel-top: 100%;
+    --sino-painel-left: 8px;
+    --sino-painel-right: 8px;
+    --sino-painel-width: auto;
+    --sino-painel-max-width: none;
+  }
   .solicitante-main { min-height: calc(100vh - 62px - var(--sgl-faixa-teste-altura, 0px)); padding: 20px; }
 }
 
 @media (max-width: 560px) {
+  /* Caps the context label so a long unit name cannot squeeze the bell and the logout button off the row. */
   .solicitante-topbar__context { max-width: 44%; }
-  /* The bell sits mid-row on a phone, so a panel anchored to it would spill off the left edge. */
-  .solicitante-topbar :deep(.sino-painel) { position: fixed; top: calc(68px + var(--sgl-faixa-teste-altura, 0px)); right: 10px; left: 10px; width: auto; max-width: none; }
   .solicitante-logout span { display: none; }
   .solicitante-main { padding: 16px; }
   .profile-essential { grid-template-columns: 1fr; }

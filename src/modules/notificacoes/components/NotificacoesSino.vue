@@ -23,7 +23,7 @@ const carregandoLista = ref(false)
 const erroLista = ref('')
 
 const contadorExibido = computed(() => (naoLidas.value > 99 ? '99+' : String(naoLidas.value)))
-const rotulo = computed(() => `Notificações, ${naoLidas.value} não lidas`)
+const rotulo = computed(() => `Notificações, ${naoLidas.value} ${naoLidas.value === 1 ? 'não lida' : 'não lidas'}`)
 
 // Throws on failure on purpose: useAutoRefresh swallows it and the last known count stays on screen.
 async function carregarContagem() {
@@ -164,11 +164,11 @@ onBeforeUnmount(() => {
         </button>
       </header>
 
-      <p v-if="erroLista" class="sino-aviso" role="alert">{{ erroLista }}</p>
-      <p v-else-if="carregandoLista && itens.length === 0" class="sino-aviso">Carregando...</p>
-      <p v-else-if="itens.length === 0" class="sino-aviso">Nenhuma notificação.</p>
+      <p v-if="erroLista" class="sino-aviso sino-aviso--erro" role="alert">{{ erroLista }}</p>
+      <p v-if="carregandoLista && itens.length === 0" class="sino-aviso">Carregando...</p>
+      <p v-else-if="itens.length === 0 && !erroLista" class="sino-aviso">Nenhuma notificação.</p>
 
-      <ul v-else class="sino-lista">
+      <ul v-else-if="itens.length > 0" class="sino-lista">
         <li v-for="item in itens" :key="item.id">
           <button
             type="button"
@@ -187,21 +187,24 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.sino { position: relative; display: inline-block; }
+/* Placement is configured by the host layout through custom properties, so there is a single mechanism:
+   by default the panel hangs under the bell, right-aligned; a layout whose topbar is the better anchor
+   sets --sino-ancora: static and --sino-painel-top/left/right/width on the topbar. */
+.sino { position: var(--sino-ancora, relative); display: inline-block; }
 .sino-botao { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface-elevated); color: var(--sgl-text); cursor: pointer; }
 .sino-botao:hover { border-color: var(--sgl-primary); }
 .sino-icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sino-badge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px; background: var(--sgl-error); color: var(--sgl-surface); font-size: 11px; font-weight: 800; }
-.sino-painel { position: absolute; z-index: 70; top: calc(100% + 8px); right: 0; width: 352px; max-width: calc(100vw - 32px); overflow: hidden; border: 1px solid var(--sgl-border); border-radius: 12px; background: var(--sgl-surface-elevated); color: var(--sgl-text); box-shadow: var(--sgl-shadow-level-2); }
+.sino-painel { position: absolute; z-index: 70; top: var(--sino-painel-top, calc(100% + 8px)); right: var(--sino-painel-right, 0); left: var(--sino-painel-left, auto); width: var(--sino-painel-width, 352px); max-width: var(--sino-painel-max-width, calc(100vw - 32px)); overflow: hidden; border: 1px solid var(--sgl-border); border-radius: 12px; background: var(--sgl-surface-elevated); color: var(--sgl-text); box-shadow: var(--sgl-shadow-level-2); }
 .sino-painel__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--sgl-border); }
 .sino-marcar-todas { border: 0; background: transparent; color: var(--sgl-primary); font-size: 12px; font-weight: 700; cursor: pointer; }
 .sino-marcar-todas:disabled { opacity: 0.5; cursor: default; }
 .sino-aviso { margin: 0; padding: 18px 14px; color: var(--sgl-text-muted); font-size: 13px; }
+.sino-aviso--erro { color: var(--sgl-error); border-bottom: 1px solid var(--sgl-border); }
 .sino-lista { max-height: 380px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
 .sino-item { width: 100%; display: grid; gap: 2px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--sgl-border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .sino-item:hover { background: var(--sgl-surface-interactive); }
 .sino-item--nao-lida { border-left: 3px solid var(--sgl-warning); }
 .sino-item span { font-size: 13px; }
 .sino-item small { color: var(--sgl-text-muted); font-size: 11px; }
-@media (max-width: 900px) { .sino-painel { position: fixed; top: 72px; right: 16px; left: 16px; width: auto; max-width: none; } }
 </style>

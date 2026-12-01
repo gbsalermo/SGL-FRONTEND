@@ -7,6 +7,7 @@ import {
   posterUrl,
   searchHelpTasks,
   videoUrl,
+  type HelpTask,
 } from '../helpTasks'
 
 const ids = (tasks: { id: string }[]) => tasks.map((t) => t.id)
@@ -64,5 +65,10 @@ describe('helpTasks', () => {
     const task = findHelpTask('informar-um-residuo')!
     expect(videoUrl(task)).toBe('/ajuda/videos/08-informar-um-residuo.mp4')
     expect(posterUrl(task)).toBe('/ajuda/posters/informar-um-residuo.jpg')
+  })
+
+  it('videoUrl is null for a text-only task', () => {
+    const task: HelpTask = { id: 'x', title: 'X', group: 'solicitante', roles: '', keywords: [] }
+    expect(videoUrl(task)).toBeNull()
   })
 })

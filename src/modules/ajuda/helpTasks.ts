@@ -50,8 +50,9 @@ export function searchHelpTasks(query: string): HelpTask[] {
   )
 }
 
-export function videoUrl(task: HelpTask): string {
-  return `/ajuda/videos/${task.video}.mp4`
+/** Null for text-only tasks, so callers never build a `/undefined.mp4` URL. */
+export function videoUrl(task: HelpTask): string | null {
+  return task.video ? `/ajuda/videos/${task.video}.mp4` : null
 }
 
 export function posterUrl(task: HelpTask): string {
