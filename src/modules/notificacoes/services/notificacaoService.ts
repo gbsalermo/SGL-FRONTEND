@@ -7,7 +7,7 @@ export interface ListarNotificacoesParams {
   size?: number
 }
 
-// O cliente `http` já prefixa "/api", por isso as rotas começam em "/v1".
+// The `http` client already prefixes "/api", so the routes start at "/v1".
 export const notificacaoService = {
   async listar(params?: ListarNotificacoesParams) {
     const { data } = await http.get<Notificacao[]>('/v1/notificacoes', { params })

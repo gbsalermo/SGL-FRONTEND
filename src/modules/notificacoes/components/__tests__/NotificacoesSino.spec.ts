@@ -115,6 +115,31 @@ describe('NotificacoesSino', () => {
     expect(wrapper.find('.sino-painel').exists()).toBe(false)
   })
 
+  it('escapeDevolveOFocoAoSino', async () => {
+    mocks.contagem.mockResolvedValue(0)
+    const wrapper = await montar()
+    await wrapper.find('button.sino-botao').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.sino-painel').attributes('role')).toBe('dialog')
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await flushPromises()
+    expect(document.activeElement).toBe(wrapper.find('button.sino-botao').element)
+  })
+
+  it('itemSemReferenciaNaoNavega', async () => {
+    mocks.contagem.mockResolvedValue(1)
+    mocks.listar.mockResolvedValue([notificacao({ referenciaTipo: null, referenciaId: null })])
+    const wrapper = await montar()
+    await wrapper.find('button.sino-botao').trigger('click')
+    await flushPromises()
+    await wrapper.find('.sino-item').trigger('click')
+    await flushPromises()
+
+    expect(mocks.marcarComoLida).toHaveBeenCalledWith('n-1')
+    expect(mocks.push).not.toHaveBeenCalled()
+  })
+
   it('falhaNaRecargaMantemContador', async () => {
     vi.useFakeTimers()
     try {
