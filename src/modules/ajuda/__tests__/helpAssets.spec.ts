@@ -8,7 +8,7 @@ const POSTERS_DIR = join(process.cwd(), 'public', 'ajuda', 'posters')
 const MAX_POSTER_BYTES = 250 * 1024
 
 describe('help center posters', () => {
-  it.each(HELP_TASKS.map((task) => task.id))('has a light poster for %s', (id) => {
+  it.each(HELP_TASKS.filter((task) => task.video).map((task) => task.id))('has a light poster for %s', (id) => {
     const file = join(POSTERS_DIR, `${id}.jpg`)
     expect(existsSync(file)).toBe(true)
     expect(statSync(file).size).toBeLessThan(MAX_POSTER_BYTES)

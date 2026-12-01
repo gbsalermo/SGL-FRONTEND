@@ -8,6 +8,7 @@ import { renderHelpMarkdown } from '@/modules/ajuda/renderHelpMarkdown'
 const props = defineProps<{ taskId: string }>()
 
 const task = computed(() => findHelpTask(props.taskId))
+const videoSrc = computed(() => (task.value ? videoUrl(task.value) : null))
 const isFaq = computed(() => props.taskId === FAQ_ID)
 const title = computed(() => (isFaq.value ? 'Perguntas frequentes' : (task.value?.title ?? '')))
 const html = computed(() =>
@@ -22,12 +23,12 @@ watch(() => props.taskId, () => (videoFailed.value = false))
 <template>
   <article class="help-content">
     <h1>{{ title }}</h1>
-    <template v-if="task">
+    <template v-if="task && videoSrc">
       <video
         v-if="!videoFailed"
         :key="task.id"
         class="help-content__video"
-        :src="videoUrl(task)"
+        :src="videoSrc"
         :poster="posterUrl(task)"
         controls
         preload="metadata"

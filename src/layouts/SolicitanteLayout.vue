@@ -2,6 +2,7 @@
 import { nomesDosLaboratoriosDaPessoa } from '@/modules/operacao/laboratoriosDaPessoa'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import NotificacoesSino from '@/modules/notificacoes/components/NotificacoesSino.vue'
 import HelpLink from '@/modules/ajuda/components/HelpLink.vue'
 import { helpTaskForRoute } from '@/modules/ajuda/routeHelp'
 
@@ -211,6 +212,8 @@ function sair() {
           <strong>{{ nomesDosLaboratoriosDaPessoa(session.usuario?.laboratorios ?? []) || 'Laboratório não vinculado' }}</strong>
           <span>{{ session.usuario?.unidadeNome ?? 'Unidade não vinculada' }}</span>
         </div>
+
+        <NotificacoesSino rota-equipamento="solicitante-equipamento-detalhe" />
 
         <HelpLink :task-id="helpTaskForRoute(route.path, route.query)" />
 
@@ -638,12 +641,25 @@ function sair() {
   .solicitante-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 12px; }
   .solicitante-nav__group,
   .solicitante-sidebar__user { display: none; }
-  .solicitante-topbar { position: static; min-height: 62px; padding-inline: 18px; }
+  /* The topbar is no longer sticky here, so it becomes the bell panel's anchor: the panel opens right
+     below the bar, spanning its width, and can never cover the bell. */
+  .solicitante-topbar {
+    position: relative;
+    min-height: 62px;
+    padding-inline: 18px;
+    --sino-ancora: static;
+    --sino-painel-top: 100%;
+    --sino-painel-left: 8px;
+    --sino-painel-right: 8px;
+    --sino-painel-width: auto;
+    --sino-painel-max-width: none;
+  }
   .solicitante-main { min-height: calc(100vh - 62px - var(--sgl-faixa-teste-altura, 0px)); padding: 20px; }
 }
 
 @media (max-width: 560px) {
-  .solicitante-topbar__context { max-width: 68%; }
+  /* Caps the context label so a long unit name cannot squeeze the bell and the logout button off the row. */
+  .solicitante-topbar__context { max-width: 44%; }
   .solicitante-logout span { display: none; }
   .solicitante-main { padding: 16px; }
   .profile-essential { grid-template-columns: 1fr; }

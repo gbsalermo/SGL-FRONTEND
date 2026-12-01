@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import CancelarManutencaoDialog from '@/modules/equipamentos/components/CancelarManutencaoDialog.vue'
@@ -86,21 +86,55 @@ const podeEscrever = computed(
     && podeGerirLaboratorio(session.usuario, equipamento.value!.laboratorioId),
 )
 
+// Only the latest load may write: switching equipment quickly must not let an older response win.
+let cargaAtual = 0
+
 async function carregar() {
+  const minha = ++cargaAtual
+  const id = props.id
   carregando.value = true
   erro.value = ''
   try {
-    ;[equipamento.value, manutencoes.value, planos.value] = await Promise.all([
-      equipamentoService.buscar(props.id),
-      equipamentoService.listarManutencoes(props.id),
-      equipamentoService.listarPlanos(props.id),
+    const [e, m, p] = await Promise.all([
+      equipamentoService.buscar(id),
+      equipamentoService.listarManutencoes(id),
+      equipamentoService.listarPlanos(id),
     ])
+    if (minha !== cargaAtual) return
+    ;[equipamento.value, manutencoes.value, planos.value] = [e, m, p]
   } catch (e) {
-    erro.value = mensagemDeErro(e, 'Não foi possível carregar o equipamento.')
+    if (minha === cargaAtual) erro.value = mensagemDeErro(e, 'Não foi possível carregar o equipamento.')
   } finally {
-    carregando.value = false
+    if (minha === cargaAtual) carregando.value = false
   }
 }
+
+// The router reuses this instance when navigating between equipments (e.g. from the bell), so the
+// screen must follow the id; anything opened or typed for the previous equipment is discarded so it
+// cannot be submitted against the new one.
+function descartarEstadoDeAcoes() {
+  novaAberta.value = false
+  concluindo.value = null
+  cancelando.value = null
+  agendandoAberto.value = false
+  iniciando.value = null
+  reagendando.value = null
+  planoFormAberto.value = false
+  editandoPlano.value = null
+  reativando.value = null
+  suspendendo.value = null
+  enviando.value = false
+  erroDialogo.value = ''
+  erroAcao.value = ''
+}
+
+watch(() => props.id, () => {
+  descartarEstadoDeAcoes()
+  equipamento.value = null
+  manutencoes.value = []
+  planos.value = []
+  void carregar()
+})
 
 function abrirNova() {
   erroDialogo.value = ''
