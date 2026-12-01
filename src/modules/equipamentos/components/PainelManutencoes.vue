@@ -38,6 +38,21 @@ onMounted(async () => {
   }
 })
 
+/**
+ * Silent reload used by the home page's auto-refresh: no "Carregando..." flash, and a failed
+ * request keeps the list already on screen instead of replacing it with an error.
+ */
+async function recarregar() {
+  try {
+    painel.value = await equipamentoService.painelManutencoes()
+    erro.value = false
+  } catch {
+    // Keep whatever is displayed; the next refresh will try again.
+  }
+}
+
+defineExpose({ recarregar })
+
 const grupos = (p: PainelManutencoes): { titulo: string; situacao: 'ATRASADA' | 'PROXIMA'; itens: ItemPainelManutencao[] }[] => [
   { titulo: 'Atrasadas', situacao: 'ATRASADA', itens: p.atrasadas },
   { titulo: 'Próximas', situacao: 'PROXIMA', itens: p.proximas },
