@@ -2,6 +2,7 @@
 import { nomesDosLaboratoriosDaPessoa } from '@/modules/operacao/laboratoriosDaPessoa'
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import NotificacoesSino from '@/modules/notificacoes/components/NotificacoesSino.vue'
 import HelpLink from '@/modules/ajuda/components/HelpLink.vue'
 import { helpTaskForRoute } from '@/modules/ajuda/routeHelp'
 
@@ -211,6 +212,8 @@ function sair() {
           <strong>{{ nomesDosLaboratoriosDaPessoa(session.usuario?.laboratorios ?? []) || 'Laboratório não vinculado' }}</strong>
           <span>{{ session.usuario?.unidadeNome ?? 'Unidade não vinculada' }}</span>
         </div>
+
+        <NotificacoesSino rota-equipamento="solicitante-equipamento-detalhe" />
 
         <HelpLink :task-id="helpTaskForRoute(route.path, route.query)" />
 
@@ -643,7 +646,9 @@ function sair() {
 }
 
 @media (max-width: 560px) {
-  .solicitante-topbar__context { max-width: 68%; }
+  .solicitante-topbar__context { max-width: 44%; }
+  /* The bell sits mid-row on a phone, so a panel anchored to it would spill off the left edge. */
+  .solicitante-topbar :deep(.sino-painel) { position: fixed; top: calc(68px + var(--sgl-faixa-teste-altura, 0px)); right: 10px; left: 10px; width: auto; max-width: none; }
   .solicitante-logout span { display: none; }
   .solicitante-main { padding: 16px; }
   .profile-essential { grid-template-columns: 1fr; }
