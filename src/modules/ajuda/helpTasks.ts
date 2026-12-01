@@ -8,7 +8,8 @@ export interface HelpTask {
   group: HelpGroup
   roles: string
   keywords: string[]
-  video: string
+  /** Video file id; absent for text-only tasks (no video recorded yet). */
+  video?: string
 }
 
 export const HELP_GROUPS: Array<{ id: HelpGroup; title: string }> = [

@@ -12,10 +12,11 @@ import {
 const ids = (tasks: { id: string }[]) => tasks.map((t) => t.id)
 
 describe('helpTasks', () => {
-  it('has the 20 tasks of the spec with unique ids', () => {
-    expect(HELP_TASKS).toHaveLength(20)
-    expect(new Set(ids(HELP_TASKS)).size).toBe(20)
+  it('has the 21 tasks of the spec with unique ids', () => {
+    expect(HELP_TASKS).toHaveLength(21)
+    expect(new Set(ids(HELP_TASKS)).size).toBe(21)
     for (const task of HELP_TASKS) {
+      if (!task.video) continue // text-only task
       expect(task.video).toMatch(/^\d{2}-/)
       expect(task.video.endsWith(task.id)).toBe(true)
     }
@@ -37,6 +38,7 @@ describe('helpTasks', () => {
       'solicitar-uma-solucao',
       'informar-um-residuo',
       'pedidos-dos-orientandos',
+      'notificacoes-e-alertas-de-manutencao',
     ])
   })
 
@@ -51,7 +53,7 @@ describe('helpTasks', () => {
   })
 
   it('empty search returns all', () => {
-    expect(searchHelpTasks('  ')).toHaveLength(20)
+    expect(searchHelpTasks('  ')).toHaveLength(21)
   })
 
   it('featured ids exist', () => {

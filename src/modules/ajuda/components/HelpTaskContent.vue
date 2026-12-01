@@ -22,7 +22,7 @@ watch(() => props.taskId, () => (videoFailed.value = false))
 <template>
   <article class="help-content">
     <h1>{{ title }}</h1>
-    <template v-if="task">
+    <template v-if="task?.video">
       <video
         v-if="!videoFailed"
         :key="task.id"
