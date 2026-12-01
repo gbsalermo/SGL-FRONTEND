@@ -87,4 +87,36 @@ describe('PainelManutencoes', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('Não foi possível carregar as manutenções.')
   })
+
+  // The home page refreshes itself every 5 minutes and calls recarregar() on the panel.
+  it('recarregarAtualizaSemMostrarCarregando', async () => {
+    mocks.painelManutencoes.mockResolvedValueOnce({ atrasadas: [item({ equipamentoNome: 'Autoclave' })], proximas: [] })
+    const wrapper = montar()
+    await flushPromises()
+
+    let responder!: (v: unknown) => void
+    mocks.painelManutencoes.mockReturnValueOnce(new Promise((r) => { responder = r }))
+    const recarga = (wrapper.vm as unknown as { recarregar: () => Promise<void> }).recarregar()
+    await wrapper.vm.$nextTick()
+    expect(wrapper.text()).not.toContain('Carregando manutenções...')
+    expect(wrapper.text()).toContain('Autoclave')
+
+    responder({ atrasadas: [item({ equipamentoNome: 'Estufa' })], proximas: [] })
+    await recarga
+    await flushPromises()
+    expect(wrapper.text()).toContain('Estufa')
+    expect(wrapper.text()).not.toContain('Autoclave')
+  })
+
+  it('recarregarComFalhaMantemListaAnterior', async () => {
+    mocks.painelManutencoes.mockResolvedValueOnce({ atrasadas: [item({ equipamentoNome: 'Autoclave' })], proximas: [] })
+    const wrapper = montar()
+    await flushPromises()
+
+    mocks.painelManutencoes.mockRejectedValueOnce(new Error('offline'))
+    await (wrapper.vm as unknown as { recarregar: () => Promise<void> }).recarregar()
+    await flushPromises()
+    expect(wrapper.text()).toContain('Autoclave')
+    expect(wrapper.text()).not.toContain('Não foi possível carregar as manutenções.')
+  })
 })

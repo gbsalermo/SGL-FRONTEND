@@ -182,8 +182,11 @@ const cancelar = (payload: CancelamentoManutencaoRequest) =>
     'Não foi possível cancelar a manutenção.')
 
 // Periodicidade do plano da manutenção (para o aviso do diálogo de cancelamento).
+// A suspended plan does not schedule the next occurrence on cancel (API rule), so it yields no
+// periodicity and the cancel dialog does not promise a next date.
 function periodicidadeDoPlano(m: ManutencaoResponse | null) {
-  return planos.value.find((p) => p.id === m?.planoId)?.periodicidadeMeses ?? null
+  const plano = planos.value.find((p) => p.id === m?.planoId)
+  return plano?.ativo ? plano.periodicidadeMeses : null
 }
 
 // O plano só traz a data; o prazo vem da manutenção AGENDADA correspondente na linha do tempo.
