@@ -6,6 +6,7 @@ import { useRouter } from 'vue-router'
 
 import { cadastrosAdminService } from '@/modules/admin/services/cadastrosAdminService'
 import type { LaboratorioCadastro, UsuarioPermissao } from '@/modules/admin/types/cadastros'
+import PainelManutencoes from '@/modules/equipamentos/components/PainelManutencoes.vue'
 import { estoqueService } from '@/modules/estoque/services/estoqueService'
 import type { EstoqueCentralResponse, LoteResponse } from '@/modules/estoque/types/estoque'
 import { movimentacaoService } from '@/modules/movimentacoes/services/movimentacaoService'
@@ -437,7 +438,12 @@ async function carregarDashboard(options: { silent?: boolean } = {}) {
     if (!silent) carregando.value = false
   }
 }
-const { lastUpdatedAt, refreshing, refreshNow, markUpdated, beginLoad } = useAutoRefresh(() => carregarDashboard({ silent: true }))
+// The maintenance panel fetches its own data, so the auto-refresh reloads it alongside the
+// dashboard. Its recarregar() never throws, so it cannot mark the dashboard refresh as failed.
+const painelManutencoes = ref<InstanceType<typeof PainelManutencoes> | null>(null)
+const { lastUpdatedAt, refreshing, refreshNow, markUpdated, beginLoad } = useAutoRefresh(async () => {
+  await Promise.all([carregarDashboard({ silent: true }), painelManutencoes.value?.recarregar()])
+})
 
 function abrir(rota: string) {
   router.push(rota)
@@ -612,6 +618,9 @@ onMounted(() => carregarDashboard())
         <span><small>Vencendo em 30 dias</small><strong>{{ lotesVencendo30Dias.length }}</strong><em>{{ lotesVencidos.length }} lote(s) já vencido(s)</em></span>
       </button>
     </div>
+
+    <!-- Manutenções de equipamentos atrasadas e próximas; falha da API não afeta o resto do painel. -->
+    <PainelManutencoes ref="painelManutencoes" rota-detalhe="gestao-equipamento-detalhe" />
 
     <div class="dashboard-content-grid">
       <article class="dashboard-panel dashboard-panel--fixed dashboard-panel--attention">

@@ -89,6 +89,20 @@ describe('guardas de rota', () => {
     expect(destino('/meu-laboratorio')).toBe(true)
   })
 
+  it('membro de um laboratorio abre os equipamentos (so leitura), mas nao Meu laboratorio', () => {
+    entrarComo('PESQUISADOR', 'ATIVO', { laboratorios: [{ id: 'lab-1', nome: 'Lab', ativo: true }] })
+
+    expect(destino('/meus-laboratorios/equipamentos')).toBe(true)
+    expect(destino('/meus-laboratorios/equipamentos/eq-1')).toBe(true)
+    expect(destino('/meu-laboratorio')).toBe('/inicio')
+  })
+
+  it('quem nao trabalha em nenhum laboratorio nao abre os equipamentos', () => {
+    entrarComo('PESQUISADOR')
+
+    expect(destino('/meus-laboratorios/equipamentos')).toBe('/inicio')
+  })
+
   it('solicitante que nao e responsavel nao abre Meu laboratorio', () => {
     entrarComo('PESQUISADOR')
 

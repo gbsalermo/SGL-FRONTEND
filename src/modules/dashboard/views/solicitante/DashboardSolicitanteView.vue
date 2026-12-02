@@ -3,6 +3,8 @@ import { nomesDosLaboratoriosDaPessoa } from '@/modules/operacao/laboratoriosDaP
 import { computed, onActivated, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import PainelManutencoes from '@/modules/equipamentos/components/PainelManutencoes.vue'
+import { ehResponsavel } from '@/modules/auth/papeis'
 import { pedidoService } from '@/modules/pedidos/services/pedidoService'
 import type { PedidoResponse, StatusPedido } from '@/modules/pedidos/types/pedido'
 import { residuoService } from '@/modules/residuos/services/residuoService'
@@ -443,6 +445,9 @@ onActivated(() => {
       <span>{{ erro }}</span>
       <button type="button" @click="carregarDashboard">Tentar novamente</button>
     </div>
+
+    <!-- Só quem é responsável por algum laboratório acompanha as manutenções dos equipamentos. -->
+    <PainelManutencoes v-if="ehResponsavel(session.usuario)" rota-detalhe="solicitante-equipamento-detalhe" />
 
     <section class="overview-section">
       <header class="section-heading">

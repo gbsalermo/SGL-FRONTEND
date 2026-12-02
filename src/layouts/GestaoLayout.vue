@@ -6,6 +6,7 @@ import GestaoUserProfile from '@/components/GestaoUserProfile.vue'
 import HelpLink from '@/modules/ajuda/components/HelpLink.vue'
 import { helpTaskForRoute } from '@/modules/ajuda/routeHelp'
 import UnidadeSelector from '@/components/UnidadeSelector.vue'
+import NotificacoesSino from '@/modules/notificacoes/components/NotificacoesSino.vue'
 import logoSgl from '@/assets/images/auth/sgl-logo.png'
 import { gestaoShellService, type BaseBuscaGestao } from '@/services/gestaoShellService'
 import { ehAdmin, ehResponsavel, rotuloAcesso } from '@/modules/auth/papeis'
@@ -518,8 +519,8 @@ onBeforeUnmount(() => {
             :aria-expanded="alertasAbertos"
             @click="alternarPainelAlertas"
           >
-            <svg class="gestao-tool__alert-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+            <svg class="gestao-tool__alert-icon" data-test="icone-alertas-operacionais" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" />
             </svg>
             <span v-show="!recolhida">Alertas operacionais</span>
             <small
@@ -682,6 +683,13 @@ onBeforeUnmount(() => {
           <span v-show="!recolhida">Resíduos</span>
         </router-link>
 
+        <router-link to="/equipamentos" title="Equipamentos">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z" />
+          </svg>
+          <span v-show="!recolhida">Equipamentos</span>
+        </router-link>
+
         <p v-show="!recolhida" class="gestao-nav__group">SOLICITAÇÕES</p>
         <router-link to="/residuos/informar" title="Informar resíduo">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10v8m4-8v8M8 6l1-2h6l1 2M6 6l1 15h10l1-15"/></svg>
@@ -742,6 +750,8 @@ onBeforeUnmount(() => {
 
         <!-- Cadastros renders its own link, which follows the active tab. Matching by route name (not path) keeps a trailing slash from showing two links. -->
         <HelpLink v-if="route.name !== 'admin-cadastros'" :task-id="helpTaskForRoute(route.path, route.query)" />
+
+        <NotificacoesSino rota-equipamento="gestao-equipamento-detalhe" />
 
         <UnidadeSelector />
 
@@ -1013,7 +1023,7 @@ button.gestao-tool { cursor: pointer; }
 .gestao-main { min-height: calc(100vh - 72px - var(--sgl-faixa-teste-altura, 0px)); padding: 28px 30px 40px; background: linear-gradient(135deg, #f8fafc 0%, #f2f5fa 100%); transition: background 180ms ease, color 180ms ease; }
 .gestao-panel-enter-active, .gestao-panel-leave-active { transition: opacity 150ms ease, transform 150ms ease; transform-origin: top right; }
 .gestao-panel-enter-from, .gestao-panel-leave-to { opacity: 0; transform: translateY(-4px) scale(.985); }
-@media (max-width: 900px) { .gestao-sidebar { position: static; width: 100%; height: auto; } .gestao-shell--collapsed .gestao-sidebar { width: 100%; } .gestao-workspace { margin-left: 0; } .gestao-brand img { width: 150px !important; object-fit: contain !important; } .gestao-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .gestao-nav p { grid-column: 1 / -1; } .gestao-subnav { grid-column: 1 / -1; } .gestao-topbar__collapse { display: none; } .gestao-main { padding: 18px 16px 30px; } .gestao-alert-panel { position: fixed; top: calc(96px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } .gestao-search-panel { position: fixed; top: calc(78px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } }
+@media (max-width: 900px) { .gestao-sidebar { position: static; width: 100%; height: auto; } .gestao-shell--collapsed .gestao-sidebar { width: 100%; } .gestao-workspace { margin-left: 0; } .gestao-brand img { width: 150px !important; object-fit: contain !important; } .gestao-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .gestao-nav p { grid-column: 1 / -1; } .gestao-subnav { grid-column: 1 / -1; } .gestao-topbar__collapse { display: none; } .gestao-main { padding: 18px 16px 30px; } .gestao-topbar { --sino-ancora: static; --sino-painel-top: 100%; --sino-painel-left: 8px; --sino-painel-right: 8px; --sino-painel-width: auto; --sino-painel-max-width: none; } .gestao-alert-panel { position: fixed; top: calc(96px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } .gestao-search-panel { position: fixed; top: calc(78px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } }
 @media (max-width: 560px) { .gestao-topbar { padding-inline: 14px; } .gestao-topbar__logout span { display: none; } .gestao-search-panel { right: 10px; left: 10px; } .gestao-search-input kbd { display: none; } .gestao-search-input { grid-template-columns: 18px minmax(0, 1fr); } }
 </style>
 
