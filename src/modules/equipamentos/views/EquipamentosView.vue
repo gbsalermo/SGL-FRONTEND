@@ -47,6 +47,10 @@ const CHIP: Record<SituacaoEquipamento, string> = {
 }
 
 const areaSolicitante = computed(() => route.path.startsWith('/meus-laboratorios'))
+// O botão "Relatórios" leva à rota da área em que a pessoa está (solicitante ou gestão).
+const rotaRelatorios = computed(() => ({
+  name: areaSolicitante.value ? 'solicitante-relatorio-equipamentos' : 'gestao-relatorio-equipamentos',
+}))
 const podeEscrever = computed(() => Boolean(laboratorioId.value) && podeGerirLaboratorio(session.usuario, laboratorioId.value))
 const visiveis = computed(() =>
   mostrarInativos.value ? equipamentos.value : equipamentos.value.filter((e) => e.situacao !== 'INATIVO'))
@@ -177,9 +181,13 @@ onMounted(async () => {
           <input v-model="mostrarInativos" type="checkbox" data-test="mostrar-inativos" />
           Mostrar equipamentos inativos
         </label>
-        <button v-if="podeEscrever && !semNenhum" type="button" data-test="cadastrar" class="btn-primario" @click="abrirCadastro">
-          Cadastrar equipamento
-        </button>
+        <div class="equipamentos__botoes">
+          <!-- Relatórios: qualquer pessoa que vê a tela pode gerar (a API limita aos seus laboratórios). -->
+          <router-link :to="rotaRelatorios" class="equipamentos__link-relatorios" data-test="relatorios">Relatórios</router-link>
+          <button v-if="podeEscrever && !semNenhum" type="button" data-test="cadastrar" class="btn-primario" @click="abrirCadastro">
+            Cadastrar equipamento
+          </button>
+        </div>
       </div>
 
       <p v-if="carregando">Carregando...</p>
@@ -251,6 +259,8 @@ onMounted(async () => {
 .equipamentos__campo { display: grid; gap: 4px; font-size: 13px; }
 .equipamentos__campo select { padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
 .equipamentos__barra { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.equipamentos__botoes { display: flex; gap: 8px; align-items: center; }
+.equipamentos__link-relatorios { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); text-decoration: none; }
 .equipamentos__check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 .equipamentos__erro { color: var(--sgl-error); }
 .equipamentos__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }

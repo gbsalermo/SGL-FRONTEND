@@ -175,6 +175,16 @@ export interface PainelManutencoes {
   proximas: ItemPainelManutencao[]
 }
 
+/** Arquivo anexado a uma manutenção (certificado, laudo, nota). */
+export interface AnexoManutencao {
+  id: string
+  nomeOriginal: string
+  contentType: string
+  tamanhoBytes: number
+  enviadoPorNome: string | null
+  enviadoEm: string
+}
+
 // Rótulos em português para exibir na tela.
 export const ROTULO_SITUACAO: Record<SituacaoEquipamento, string> = {
   EM_USO: 'Em uso',

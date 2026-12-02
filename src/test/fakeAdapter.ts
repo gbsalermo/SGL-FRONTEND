@@ -4,6 +4,8 @@ import { AxiosError } from 'axios'
 export interface FakeReply {
   status: number
   data?: unknown
+  /** Response headers, e.g. content-disposition for downloads. */
+  headers?: Record<string, string>
 }
 
 /**
@@ -20,7 +22,7 @@ export function fakeAdapter(handler: (config: InternalAxiosRequestConfig) => Fak
       data: reply.data,
       status: reply.status,
       statusText: String(reply.status),
-      headers: {},
+      headers: reply.headers ?? {},
       config,
     }
     if (reply.status >= 400) {

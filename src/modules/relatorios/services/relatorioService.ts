@@ -24,6 +24,12 @@ import type {
   RelatorioPessoasLaboratorioFiltros,
   RelatorioPessoasLaboratorioResponse,
 } from '@/modules/relatorios/types/pessoasLaboratorioRelatorio'
+import type {
+  RelatorioEquipamentosFiltros,
+  RelatorioEquipamentosResponse,
+  RelatorioManutencoesFiltros,
+  RelatorioManutencoesResponse,
+} from '@/modules/equipamentos/types/relatorios'
 
 export type FormatoExportacaoRelatorio = 'PDF' | 'XLSX'
 export type TipoRelatorioExportavel =
@@ -36,6 +42,8 @@ export type TipoRelatorioExportavel =
   | 'residuos'
   | 'fiscalizacao'
   | 'pessoas-laboratorio'
+  | 'equipamentos'
+  | 'manutencoes-equipamento'
 
 export interface UltimaConsultaRelatorio {
   tipo: TipoRelatorioExportavel
@@ -113,6 +121,21 @@ export const relatorioService = {
       params: filtros,
     })
     registrarConsulta('pessoas-laboratorio', filtros)
+    return data
+  },
+
+  // Relatórios do módulo de equipamentos (gestão: unidade inteira; demais: o próprio laboratório).
+  async listarEquipamentos(filtros: RelatorioEquipamentosFiltros) {
+    const { data } = await http.get<RelatorioEquipamentosResponse>('/v1/relatorios/equipamentos', { params: filtros })
+    registrarConsulta('equipamentos', filtros)
+    return data
+  },
+
+  async listarManutencoesEquipamento(filtros: RelatorioManutencoesFiltros) {
+    const { data } = await http.get<RelatorioManutencoesResponse>('/v1/relatorios/manutencoes-equipamento', {
+      params: filtros,
+    })
+    registrarConsulta('manutencoes-equipamento', filtros)
     return data
   },
 
