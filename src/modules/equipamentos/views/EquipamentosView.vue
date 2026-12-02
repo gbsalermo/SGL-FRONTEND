@@ -15,7 +15,7 @@ import {
   type SituacaoEquipamento,
 } from '@/modules/equipamentos/types/equipamento'
 import { formatarData } from '@/modules/equipamentos/utils/datas'
-import { podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
+import { laboratoriosVisiveis, podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { listarLaboratoriosOperacionais } from '@/modules/operacao/services/laboratoriosOperacionais'
 import { useSessionStore } from '@/stores/session'
@@ -59,11 +59,12 @@ function detalhe(e: EquipamentoResponse) {
 
 async function carregarLaboratorios() {
   try {
-    // Gestão enxerga todos os laboratórios ativos da unidade; o responsável, só os seus.
+    // Gestão enxerga todos os laboratórios ativos da unidade; os demais, só aqueles de que são
+    // responsáveis ou em que trabalham como membros (o membro só consulta, não altera).
     if (ehGestao(session.usuario) && session.unidadeEmOperacaoId) {
       laboratorios.value = await listarLaboratoriosOperacionais(session.unidadeEmOperacaoId)
     } else {
-      laboratorios.value = (session.usuario?.responsavelPor ?? []).map(({ id, nome }) => ({ id, nome: nome ?? id }))
+      laboratorios.value = laboratoriosVisiveis(session.usuario)
     }
     // O laboratório lembrado na URL só vale se ainda estiver na lista.
     const daUrl = String(route.query.laboratorio ?? '')

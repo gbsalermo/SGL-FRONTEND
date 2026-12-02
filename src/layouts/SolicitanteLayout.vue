@@ -9,6 +9,7 @@ import { helpTaskForRoute } from '@/modules/ajuda/routeHelp'
 import logoSgl from '@/assets/images/auth/sgl-logo.png'
 import { useProfilePreferencesStore } from '@/stores/profilePreferences'
 import { ehResponsavel, rotuloAcesso } from '@/modules/auth/papeis'
+import { podeVerEquipamentos } from '@/modules/equipamentos/utils/permissao'
 import PapeisBadge from '@/components/PapeisBadge.vue'
 import { useSessionStore } from '@/stores/session'
 
@@ -150,7 +151,8 @@ function sair() {
           <span>Meu laboratório</span>
         </router-link>
 
-        <router-link v-if="ehResponsavel(session.usuario)" class="solicitante-nav__item" to="/meus-laboratorios/equipamentos">
+        <!-- Membros também veem (só leitura); os botões de alteração seguem restritos ao responsável. -->
+        <router-link v-if="podeVerEquipamentos(session.usuario)" class="solicitante-nav__item" to="/meus-laboratorios/equipamentos">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z" />
           </svg>

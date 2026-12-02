@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, type RouteLocationNormalized, type Rout
 import { FAQ_ID, findHelpTask } from '@/modules/ajuda/helpTasks'
 import { ehAdmin, ehGestao, ehResponsavel, PAPEIS_ADMIN, PAPEIS_GESTAO, temAlgumPapel } from '@/modules/auth/papeis'
 import type { AuthConfig, CategoriaCargo, PapelSistema, UsuarioSessao } from '@/modules/auth/types/session'
+import { podeVerEquipamentos } from '@/modules/equipamentos/utils/permissao'
 import { http } from '@/services/http'
 import { useSessionStore } from '@/stores/session'
 
@@ -111,14 +112,14 @@ export const router = createRouter({
           path: 'meus-laboratorios/equipamentos',
           name: 'solicitante-equipamentos',
           component: () => import('@/modules/equipamentos/views/EquipamentosView.vue'),
-          meta: { exigeResponsavelOuAdmin: true },
+          meta: { exigeVinculoComLaboratorio: true },
         },
         {
           path: 'meus-laboratorios/equipamentos/:id',
           name: 'solicitante-equipamento-detalhe',
           component: () => import('@/modules/equipamentos/views/EquipamentoDetalheView.vue'),
           props: true,
-          meta: { exigeResponsavelOuAdmin: true },
+          meta: { exigeVinculoComLaboratorio: true },
         },
         {
           path: 'meus-pedidos',
@@ -335,7 +336,8 @@ export const router = createRouter({
  * Every matched record's rule must hold (a child narrows its parent). `papeis`: any of these roles;
  * `categorias`: any of these job categories; `somenteSemPapelDeGestao`: the solicitante area, which
  * people with a management role do not use yet (they keep the gestão layout); `exigeResponsavelOuAdmin`:
- * the laboratory team screen.
+ * the laboratory team screen; `exigeVinculoComLaboratorio`: the equipment screens, open to anyone
+ * who is responsável for or a member of some laboratory (read-only for members).
  */
 export function permiteAcesso(meta: RouteMeta, usuario: UsuarioSessao | null) {
   const papeis = meta.papeis as PapelSistema[] | undefined
@@ -345,6 +347,8 @@ export function permiteAcesso(meta: RouteMeta, usuario: UsuarioSessao | null) {
   if (meta.somenteSemPapelDeGestao && ehGestao(usuario)) return false
   // A laboratory's team is managed by its responsável (an association, not a role) or an administrator.
   if (meta.exigeResponsavelOuAdmin && !(ehResponsavel(usuario) || ehAdmin(usuario))) return false
+  // Equipamentos: cada pessoa vê os laboratórios em que trabalha (membro) ou de que é responsável.
+  if (meta.exigeVinculoComLaboratorio && !podeVerEquipamentos(usuario)) return false
   return true
 }
 

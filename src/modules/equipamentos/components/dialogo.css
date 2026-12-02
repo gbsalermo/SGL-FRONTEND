@@ -69,13 +69,15 @@
   color: var(--sgl-error);
 }
 
-.eq-form footer {
+/* Rodapé com os botões do modal. Fica em ".eq-card" (e não em ".eq-form") para valer também
+   nos modais de confirmação, que não têm formulário (ex.: "Suspender o plano?"). */
+.eq-card footer {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
 
-.eq-form footer button {
+.eq-card footer button {
   padding: 8px 16px;
   border: 1px solid var(--sgl-border-strong);
   border-radius: 8px;
@@ -84,13 +86,15 @@
   cursor: pointer;
 }
 
-.eq-form footer button[data-test='salvar'] {
+/* Botão principal: "Salvar" nos formulários, "Confirmar" nos modais de confirmação. */
+.eq-card footer button[data-test='salvar'],
+.eq-card footer button[data-test='confirmar'] {
   border-color: var(--sgl-action-primary-border, var(--sgl-primary));
   background: var(--sgl-action-primary, var(--sgl-primary));
   color: #fff;
 }
 
-.eq-form footer button:disabled {
+.eq-card footer button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
