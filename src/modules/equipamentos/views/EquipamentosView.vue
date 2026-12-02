@@ -19,6 +19,7 @@ import { podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { listarLaboratoriosOperacionais } from '@/modules/operacao/services/laboratoriosOperacionais'
 import { useSessionStore } from '@/stores/session'
+import '@/modules/equipamentos/components/chipSituacao.css'
 
 // A mesma tela serve a gestão e o responsável; só muda de onde vêm os laboratórios e os links.
 const session = useSessionStore()
@@ -40,9 +41,9 @@ const enviando = ref(false)
 const erroDialogo = ref('')
 
 const CHIP: Record<SituacaoEquipamento, string> = {
-  EM_USO: 'chip--verde',
-  EM_MANUTENCAO: 'chip--laranja',
-  INATIVO: 'chip--cinza',
+  EM_USO: 'eq-chip--verde',
+  EM_MANUTENCAO: 'eq-chip--laranja',
+  INATIVO: 'eq-chip--cinza',
 }
 
 const areaSolicitante = computed(() => route.path.startsWith('/meus-laboratorios'))
@@ -203,7 +204,7 @@ onMounted(async () => {
             <td>{{ [e.marca, e.modelo].filter(Boolean).join(' / ') || '—' }}</td>
             <td>{{ e.numeroSerie ?? '—' }}</td>
             <td>{{ e.patrimonio ?? '—' }}</td>
-            <td><span class="chip" :class="CHIP[e.situacao]">{{ ROTULO_SITUACAO[e.situacao] }}</span></td>
+            <td><span class="eq-chip" :class="CHIP[e.situacao]">{{ ROTULO_SITUACAO[e.situacao] }}</span></td>
             <td>
               <template v-if="e.proximaDataPrevista">
                 {{ formatarData(e.proximaDataPrevista) }} <PrazoChip :situacao="e.situacaoPrazo" />
@@ -257,12 +258,4 @@ onMounted(async () => {
 .equipamentos__acoes { display: flex; gap: 8px; justify-content: flex-end; }
 .equipamentos__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); cursor: pointer; }
 .btn-primario { border-color: var(--sgl-action-primary-border, var(--sgl-primary)); background: var(--sgl-action-primary, var(--sgl-primary)); color: #fff; }
-.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-.chip--verde { background: #dcfce7; color: #166534; }
-.chip--laranja { background: #ffedd5; color: #9a3412; }
-.chip--cinza { background: #e2e8f0; color: #475569; }
-/* Tema escuro: chips com fundo sutil e texto claro (tokens do tema). */
-:root[data-theme='dark'] .chip--verde { background: var(--sgl-green-soft); color: var(--sgl-green); }
-:root[data-theme='dark'] .chip--laranja { background: #4a2a0e; color: var(--sgl-warning); }
-:root[data-theme='dark'] .chip--cinza { background: var(--sgl-neutral-soft); color: var(--sgl-neutral-strong); }
 </style>

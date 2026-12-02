@@ -35,6 +35,7 @@ import { formatarCusto, formatarData } from '@/modules/equipamentos/utils/datas'
 import { podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { useSessionStore } from '@/stores/session'
+import '@/modules/equipamentos/components/chipSituacao.css'
 
 // `props: true` na rota entrega o :id aqui.
 const props = defineProps<{ id: string }>()
@@ -64,9 +65,9 @@ const erroDialogo = ref('')
 const erroAcao = ref('')
 
 const CHIP: Record<SituacaoEquipamento, string> = {
-  EM_USO: 'chip--verde',
-  EM_MANUTENCAO: 'chip--laranja',
-  INATIVO: 'chip--cinza',
+  EM_USO: 'eq-chip--verde',
+  EM_MANUTENCAO: 'eq-chip--laranja',
+  INATIVO: 'eq-chip--cinza',
 }
 const COR_STATUS: Record<StatusManutencao, string> = {
   AGENDADA: 'blue',
@@ -244,7 +245,7 @@ onMounted(carregar)
           <h1 id="titulo-equipamento">{{ equipamento.nome }}</h1>
           <p>{{ equipamento.laboratorioNome }}</p>
         </div>
-        <span class="chip" :class="CHIP[equipamento.situacao]" data-test="situacao">{{ ROTULO_SITUACAO[equipamento.situacao] }}</span>
+        <span class="eq-chip" :class="CHIP[equipamento.situacao]" data-test="situacao">{{ ROTULO_SITUACAO[equipamento.situacao] }}</span>
       </header>
 
       <dl class="detalhe__ficha">
@@ -436,12 +437,4 @@ onMounted(carregar)
 .manutencao__acoes { display: flex; gap: 8px; margin-top: 6px; }
 .manutencao__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); cursor: pointer; }
 .btn-primario { border-color: var(--sgl-action-primary-border, var(--sgl-primary)); background: var(--sgl-action-primary, var(--sgl-primary)); color: #fff; }
-.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-.chip--verde { background: #dcfce7; color: #166534; }
-.chip--laranja { background: #ffedd5; color: #9a3412; }
-.chip--cinza { background: #e2e8f0; color: #475569; }
-/* Tema escuro: chips com fundo sutil e texto claro (tokens do tema). */
-:root[data-theme='dark'] .chip--verde { background: var(--sgl-green-soft); color: var(--sgl-green); }
-:root[data-theme='dark'] .chip--laranja { background: #4a2a0e; color: var(--sgl-warning); }
-:root[data-theme='dark'] .chip--cinza { background: var(--sgl-neutral-soft); color: var(--sgl-neutral-strong); }
 </style>
