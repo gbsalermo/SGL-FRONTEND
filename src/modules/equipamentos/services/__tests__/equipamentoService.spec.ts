@@ -141,4 +141,16 @@ describe('equipamentoService - planos, agenda e painel', () => {
 
     expect(r.nomeArquivo).toBe('laudo técnico.pdf')
   })
+
+  // Revisão (I2): o cliente http corta pedidos em 15 s; um arquivo de 10 MB numa conexão lenta
+  // passa disso. Envio e download de anexo usam um limite maior (o mesmo do nginx, 120 s).
+  it('envio e download de anexo usam tempo limite de 120 s', async () => {
+    const fake = fakeAdapter(() => ({ status: 200, data: { id: 'a-1' } }))
+    http.defaults.adapter = fake.adapter
+
+    await equipamentoService.enviarAnexo('m-1', new File(['%PDF'], 'a.pdf'))
+    await equipamentoService.baixarAnexo('a-1', 'a.pdf')
+
+    expect(fake.requests.map((r) => r.timeout)).toEqual([120_000, 120_000])
+  })
 })

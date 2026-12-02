@@ -89,6 +89,10 @@ const podeEscrever = computed(
   () => Boolean(equipamento.value) && equipamento.value!.situacao !== 'INATIVO'
     && podeGerirLaboratorio(session.usuario, equipamento.value!.laboratorioId),
 )
+// Anexos não dependem da situação: o laudo de baixa chega justamente com o equipamento já inativo.
+const podeAnexar = computed(
+  () => Boolean(equipamento.value) && podeGerirLaboratorio(session.usuario, equipamento.value!.laboratorioId),
+)
 
 // Only the latest load may write: switching equipment quickly must not let an older response win.
 let cargaAtual = 0
@@ -413,7 +417,7 @@ onMounted(carregar)
     <AnexosManutencaoDialog
       :aberto="anexosDe !== null"
       :manutencao-id="anexosDe?.id ?? null"
-      :pode-editar="podeEscrever"
+      :pode-editar="podeAnexar"
       @fechar="anexosDe = null"
     />
 
