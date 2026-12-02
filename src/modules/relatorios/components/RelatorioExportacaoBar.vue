@@ -21,6 +21,8 @@ const nomes: Record<TipoRelatorioExportavel, string> = {
   residuos: 'Resíduos',
   fiscalizacao: 'Fiscalização',
   'pessoas-laboratorio': 'Pessoas por laboratório',
+  equipamentos: 'Equipamentos',
+  'manutencoes-equipamento': 'Manutenções de equipamentos',
 }
 
 const podeExportar = computed(() => Boolean(ultimaConsultaRelatorio.value))
