@@ -1,4 +1,5 @@
 import type {
+  AnexoManutencao,
   BaixaEquipamentoRequest,
   CancelamentoManutencaoRequest,
   ConclusaoManutencaoRequest,
@@ -121,4 +122,39 @@ export const equipamentoService = {
     })
     return data
   },
+
+  // ---- Anexos das manutenções ----
+  async listarAnexos(manutencaoId: string) {
+    const { data } = await http.get<AnexoManutencao[]>(`/v1/manutencoes-equipamento/${manutencaoId}/anexos`)
+    return data
+  },
+
+  async enviarAnexo(manutencaoId: string, arquivo: File) {
+    // multipart/form-data: o navegador monta o cabeçalho (com o "boundary") a partir do FormData.
+    const formulario = new FormData()
+    formulario.append('arquivo', arquivo)
+    // O cliente http fixa "application/json"; com ele o axios converteria o FormData em JSON.
+    // Declarar multipart evita isso, e o navegador completa o cabeçalho com o "boundary".
+    const { data } = await http.post<AnexoManutencao>(`/v1/manutencoes-equipamento/${manutencaoId}/anexos`, formulario, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    })
+    return data
+  },
+
+  async baixarAnexo(anexoId: string, nomePadrao: string) {
+    const response = await http.get<Blob>(`/v1/anexos-manutencao/${anexoId}/conteudo`, { responseType: 'blob' })
+    return { blob: response.data, nomeArquivo: nomeDoArquivo(response.headers['content-disposition'], nomePadrao) }
+  },
+
+  async removerAnexo(anexoId: string) {
+    await http.delete(`/v1/anexos-manutencao/${anexoId}`)
+  },
+}
+
+/** Lê o nome do Content-Disposition (preferindo o filename* em UTF-8); sem ele, usa o padrão. */
+function nomeDoArquivo(contentDisposition: string | undefined, padrao: string) {
+  const utf8 = contentDisposition?.match(/filename\*=UTF-8''([^;]+)/i)
+  if (utf8?.[1]) return decodeURIComponent(utf8[1])
+  const simples = contentDisposition?.match(/filename="?([^";]+)"?/i)
+  return simples?.[1] ?? padrao
 }

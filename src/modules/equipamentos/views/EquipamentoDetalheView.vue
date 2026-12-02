@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import CancelarManutencaoDialog from '@/modules/equipamentos/components/CancelarManutencaoDialog.vue'
 import ConcluirManutencaoDialog from '@/modules/equipamentos/components/ConcluirManutencaoDialog.vue'
+import AnexosManutencaoDialog from '@/modules/equipamentos/components/AnexosManutencaoDialog.vue'
 import AgendarManutencaoDialog from '@/modules/equipamentos/components/AgendarManutencaoDialog.vue'
 import IniciarManutencaoDialog from '@/modules/equipamentos/components/IniciarManutencaoDialog.vue'
 import ManutencaoFormDialog from '@/modules/equipamentos/components/ManutencaoFormDialog.vue'
@@ -54,6 +55,8 @@ const concluindo = ref<ManutencaoResponse | null>(null)
 const cancelando = ref<ManutencaoResponse | null>(null)
 const agendandoAberto = ref(false)
 const iniciando = ref<ManutencaoResponse | null>(null)
+// Manutenção cujos anexos estão abertos (todo mundo que vê a ficha pode consultar).
+const anexosDe = ref<ManutencaoResponse | null>(null)
 const reagendando = ref<ManutencaoResponse | null>(null)
 // Plano em edição; `planoFormAberto` com `editandoPlano` nulo significa "novo plano".
 const planoFormAberto = ref(false)
@@ -115,6 +118,7 @@ async function carregar() {
 // cannot be submitted against the new one.
 function descartarEstadoDeAcoes() {
   novaAberta.value = false
+  anexosDe.value = null
   concluindo.value = null
   cancelando.value = null
   agendandoAberto.value = false
@@ -331,6 +335,9 @@ onMounted(carregar)
             <p v-if="m.servicoRealizado">Serviço: {{ m.servicoRealizado }}</p>
             <p v-if="m.custo !== null">Custo: {{ formatarCusto(m.custo) }}</p>
             <p v-if="m.motivoCancelamento">Motivo do cancelamento: {{ m.motivoCancelamento }}</p>
+            <div class="manutencao__acoes">
+              <button type="button" data-test="anexos" @click="anexosDe = m">Anexos</button>
+            </div>
             <div v-if="podeEscrever && m.status === 'AGENDADA'" class="manutencao__acoes">
               <button type="button" data-test="iniciar" @click="iniciando = m; erroDialogo = ''">Iniciar</button>
               <button type="button" data-test="concluir" @click="concluindo = m; erroDialogo = ''">Concluir</button>
@@ -403,6 +410,13 @@ onMounted(carregar)
       @fechar="suspendendo = null"
       @confirmar="suspenderPlano(suspendendo!)"
     />
+    <AnexosManutencaoDialog
+      :aberto="anexosDe !== null"
+      :manutencao-id="anexosDe?.id ?? null"
+      :pode-editar="podeEscrever"
+      @fechar="anexosDe = null"
+    />
+
     <CancelarManutencaoDialog
       :aberto="cancelando !== null"
       :manutencao="cancelando"

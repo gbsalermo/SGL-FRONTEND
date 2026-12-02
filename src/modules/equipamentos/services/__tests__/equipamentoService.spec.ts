@@ -114,4 +114,31 @@ describe('equipamentoService - planos, agenda e painel', () => {
     expect(fake.requests[0].params).toEqual({ laboratorioId: 'lab-1' })
     expect(fake.requests[1].params?.laboratorioId).toBeUndefined()
   })
+
+  // O cliente http fixa "application/json"; com esse cabeçalho o axios transformaria o FormData
+  // em JSON e o arquivo nunca chegaria. O envio de anexo precisa sair como multipart.
+  it('enviarAnexo envia o arquivo como multipart (FormData), não como JSON', async () => {
+    const fake = fakeAdapter(() => ({ status: 201, data: { id: 'a-1' } }))
+    http.defaults.adapter = fake.adapter
+    const arquivo = new File(['%PDF'], 'laudo.pdf', { type: 'application/pdf' })
+
+    await equipamentoService.enviarAnexo('m-1', arquivo)
+
+    expect(fake.requests[0].url).toBe('/v1/manutencoes-equipamento/m-1/anexos')
+    expect(fake.requests[0].data).toBeInstanceOf(FormData)
+    expect((fake.requests[0].data as FormData).get('arquivo')).toBeInstanceOf(File)
+  })
+
+  it('baixarAnexo usa o nome em UTF-8 do Content-Disposition', async () => {
+    const fake = fakeAdapter(() => ({
+      status: 200,
+      data: new Blob(['%PDF']),
+      headers: { 'content-disposition': "attachment; filename=\"laudo t_cnico.pdf\"; filename*=UTF-8''laudo%20t%C3%A9cnico.pdf" },
+    }))
+    http.defaults.adapter = fake.adapter
+
+    const r = await equipamentoService.baixarAnexo('a-1', 'anexo.pdf')
+
+    expect(r.nomeArquivo).toBe('laudo técnico.pdf')
+  })
 })
