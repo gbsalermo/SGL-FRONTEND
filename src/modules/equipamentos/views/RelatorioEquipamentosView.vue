@@ -40,7 +40,10 @@ const gestao = computed(() => ehGestao(session.usuario))
 
 const aba = ref<Aba>('equipamentos')
 const laboratorios = ref<{ id: string; nome: string }[]>([])
-const equipamentosDoLab = ref<Pick<EquipamentoResponse, 'id' | 'nome'>[]>([])
+const equipamentosDoLab = ref<Pick<EquipamentoResponse, 'id' | 'nome' | 'patrimonio'>[]>([])
+// Nomes se repetem ("Estufa" ×2): o patrimônio, quando houver, distingue no seletor.
+const rotuloEquipamento = (e: Pick<EquipamentoResponse, 'nome' | 'patrimonio'>) =>
+  e.patrimonio ? `${e.nome} — patrimônio ${e.patrimonio}` : e.nome
 
 // Filtros. Strings vazias significam "todos" (viram ausência do parâmetro na chamada).
 const laboratorioId = ref('')
@@ -85,7 +88,13 @@ function filtrosManutencoes(): RelatorioManutencoesFiltros {
 
 // Regra da exportação (docs/EXPORTACAO_RELATORIOS.md): o arquivo representa a última prévia.
 // Qualquer mudança de filtro ou de aba descarta a prévia e desabilita a exportação.
+// "geracao" numera as consultas: só a resposta da consulta mais recente pode virar prévia. Assim,
+// se o filtro mudar enquanto a prévia carrega, a resposta antiga é descartada e não reabilita a
+// exportação com filtros diferentes dos da tela.
+let geracao = 0
 watch([aba, laboratorioId, situacao, inicio, fim, equipamentoId, tipo, status, situacaoPrazo, agrupamento], () => {
+  geracao++
+  carregando.value = false // a consulta em andamento ficou velha: libera o botão para uma nova
   previaEquipamentos.value = null
   previaManutencoes.value = null
 })
@@ -117,18 +126,21 @@ async function carregarLaboratorios() {
 }
 
 async function gerar() {
+  const minha = ++geracao
   carregando.value = true
   erro.value = ''
   try {
     if (aba.value === 'equipamentos') {
-      previaEquipamentos.value = await relatorioService.listarEquipamentos(filtrosEquipamentos())
+      const resultado = await relatorioService.listarEquipamentos(filtrosEquipamentos())
+      if (minha === geracao) previaEquipamentos.value = resultado
     } else {
-      previaManutencoes.value = await relatorioService.listarManutencoesEquipamento(filtrosManutencoes())
+      const resultado = await relatorioService.listarManutencoesEquipamento(filtrosManutencoes())
+      if (minha === geracao) previaManutencoes.value = resultado
     }
   } catch (e) {
-    erro.value = mensagemDeErro(e, 'Não foi possível gerar o relatório.')
+    if (minha === geracao) erro.value = mensagemDeErro(e, 'Não foi possível gerar o relatório.')
   } finally {
-    carregando.value = false
+    if (minha === geracao) carregando.value = false
   }
 }
 
@@ -212,7 +224,7 @@ onMounted(carregarLaboratorios)
           Equipamento
           <select v-model="equipamentoId" :disabled="!laboratorioId" data-test="filtro-equipamento">
             <option value="">Todos</option>
-            <option v-for="e in equipamentosDoLab" :key="e.id" :value="e.id">{{ e.nome }}</option>
+            <option v-for="e in equipamentosDoLab" :key="e.id" :value="e.id">{{ rotuloEquipamento(e) }}</option>
           </select>
         </label>
         <label>
@@ -300,7 +312,7 @@ onMounted(carregarLaboratorios)
         · No prazo: {{ percentual(previaManutencoes.total.percentualNoPrazo) }}
       </p>
       <p v-if="previaManutencoes.grupos.length === 0" class="rel-equip__vazio">Nenhum registro encontrado.</p>
-      <article v-for="g in previaManutencoes.grupos" :key="g.nome" class="rel-equip__grupo" data-test="grupo-manutencao">
+      <article v-for="g in previaManutencoes.grupos" :key="g.id ?? g.nome" class="rel-equip__grupo" data-test="grupo-manutencao">
         <h3>{{ g.nome }}</h3>
         <div class="rel-equip__tabela">
           <table>

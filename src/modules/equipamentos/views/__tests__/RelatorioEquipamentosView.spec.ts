@@ -41,7 +41,7 @@ const relatorioEquipamentos = {
 }
 
 const grupo = {
-  nome: 'Balança', quantidade: 1,
+  id: 'e1', nome: 'Balança', quantidade: 1,
   quantidadePorTipo: { PREVENTIVA: 0, CORRETIVA: 1, CALIBRACAO: 0, VERIFICACAO: 0 },
   custoTotal: 0, diasParado: 3, percentualNoPrazo: null,
   itens: [{
@@ -55,7 +55,7 @@ const grupo = {
 const relatorioManutencoes = {
   geradoEm: '2026-12-02T09:00:00', inicio: null, fim: null, laboratorioNome: 'Lab Química',
   equipamentoNome: null, tipo: null, status: null, situacaoPrazo: null, agrupamento: 'EQUIPAMENTO',
-  total: { ...grupo, nome: 'Total', itens: [] }, grupos: [grupo],
+  total: { ...grupo, id: null, nome: 'Total', itens: [] }, grupos: [grupo],
 }
 
 async function montar(perfil: PerfilDeTeste, extra = {}) {
@@ -138,5 +138,38 @@ describe('RelatorioEquipamentosView', () => {
     await flushPromises()
 
     expect(wrapper.get('[role="alert"]').text()).toContain('Selecione um laboratório.')
+  })
+
+  // Revisão final (M1): se o filtro mudar enquanto a prévia carrega, a resposta que chega
+  // depois é dos filtros antigos e não pode reabilitar a exportação.
+  it('respostaAtrasadaDaPreviaNaoReabilitaExportacao', async () => {
+    const wrapper = await montar('GESTOR')
+    let responder: (valor: unknown) => void = () => {}
+    mocks.listarEquipamentos.mockReturnValueOnce(new Promise((resolve) => { responder = resolve }))
+
+    await botao(wrapper, 'gerar').trigger('click')
+    await wrapper.get('[data-test="filtro-situacao"]').setValue('INATIVO')
+    responder(relatorioEquipamentos)
+    await flushPromises()
+
+    expect(botao(wrapper, 'exportar-pdf').attributes('disabled')).toBeDefined()
+    expect(wrapper.text()).not.toContain('Balança')
+    // E o botão de gerar volta a funcionar (não fica preso em "Gerando...").
+    expect(botao(wrapper, 'gerar').attributes('disabled')).toBeUndefined()
+  })
+
+  // Revisão final (I1): equipamentos com o mesmo nome se distinguem pelo patrimônio no filtro.
+  it('filtroDeEquipamentoMostraOPatrimonio', async () => {
+    const wrapper = await montar('GESTOR')
+    mocks.listarPorLaboratorio.mockResolvedValue([
+      { id: 'e1', nome: 'Estufa', patrimonio: 'ENT-1' },
+      { id: 'e2', nome: 'Estufa', patrimonio: null },
+    ])
+    await botao(wrapper, 'aba-manutencoes').trigger('click')
+    await wrapper.get('[data-test="filtro-laboratorio"]').setValue('l1')
+    await flushPromises()
+
+    const opcoes = wrapper.get('[data-test="filtro-equipamento"]').findAll('option').map((o) => o.text())
+    expect(opcoes).toEqual(['Todos', 'Estufa — patrimônio ENT-1', 'Estufa'])
   })
 })

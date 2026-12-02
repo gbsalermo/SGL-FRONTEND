@@ -54,6 +54,9 @@ export interface ItemRelatorioManutencao {
 }
 
 export interface GrupoRelatorioManutencao {
+  /** id do equipamento ou do laboratório do grupo; null no total geral */
+  id: string | null
+  /** rótulo (no equipamento, com patrimônio ou nº de série quando houver) */
   nome: string
   quantidade: number
   quantidadePorTipo: Record<TipoManutencao, number>
