@@ -3,11 +3,12 @@ import { nextTick, onMounted, ref } from 'vue'
 
 import RelatorioExportacaoBar from '@/modules/relatorios/components/RelatorioExportacaoBar.vue'
 import { ultimaConsultaRelatorio } from '@/modules/relatorios/services/relatorioService'
+import RelatorioEquipamentosView from '@/modules/equipamentos/views/RelatorioEquipamentosView.vue'
 import RelatorioPessoasLaboratorioView from '@/modules/relatorios/views/RelatorioPessoasLaboratorioView.vue'
 import RelatorioResiduosView from '@/modules/relatorios/views/RelatorioResiduosView.vue'
 import RelatoriosGestaoView from '@/modules/relatorios/views/RelatoriosGestaoView.vue'
 
-type RelatorioEspecial = 'pessoas-laboratorio' | 'residuos' | null
+type RelatorioEspecial = 'pessoas-laboratorio' | 'residuos' | 'equipamentos' | null
 
 const relatorioEspecial = ref<RelatorioEspecial>(null)
 const centralPronta = ref(false)
@@ -60,10 +61,10 @@ function tratarCliqueRelatorios(event: MouseEvent) {
   if (!opcao) return
 
   const especial = opcao.getAttribute('data-relatorio-especial')
-  if (especial === 'pessoas-laboratorio') {
+  if (especial === 'pessoas-laboratorio' || especial === 'equipamentos') {
     event.preventDefault()
     event.stopPropagation()
-    void selecionarEspecial('pessoas-laboratorio')
+    void selecionarEspecial(especial)
     return
   }
 
@@ -113,6 +114,23 @@ onMounted(async () => {
           <small>Responsável e demais perfis vinculados</small>
         </span>
       </button>
+      <!-- Equipamentos e manutenções: mesma tela da área "Meus laboratórios", aqui com todos os laboratórios. -->
+      <button
+        class="relatorio-opcao relatorio-opcao--equipamentos"
+        :class="{ 'relatorio-opcao--especial-ativo': relatorioEspecial === 'equipamentos' }"
+        data-relatorio-especial="equipamentos"
+        type="button"
+      >
+        <span class="relatorio-opcao__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z" />
+          </svg>
+        </span>
+        <span class="relatorio-opcao__texto">
+          <strong>Equipamentos e manutenções</strong>
+          <small>Cadastro, histórico, custos e prazos</small>
+        </span>
+      </button>
     </Teleport>
 
     <Teleport v-if="centralPronta && relatorioEspecial" to=".relatorios-grid">
@@ -120,11 +138,13 @@ onMounted(async () => {
         <section class="relatorio-especial-panel__titulo">
           <h2>
             2. Filtros do relatório:
-            {{ relatorioEspecial === 'residuos' ? 'Resíduos' : 'Pessoas por laboratório' }}
+            {{ relatorioEspecial === 'residuos' ? 'Resíduos'
+              : relatorioEspecial === 'equipamentos' ? 'Equipamentos e manutenções' : 'Pessoas por laboratório' }}
           </h2>
         </section>
 
         <RelatorioResiduosView v-if="relatorioEspecial === 'residuos'" />
+        <RelatorioEquipamentosView v-else-if="relatorioEspecial === 'equipamentos'" />
         <RelatorioPessoasLaboratorioView v-else />
       </div>
     </Teleport>

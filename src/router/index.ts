@@ -115,6 +115,14 @@ export const router = createRouter({
           meta: { exigeVinculoComLaboratorio: true },
         },
         {
+          // Relatórios de equipamentos e manutenções do(s) laboratório(s) da pessoa (só leitura).
+          // Segmento fixo: o vue-router o prefere ao ":id" da ficha logo abaixo.
+          path: 'meus-laboratorios/equipamentos/relatorios',
+          name: 'solicitante-relatorio-equipamentos',
+          component: () => import('@/modules/equipamentos/views/RelatorioEquipamentosView.vue'),
+          meta: { exigeVinculoComLaboratorio: true },
+        },
+        {
           path: 'meus-laboratorios/equipamentos/:id',
           name: 'solicitante-equipamento-detalhe',
           component: () => import('@/modules/equipamentos/views/EquipamentoDetalheView.vue'),
@@ -256,6 +264,11 @@ export const router = createRouter({
           path: 'equipamentos',
           name: 'gestao-equipamentos',
           component: () => import('@/modules/equipamentos/views/EquipamentosView.vue'),
+        },
+        {
+          path: 'equipamentos/relatorios',
+          name: 'gestao-relatorio-equipamentos',
+          component: () => import('@/modules/equipamentos/views/RelatorioEquipamentosView.vue'),
         },
         {
           path: 'equipamentos/:id',
