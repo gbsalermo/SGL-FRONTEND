@@ -159,6 +159,14 @@ function sair() {
           <span>Equipamentos</span>
         </router-link>
 
+        <!-- Reserva de equipamentos: para todos. -->
+        <router-link class="solicitante-nav__item" to="/reservas">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 13l2 2 4-4" />
+          </svg>
+          <span>Reservar equipamento</span>
+        </router-link>
+
         <p class="solicitante-nav__group solicitante-nav__group--spaced">SOLICITAÇÕES</p>
 
         <router-link class="solicitante-nav__item" to="/pedidos/novo">

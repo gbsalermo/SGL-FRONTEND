@@ -80,6 +80,11 @@ const COR_STATUS: Record<StatusManutencao, string> = {
 }
 
 const areaSolicitante = computed(() => route.path.startsWith('/meus-laboratorios'))
+// Atalho para a agenda de reservas deste equipamento, na rota da área atual.
+const rotaAgenda = computed(() => ({
+  name: areaSolicitante.value ? 'solicitante-reservas' : 'gestao-reservas',
+  query: { equipamento: equipamento.value?.id ?? '' },
+}))
 // Volta para a lista mantendo o laboratório escolhido.
 const voltar = computed(() => ({
   name: areaSolicitante.value ? 'solicitante-equipamentos' : 'gestao-equipamentos',
@@ -254,6 +259,10 @@ onMounted(carregar)
           <p>{{ equipamento.laboratorioNome }}</p>
         </div>
         <span class="eq-chip" :class="CHIP[equipamento.situacao]" data-test="situacao">{{ ROTULO_SITUACAO[equipamento.situacao] }}</span>
+        <template v-if="equipamento.reservavel">
+          <span class="eq-chip eq-chip--verde">Disponível para reserva</span>
+          <router-link :to="rotaAgenda" data-test="ver-agenda">Ver agenda</router-link>
+        </template>
       </header>
 
       <dl class="detalhe__ficha">

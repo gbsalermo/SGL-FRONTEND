@@ -109,6 +109,17 @@ export const router = createRouter({
           meta: { exigeResponsavelOuAdmin: true },
         },
         {
+          // Reserva de equipamentos: aberta a qualquer pessoa ativa (sem exigir laboratório).
+          path: 'reservas',
+          name: 'solicitante-reservas',
+          component: () => import('@/modules/reservas/views/ReservarEquipamentoView.vue'),
+        },
+        {
+          path: 'minhas-reservas',
+          name: 'solicitante-minhas-reservas',
+          component: () => import('@/modules/reservas/views/MinhasReservasView.vue'),
+        },
+        {
           path: 'meus-laboratorios/equipamentos',
           name: 'solicitante-equipamentos',
           component: () => import('@/modules/equipamentos/views/EquipamentosView.vue'),
@@ -259,6 +270,17 @@ export const router = createRouter({
           name: 'gestao-vinculos-cadastros',
           component: () => import('@/modules/admin/views/VinculosOperacionaisGestaoView.vue'),
           meta: { requiresSession: true, papeis: PAPEIS_ADMIN },
+        },
+        {
+          // Na gestão, as reservas ficam sob "equipamentos" (o mesmo caminho não pode existir nas duas áreas).
+          path: 'equipamentos/reservas',
+          name: 'gestao-reservas',
+          component: () => import('@/modules/reservas/views/ReservarEquipamentoView.vue'),
+        },
+        {
+          path: 'equipamentos/minhas-reservas',
+          name: 'gestao-minhas-reservas',
+          component: () => import('@/modules/reservas/views/MinhasReservasView.vue'),
         },
         {
           path: 'equipamentos',

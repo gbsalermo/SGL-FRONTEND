@@ -212,4 +212,16 @@ describe('guardas de rota', () => {
       await expect(entradaLoginTeste()).resolves.toBe(true)
     })
   })
+
+  it('qualquer usuario ativo abre as reservas (sem precisar de laboratorio)', () => {
+    entrarComo('PESQUISADOR')
+    expect(router.resolve('/reservas').name).toBe('solicitante-reservas')
+    expect(destino('/reservas')).toBe(true)
+    expect(destino('/minhas-reservas')).toBe(true)
+  })
+
+  it('gestao tem as reservas dentro de equipamentos (nao a ficha :id)', () => {
+    expect(router.resolve('/equipamentos/reservas').name).toBe('gestao-reservas')
+    expect(router.resolve('/equipamentos/minhas-reservas').name).toBe('gestao-minhas-reservas')
+  })
 })

@@ -19,6 +19,8 @@ export interface EquipamentoRequest {
   anoFabricacao?: number | null
   patrimonio?: string | null
   observacao?: string | null
+  /** Disponível para reserva por qualquer pessoa da unidade. */
+  reservavel?: boolean
 }
 
 export interface EquipamentoResponse {
@@ -33,6 +35,8 @@ export interface EquipamentoResponse {
   patrimonio: string | null
   situacao: SituacaoEquipamento
   observacao: string | null
+  /** Aparece na tela de reserva para toda a unidade. */
+  reservavel: boolean
   dataBaixa: string | null
   motivoBaixa: string | null
   // Nulos nas respostas de criar/atualizar/baixar (só a listagem e a busca calculam o prazo).

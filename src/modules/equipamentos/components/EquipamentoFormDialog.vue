@@ -28,6 +28,8 @@ const numeroSerie = ref('')
 const anoFabricacao = ref<number | null>(null)
 const patrimonio = ref('')
 const observacao = ref('')
+// Desligado por padrão: o responsável escolhe quais equipamentos aparecem para reserva.
+const reservavel = ref(false)
 
 // Só o nome é obrigatório; o resto pode ser completado depois.
 const podeSalvar = computed(() => nome.value.trim() !== '' && !props.enviando)
@@ -45,6 +47,7 @@ watch(
     anoFabricacao.value = e?.anoFabricacao ?? null
     patrimonio.value = e?.patrimonio ?? ''
     observacao.value = e?.observacao ?? ''
+    reservavel.value = e?.reservavel ?? false
   },
   { immediate: true },
 )
@@ -63,6 +66,7 @@ function salvar() {
     anoFabricacao: anoFabricacao.value || null,
     patrimonio: opcional(patrimonio.value),
     observacao: opcional(observacao.value),
+    reservavel: reservavel.value,
   })
 }
 </script>
@@ -92,6 +96,10 @@ function salvar() {
         <label>
           <span>Observação</span>
           <textarea v-model="observacao" rows="3" data-test="observacao" />
+        </label>
+        <label class="eq-check">
+          <input v-model="reservavel" type="checkbox" data-test="reservavel" />
+          <span>Disponível para reserva (qualquer pessoa da unidade pode reservar em blocos de 30 min)</span>
         </label>
         <footer>
           <button type="button" data-test="cancelar" :disabled="enviando" @click="emit('fechar')">Cancelar</button>
