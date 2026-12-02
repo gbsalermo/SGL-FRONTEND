@@ -97,6 +97,23 @@ describe('guardas de rota', () => {
     expect(destino('/meu-laboratorio')).toBe('/inicio')
   })
 
+  it('membro abre os relatorios de equipamentos (rota propria, nao a ficha :id)', () => {
+    entrarComo('PESQUISADOR', 'ATIVO', { laboratorios: [{ id: 'lab-1', nome: 'Lab', ativo: true }] })
+
+    expect(router.resolve('/meus-laboratorios/equipamentos/relatorios').name).toBe('solicitante-relatorio-equipamentos')
+    expect(destino('/meus-laboratorios/equipamentos/relatorios')).toBe(true)
+  })
+
+  it('quem nao tem laboratorio nao abre os relatorios de equipamentos', () => {
+    entrarComo('PESQUISADOR')
+
+    expect(destino('/meus-laboratorios/equipamentos/relatorios')).toBe('/inicio')
+  })
+
+  it('gestao tem rota propria para os relatorios de equipamentos', () => {
+    expect(router.resolve('/equipamentos/relatorios').name).toBe('gestao-relatorio-equipamentos')
+  })
+
   it('quem nao trabalha em nenhum laboratorio nao abre os equipamentos', () => {
     entrarComo('PESQUISADOR')
 
