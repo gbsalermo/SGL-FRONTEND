@@ -31,3 +31,13 @@ Cada aviso chega uma única vez. Se a data for reagendada, os avisos recomeçam 
 - O **e-mail** com o resumo só é enviado quando a função estiver ligada no servidor; ele sai apenas nos dias em que há aviso novo para você, com os itens do dia e os que continuam pendentes. Enquanto estiver desligada, os avisos aparecem só no sino.
 - O sino não é o mesmo que **Alertas operacionais** do menu da gestão, que mostra contadores de pedidos, estoque e validade.
 - Se você não é o responsável pelo laboratório, procure o gestor da unidade para atualizar o cadastro.
+
+## Anexos das manutenções
+
+Certificados de calibração, laudos e notas podem ficar guardados junto de cada manutenção.
+
+1. Abra o equipamento e, no histórico de **Manutenções**, clique em **Anexos** na manutenção desejada.
+2. Para enviar, escolha o arquivo (PDF, JPG ou PNG, até 10 MB) e clique em **Enviar**. Cada manutenção aceita até 20 anexos.
+3. Use **Baixar** para abrir uma cópia do arquivo e **Remover** para apagá-lo (o sistema pede confirmação).
+
+Enviar e remover ficam com o responsável pelo laboratório e com a gestão; os demais membros do laboratório consultam e baixam.
