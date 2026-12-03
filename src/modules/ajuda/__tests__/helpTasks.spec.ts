@@ -69,6 +69,11 @@ describe('helpTasks', () => {
     expect(posterUrl(task)).toBe('/ajuda/posters/informar-um-residuo.jpg')
   })
 
+  it('equipment and reservation tasks have their videos', () => {
+    expect(findHelpTask('equipamentos-e-manutencoes')?.video).toBe('21-equipamentos-e-manutencoes')
+    expect(findHelpTask('reservar-um-equipamento')?.video).toBe('22-reservar-um-equipamento')
+  })
+
   it('videoUrl is null for a text-only task', () => {
     const task: HelpTask = { id: 'x', title: 'X', group: 'solicitante', roles: '', keywords: [] }
     expect(videoUrl(task)).toBeNull()
