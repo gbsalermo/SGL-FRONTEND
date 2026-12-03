@@ -34,6 +34,9 @@ const ROUTE_HELP_RULES: RouteHelpRule[] = [
     match: exact('/reservas', '/minhas-reservas', '/equipamentos/reservas', '/equipamentos/minhas-reservas'),
     taskId: 'reservar-um-equipamento',
   },
+  // After the reservation routes, which also live under /equipamentos.
+  { match: exact('/equipamentos/relatorios', '/meus-laboratorios/equipamentos/relatorios'), taskId: 'relatorios' },
+  { match: (path) => prefix('/equipamentos')(path) || prefix('/meus-laboratorios/equipamentos')(path), taskId: 'equipamentos-e-manutencoes' },
   { match: exact('/projetos'), taskId: 'projeto-em-varios-laboratorios' },
   {
     match: exact(

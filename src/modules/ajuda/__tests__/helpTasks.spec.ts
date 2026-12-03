@@ -13,9 +13,9 @@ import {
 const ids = (tasks: { id: string }[]) => tasks.map((t) => t.id)
 
 describe('helpTasks', () => {
-  it('has the 22 tasks of the spec with unique ids', () => {
-    expect(HELP_TASKS).toHaveLength(22)
-    expect(new Set(ids(HELP_TASKS)).size).toBe(22)
+  it('has the 23 tasks of the spec with unique ids', () => {
+    expect(HELP_TASKS).toHaveLength(23)
+    expect(new Set(ids(HELP_TASKS)).size).toBe(23)
     for (const task of HELP_TASKS) {
       if (!task.video) continue // text-only task
       expect(task.video).toMatch(/^\d{2}-/)
@@ -40,6 +40,7 @@ describe('helpTasks', () => {
       'informar-um-residuo',
       'pedidos-dos-orientandos',
       'notificacoes-e-alertas-de-manutencao',
+      'equipamentos-e-manutencoes',
       'reservar-um-equipamento',
     ])
   })
