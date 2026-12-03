@@ -38,6 +38,12 @@ const ROUTE_TABLE: Array<[string, string]> = [
   ['/minhas-reservas', 'reservar-um-equipamento'],
   ['/equipamentos/reservas', 'reservar-um-equipamento'],
   ['/equipamentos/minhas-reservas', 'reservar-um-equipamento'],
+  ['/equipamentos', 'equipamentos-e-manutencoes'],
+  ['/equipamentos/0c6f-uuid', 'equipamentos-e-manutencoes'],
+  ['/meus-laboratorios/equipamentos', 'equipamentos-e-manutencoes'],
+  ['/meus-laboratorios/equipamentos/0c6f-uuid', 'equipamentos-e-manutencoes'],
+  ['/equipamentos/relatorios', 'relatorios'],
+  ['/meus-laboratorios/equipamentos/relatorios', 'relatorios'],
 ]
 
 const TABS: AbaCadastro[] = ['laboratorios', 'projetos', 'produtos', 'residuos-solucoes', 'classes-residuo', 'locais-armazenamento', 'permissoes']
