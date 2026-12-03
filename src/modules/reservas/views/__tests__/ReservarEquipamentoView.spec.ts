@@ -132,4 +132,41 @@ describe('ReservarEquipamentoView', () => {
     await arrastar(w, '2026-12-01', '08:00', '08:00')
     expect(w.find('[data-test="confirmacao"]').exists()).toBe(false)
   })
+
+  // Blocos passados/fora da janela têm aparência própria; sem legenda, parecem "livres" no tema escuro.
+  it('legendaExplicaOsBlocosIndisponiveis', async () => {
+    const w = await montar()
+    const itens = w.get('.reservas__legenda').findAll('li')
+    const indisponivel = itens.find((li) => li.text() === 'Indisponível')
+    expect(indisponivel?.find('.reservas__bloco--passado').exists()).toBe(true)
+  })
+
+  // No celular o painel nasce abaixo da grade, fora da tela: sem rolar, parece que o toque não fez nada.
+  it('confirmacaoRolaParaFicarVisivel', async () => {
+    const rolados: Element[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) { rolados.push(this) }
+    try {
+      const w = await montar()
+      await arrastar(w, '2026-12-03', '08:00', '08:00')
+      await flushPromises()
+      expect(rolados).toContain(w.get('[data-test="confirmacao"]').element)
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('detalheDaReservaRolaParaFicarVisivel', async () => {
+    const rolados: Element[] = []
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = function (this: Element) { rolados.push(this) }
+    try {
+      const w = await montar([reserva('2026-12-03T08:00:00', '2026-12-03T08:30:00', false)])
+      await bloco(w, '2026-12-03', '08:00').trigger('pointerdown')
+      await flushPromises()
+      expect(rolados).toContain(w.get('[data-test="detalhe-reserva"]').element)
+    } finally {
+      Element.prototype.scrollIntoView = original
+    }
+  })
 })
