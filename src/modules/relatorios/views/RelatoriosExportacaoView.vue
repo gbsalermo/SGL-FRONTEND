@@ -99,7 +99,7 @@ onMounted(async () => {
 
     <Teleport v-if="centralPronta" to=".relatorios-lista">
       <button
-        class="relatorio-opcao relatorio-opcao--pessoas"
+        class="relatorio-opcao relatorio-opcao--especial relatorio-opcao--pessoas"
         :class="{ 'relatorio-opcao--especial-ativo': relatorioEspecial === 'pessoas-laboratorio' }"
         data-relatorio-especial="pessoas-laboratorio"
         type="button"
@@ -116,7 +116,7 @@ onMounted(async () => {
       </button>
       <!-- Equipamentos e manutenções: mesma tela da área "Meus laboratórios", aqui com todos os laboratórios. -->
       <button
-        class="relatorio-opcao relatorio-opcao--equipamentos"
+        class="relatorio-opcao relatorio-opcao--especial relatorio-opcao--equipamentos"
         :class="{ 'relatorio-opcao--especial-ativo': relatorioEspecial === 'equipamentos' }"
         data-relatorio-especial="equipamentos"
         type="button"
@@ -165,8 +165,12 @@ onMounted(async () => {
 .relatorios-exportacao-view :deep(.relatorios-lista > .relatorio-opcao:first-child) {
   order: 1;
 }
+/* Pessoas por laboratório entra logo depois de Estagiários; os demais especiais ficam no fim da lista. */
 .relatorio-opcao--pessoas {
   order: 2 !important;
+}
+/* Cartões encaixados na central (pessoas, equipamentos): mesmo visual dos cartões nativos. */
+.relatorio-opcao--especial {
   width: 100%;
   min-height: 80px;
   display: flex;
@@ -182,11 +186,11 @@ onMounted(async () => {
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
-.relatorio-opcao--pessoas:hover {
+.relatorio-opcao--especial:hover {
   border-color: #aac3ed;
   background: #fbfdff;
 }
-.relatorio-opcao--pessoas .relatorio-opcao__icone {
+.relatorio-opcao--especial .relatorio-opcao__icone {
   width: 34px;
   min-width: 34px;
   height: 34px;
@@ -194,7 +198,7 @@ onMounted(async () => {
   place-items: center;
   color: #68768c;
 }
-.relatorio-opcao--pessoas .relatorio-opcao__icone svg {
+.relatorio-opcao--especial .relatorio-opcao__icone svg {
   width: 25px;
   height: 25px;
   fill: none;
@@ -203,17 +207,17 @@ onMounted(async () => {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.relatorio-opcao--pessoas .relatorio-opcao__texto {
+.relatorio-opcao--especial .relatorio-opcao__texto {
   min-width: 0;
   display: grid;
   gap: 4px;
 }
-.relatorio-opcao--pessoas .relatorio-opcao__texto strong {
+.relatorio-opcao--especial .relatorio-opcao__texto strong {
   color: inherit;
   font-size: 14px;
   font-weight: 700;
 }
-.relatorio-opcao--pessoas .relatorio-opcao__texto small {
+.relatorio-opcao--especial .relatorio-opcao__texto small {
   color: #74839b;
   font-size: 12px;
   line-height: 1.35;
