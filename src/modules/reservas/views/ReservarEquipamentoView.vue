@@ -99,6 +99,11 @@ function limparSelecao() {
   observacao.value = ''
 }
 
+// O painel fica abaixo da grade; no celular nasce fora da tela e o toque parece não ter efeito.
+// "nearest" não mexe na rolagem quando ele já está visível (caso comum no computador).
+const painel = ref<HTMLElement | null>(null)
+watch(painel, (el) => el?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' }))
+
 watch([equipamentoId, () => semana.value[0]], () => {
   limparSelecao()
   void carregarAgenda()
@@ -276,11 +281,12 @@ onBeforeUnmount(() => {
         <li><span class="reservas__bloco--minha" /> Sua reserva</li>
         <li><span class="reservas__bloco--ocupado" /> Ocupado</li>
         <li><span class="reservas__bloco--bloqueado" /> Manutenção</li>
+        <li><span class="reservas__bloco--passado" /> Indisponível</li>
       </ul>
     </template>
 
     <!-- Confirmação da seleção -->
-    <aside v-if="selecao" class="reservas__painel" data-test="confirmacao">
+    <aside v-if="selecao" ref="painel" class="reservas__painel" data-test="confirmacao">
       <h2>Nova reserva</h2>
       <p>{{ agenda?.equipamentoNome }} · {{ periodo(selecao.inicio, selecao.fim) }}</p>
       <label>
@@ -296,7 +302,7 @@ onBeforeUnmount(() => {
     </aside>
 
     <!-- Detalhes de uma reserva -->
-    <aside v-if="detalhe" class="reservas__painel" data-test="detalhe-reserva">
+    <aside v-if="detalhe" ref="painel" class="reservas__painel" data-test="detalhe-reserva">
       <h2>{{ detalhe.minha ? 'Sua reserva' : 'Reservado' }}</h2>
       <p>{{ periodo(detalhe.inicio, detalhe.fim) }} · {{ detalhe.usuarioNome }}</p>
       <p v-if="detalhe.observacao">{{ detalhe.observacao }}</p>
@@ -335,8 +341,14 @@ onBeforeUnmount(() => {
 .reservas__bloco--livre:hover { border-color: var(--sgl-primary); }
 .reservas__bloco--minha { background: color-mix(in srgb, var(--sgl-primary) 30%, var(--sgl-surface)); border-color: var(--sgl-primary); }
 .reservas__bloco--ocupado { background: color-mix(in srgb, var(--sgl-neutral) 25%, var(--sgl-surface)); }
-.reservas__bloco--bloqueado { background: color-mix(in srgb, var(--sgl-warning) 25%, var(--sgl-surface)); cursor: not-allowed; }
-.reservas__bloco--passado, .reservas__bloco--foraDaJanela { background: var(--sgl-surface-soft, var(--sgl-surface)); opacity: 0.45; cursor: not-allowed; }
+.reservas__bloco--bloqueado { background: color-mix(in srgb, var(--sgl-warning) 40%, var(--sgl-surface)); cursor: not-allowed; }
+/* Hachurado em vez de só esmaecer: no tema escuro a opacidade sozinha deixava o bloco igual ao livre. */
+.reservas__bloco--passado, .reservas__bloco--foraDaJanela {
+  background-color: var(--sgl-surface-soft, var(--sgl-surface));
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--sgl-text-muted) 35%, transparent) 5px 6px);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
 .reservas__bloco--arraste { background: color-mix(in srgb, var(--sgl-success) 35%, var(--sgl-surface)); border-color: var(--sgl-success); }
 .reservas__bloco--conflito { outline: 2px dashed var(--sgl-warning); }
 .reservas__legenda { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
