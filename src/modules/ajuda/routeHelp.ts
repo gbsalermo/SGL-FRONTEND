@@ -30,6 +30,10 @@ const ROUTE_HELP_RULES: RouteHelpRule[] = [
   // The list is where the import starts (step 1 of the text opens "Vínculos de usuários").
   { match: exact('/administracao/cadastros/vinculos', '/administracao/cadastros/vinculos/importar', '/meu-laboratorio', '/equipe-do-laboratorio'), taskId: 'importar-pessoa-da-embrapa' },
   { match: exact('/estagiarios'), taskId: 'acompanhar-estagiarios' },
+  {
+    match: exact('/reservas', '/minhas-reservas', '/equipamentos/reservas', '/equipamentos/minhas-reservas'),
+    taskId: 'reservar-um-equipamento',
+  },
   { match: exact('/projetos'), taskId: 'projeto-em-varios-laboratorios' },
   {
     match: exact(
