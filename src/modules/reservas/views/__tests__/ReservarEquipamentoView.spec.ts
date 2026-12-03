@@ -41,7 +41,10 @@ async function montar(reservas: unknown[] = []) {
   useSessionStore().usuario = usuarioDeTeste('PESQUISADOR', { laboratorios: [{ id: 'l-meu', nome: 'Química', ativo: true }] })
   mocks.listarReservaveis.mockResolvedValue(equipamentos)
   mocks.agenda.mockResolvedValue(agenda(reservas))
-  const wrapper = mount(ReservarEquipamentoView, { attachTo: document.body })
+  const wrapper = mount(ReservarEquipamentoView, {
+    attachTo: document.body,
+    global: { stubs: { RouterLink: { props: ['to'], template: '<a :href="to"><slot /></a>' } } },
+  })
   await flushPromises()
   return wrapper
 }
@@ -131,6 +134,12 @@ describe('ReservarEquipamentoView', () => {
     const w = await montar()
     await arrastar(w, '2026-12-01', '08:00', '08:00')
     expect(w.find('[data-test="confirmacao"]').exists()).toBe(false)
+  })
+
+  // A lista de reservas da pessoa precisa ser alcançável a partir da própria tela de reserva.
+  it('linkParaMinhasReservasNaAreaDoSolicitante', async () => {
+    const w = await montar()
+    expect(w.get('[data-test="link-minhas-reservas"]').attributes('href')).toBe('/minhas-reservas')
   })
 
   // Blocos passados/fora da janela têm aparência própria; sem legenda, parecem "livres" no tema escuro.

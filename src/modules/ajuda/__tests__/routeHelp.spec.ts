@@ -34,6 +34,10 @@ const ROUTE_TABLE: Array<[string, string]> = [
   ['/administracao/cadastros/modelos-residuo', 'modelos-de-solucao-e-de-residuo'],
   ['/administracao/cadastros/modelos-solucao', 'modelos-de-solucao-e-de-residuo'],
   ['/administracao/cadastros/residuos-solucoes', 'modelos-de-solucao-e-de-residuo'],
+  ['/reservas', 'reservar-um-equipamento'],
+  ['/minhas-reservas', 'reservar-um-equipamento'],
+  ['/equipamentos/reservas', 'reservar-um-equipamento'],
+  ['/equipamentos/minhas-reservas', 'reservar-um-equipamento'],
 ]
 
 const TABS: AbaCadastro[] = ['laboratorios', 'projetos', 'produtos', 'residuos-solucoes', 'classes-residuo', 'locais-armazenamento', 'permissoes']

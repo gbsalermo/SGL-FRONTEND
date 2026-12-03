@@ -46,6 +46,10 @@ const diaVisivel = ref(0)
 let consulta: MediaQueryList | null = null
 const aoMudarLargura = () => { estreita.value = Boolean(consulta?.matches) }
 
+// A mesma tela existe nas duas áreas; o link precisa ficar na área em que a pessoa está.
+const rotaMinhasReservas = computed(() =>
+  route.path.startsWith('/equipamentos/') ? '/equipamentos/minhas-reservas' : '/minhas-reservas')
+
 const semana = computed(() => semanaDe(referencia.value))
 const diasExibidos = computed(() => (estreita.value ? [semana.value[diaVisivel.value]] : semana.value))
 const blocos = computed(() => blocosDoDia(agenda.value?.turnos ?? []))
@@ -225,7 +229,10 @@ onBeforeUnmount(() => {
 <template>
   <section class="reservas">
     <header class="reservas__topo">
-      <h1>Reservar equipamento</h1>
+      <div class="reservas__titulo">
+        <h1>Reservar equipamento</h1>
+        <router-link :to="rotaMinhasReservas" data-test="link-minhas-reservas">Minhas reservas</router-link>
+      </div>
       <label>
         <span>Equipamento</span>
         <select v-model="equipamentoId" data-test="equipamento">
@@ -327,6 +334,8 @@ onBeforeUnmount(() => {
 .reservas { display: flex; flex-direction: column; gap: 14px; color: var(--sgl-text); }
 .reservas__topo { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
 .reservas__topo h1 { margin: 0; font-size: 22px; }
+.reservas__titulo { display: flex; flex-direction: column; gap: 2px; }
+.reservas__titulo a { font-size: 13px; color: var(--sgl-primary); }
 .reservas__topo label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; min-width: min(420px, 100%); }
 .reservas__topo select, .reservas__painel input { padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
 .reservas__semana { display: flex; gap: 8px; align-items: center; }
