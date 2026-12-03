@@ -28,4 +28,17 @@ describe('RelatoriosExportacaoView - equipamentos', () => {
     expect(document.querySelector('[data-test="painel-relatorio-equipamentos"]')).not.toBeNull()
     wrapper.unmount()
   })
+
+  // Os cartões encaixados na central dividem o mesmo estilo; o de equipamentos tinha ficado sem
+  // borda e com o texto desalinhado porque o CSS só existia para o de pessoas.
+  it('cartoesEspeciaisUsamOMesmoEstiloDeCartao', async () => {
+    const wrapper = mount(RelatoriosExportacaoView, { attachTo: document.body })
+    await flushPromises()
+
+    for (const tipo of ['pessoas-laboratorio', 'equipamentos']) {
+      const cartao = document.querySelector(`[data-relatorio-especial="${tipo}"]`)
+      expect(cartao?.classList.contains('relatorio-opcao--especial'), tipo).toBe(true)
+    }
+    wrapper.unmount()
+  })
 })
