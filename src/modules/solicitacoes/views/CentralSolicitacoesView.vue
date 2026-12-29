@@ -53,23 +53,23 @@ const opcoesVisiveis = computed(() => servicos.value.map((servico) => acompanhar
 </template>
 
 <style scoped>
-.central-solicitacoes { max-width: 1120px; margin: 0 auto; padding: 4px 0 28px; color: var(--sgl-text); }
-.central-solicitacoes__header { margin-bottom: 22px; }
+.central-solicitacoes { width: 100%; max-width: 1560px; margin: 0 auto; padding: 4px 0 28px; color: var(--sgl-text); }
+.central-solicitacoes__header { margin-bottom: 26px; }
 .central-solicitacoes__eyebrow { margin: 0 0 5px; color: var(--sgl-primary); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
-.central-solicitacoes h1 { margin: 0; font-size: 24px; }
-.central-solicitacoes__header p:last-child { margin: 7px 0 0; color: var(--sgl-text-muted); }
-.central-solicitacoes__tabs { display: inline-flex; gap: 4px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); }
-.central-solicitacoes__tabs button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: var(--sgl-text-muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.central-solicitacoes h1 { margin: 0; font-size: 31px; }
+.central-solicitacoes__header p:last-child { margin: 8px 0 0; color: var(--sgl-text-muted); font-size: 14px; }
+.central-solicitacoes__tabs { display: inline-flex; gap: 4px; margin-bottom: 22px; padding: 4px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); }
+.central-solicitacoes__tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 7px; background: transparent; color: var(--sgl-text-muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .central-solicitacoes__tabs button.is-active { background: var(--sgl-primary); color: #fff; }
-.central-solicitacoes__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.central-solicitacoes__card { min-width: 0; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 13px; padding: 17px; border: 1px solid var(--sgl-border); border-radius: 12px; background: var(--sgl-surface); }
-.central-solicitacoes__icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--sgl-primary) 10%, var(--sgl-surface)); color: var(--sgl-primary); font-size: 20px; }
+.central-solicitacoes__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.central-solicitacoes__card { min-width: 0; min-height: 112px; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 22px; border: 1px solid var(--sgl-border); border-radius: 12px; background: var(--sgl-surface); }
+.central-solicitacoes__icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 10px; background: color-mix(in srgb, var(--sgl-primary) 10%, var(--sgl-surface)); color: var(--sgl-primary); }
 .central-solicitacoes__icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .central-solicitacoes__copy { min-width: 0; }
-.central-solicitacoes__copy h2 { margin: 0; font-size: 15px; }
-.central-solicitacoes__copy p { margin: 5px 0 0; color: var(--sgl-text-muted); font-size: 12px; line-height: 1.45; }
-.central-solicitacoes__link { white-space: nowrap; color: var(--sgl-primary); font-size: 13px; font-weight: 700; text-decoration: none; }
+.central-solicitacoes__copy h2 { margin: 0; font-size: 17px; }
+.central-solicitacoes__copy p { margin: 6px 0 0; color: var(--sgl-text-muted); font-size: 14px; line-height: 1.5; }
+.central-solicitacoes__link { min-height: 42px; display: inline-flex; align-items: center; white-space: nowrap; padding: 0 2px 0 12px; color: var(--sgl-primary); font-size: 15px; font-weight: 700; text-decoration: none; }
 .central-solicitacoes__link:hover { text-decoration: underline; }
 @media (max-width: 720px) { .central-solicitacoes { padding: 0 0 24px; } .central-solicitacoes__grid { grid-template-columns: 1fr; } }
-@media (max-width: 460px) { .central-solicitacoes__card { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 13px; } .central-solicitacoes__icon { width: 36px; height: 36px; } .central-solicitacoes__link { grid-column: 2; } }
+@media (max-width: 460px) { .central-solicitacoes h1 { font-size: 26px; } .central-solicitacoes__card { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px; } .central-solicitacoes__icon { width: 40px; height: 40px; } .central-solicitacoes__link { grid-column: 2; justify-self: start; padding-left: 0; } }
 </style>

@@ -17,6 +17,10 @@ const router = useRouter()
 const route = useRoute()
 const session = useSessionStore()
 const profilePreferences = useProfilePreferencesStore()
+const mostrarVoltarSolicitacoes = computed(() => [
+  '/pedidos/novo', '/meus-pedidos', '/solucoes/solicitar', '/minhas-solucoes',
+  '/residuos/novo', '/meus-residuos', '/reservas', '/minhas-reservas',
+].includes(route.path))
 
 const configuracoesAbertas = ref(false)
 const apelidoEdicao = ref('')
@@ -192,6 +196,10 @@ function sair() {
       </header>
 
       <main class="solicitante-main">
+        <router-link v-if="mostrarVoltarSolicitacoes" class="solicitante-main__back" to="/minhas-solicitacoes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" /></svg>
+          Voltar para solicitações
+        </router-link>
         <router-view />
       </main>
     </div>
@@ -461,6 +469,10 @@ function sair() {
   padding: 30px;
   background: radial-gradient(circle at top left, rgb(45 107 196 / 6%), transparent 28%), var(--sgl-background);
 }
+
+.solicitante-main__back { width: fit-content; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0 13px; border: 1px solid var(--sgl-border); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-primary); font-size: 14px; font-weight: 700; text-decoration: none; }
+.solicitante-main__back:hover { background: color-mix(in srgb, var(--sgl-primary) 6%, var(--sgl-surface)); }
+.solicitante-main__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .profile-backdrop {
   position: fixed;
