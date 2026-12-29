@@ -1,6 +1,6 @@
 # SGL — Bloco 3.2-A: roteiro de validação
 
-Base provisória: frontend `1939e43`, backend `758040b`. A branch `review/3.2-equipamentos` contém este conjunto; `review/etapa-03-integracao-visual` aguarda a validação do responsável. Não corresponde a homologação institucional nem autoriza merge na release ou main.
+Base provisória: frontend `1939e43`, backend `758040b`. A branch de trabalho é `review/etapa-03-revisao-visual`, para os blocos 3.1 a 3.9 da Etapa 3. A branch `review/etapa-03-integracao-visual` aguarda a validação da Etapa 3 completa antes de receber sua integração. Não corresponde a homologação institucional nem autoriza merge na release ou main.
 
 ## Preparação
 
@@ -44,7 +44,7 @@ Base provisória: frontend `1939e43`, backend `758040b`. A branch `review/3.2-eq
 
 ## Resultado e próximo passo
 
-Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observado e causa quando conhecida. Validação local do usuário pendente. Somente depois da confirmação integrar a branch específica na branch temporária; manter main/release e GitLab sem alterações. A listagem e ficha ainda aguardam 3.2-B e os ajustes mais amplos de formulário/acessibilidade aguardam 3.2-C.
+Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observado e causa quando conhecida. Validação local do usuário pendente. Os blocos 3.2-B, 3.2-C e 3.2-D continuam nesta mesma branch de trabalho. Somente após concluir e validar os blocos 3.1 a 3.9 a Etapa 3 completa será integrada em `review/etapa-03-integracao-visual`; manter main/release e GitLab sem alterações.
 
 ## Evidências deste conjunto
 
