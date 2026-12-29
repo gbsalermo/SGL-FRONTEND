@@ -63,6 +63,10 @@ describe('podeVerEquipamentos', () => {
     expect(podeGerirLaboratorio(responsavel, 'lab-2')).toBe(false)
   })
 
+  it('gestor abre o inventário pela área de gestão', () => {
+    expect(podeVerEquipamentos({ papeis: ['GESTOR'] })).toBe(true)
+  })
+
   it('quem nao tem laboratorio nem papel de administrador nao ve', () => {
     expect(podeVerEquipamentos({ papeis: [], laboratorios: [] })).toBe(false)
   })

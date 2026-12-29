@@ -1,4 +1,4 @@
-import { type ComAcesso, ehAdmin, ehGestao, ehResponsavel } from '@/modules/auth/papeis'
+import { type ComAcesso, ehGestao, ehResponsavel } from '@/modules/auth/papeis'
 
 /** Laboratório como vem na sessão: id e, quando disponível, o nome. */
 interface LaboratorioDaSessao {
@@ -52,5 +52,5 @@ export function laboratoriosVisiveis(usuario: ComLaboratorios | null | undefined
 
 /** Mostra a interface de inventário para gestão e responsáveis, não para membros/estagiários. */
 export function podeVerEquipamentos(usuario: ComLaboratorios | null | undefined): boolean {
-  return ehAdmin(usuario) || ehResponsavel(usuario)
+  return ehGestao(usuario) || ehResponsavel(usuario)
 }

@@ -106,6 +106,11 @@ describe('guardas de rota', () => {
     expect(destino('/meus-laboratorios/equipamentos/relatorios')).toBe(true)
   })
 
+  it('gestor mantém acesso à tela de equipamentos pela área de gestão', () => {
+    entrarComo('GESTOR')
+    expect(destino('/equipamentos')).toBe(true)
+  })
+
   it('membro não abre os relatorios de equipamentos', () => {
     entrarComo('PESQUISADOR', 'ATIVO', { laboratorios: [{ id: 'lab-1', nome: 'Lab', ativo: true }] })
 
