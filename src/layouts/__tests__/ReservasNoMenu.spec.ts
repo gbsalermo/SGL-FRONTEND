@@ -18,7 +18,7 @@ vi.mock('@/services/gestaoShellService', () => ({
   },
 }))
 
-async function montar(layout: typeof GestaoLayout | typeof SolicitanteLayout, perfil: PerfilDeTeste) {
+async function montar(layout: typeof GestaoLayout | typeof SolicitanteLayout, perfil: PerfilDeTeste, path = '/') {
   setActivePinia(createPinia())
   const usuario: UsuarioSessao = {
     id: 'u-1', nome: 'Fulano', email: 'f@embrapa.br', ...acessoDe(perfil), cargo: null, responsavelPor: [], situacao: 'ATIVO',
@@ -26,7 +26,7 @@ async function montar(layout: typeof GestaoLayout | typeof SolicitanteLayout, pe
   }
   useSessionStore().$patch({ token: 'jwt', usuario, expiraEm: Date.now() + 60_000 })
   const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:p(.*)*', component: { template: '<div />' } }] })
-  await router.push('/')
+  await router.push(path)
   await router.isReady()
   const wrapper = mount(layout, {
     global: {
@@ -35,10 +35,10 @@ async function montar(layout: typeof GestaoLayout | typeof SolicitanteLayout, pe
     },
   })
   await flushPromises()
-  return wrapper
+  return { wrapper, router }
 }
 
-const hrefs = (w: Awaited<ReturnType<typeof montar>>) => w.findAll('a').map((a) => a.attributes('href'))
+const hrefs = (w: Awaited<ReturnType<typeof montar>>) => w.wrapper.findAll('a').map((a) => a.attributes('href'))
 
 // A central de solicitações reúne abertura e acompanhamento, incluindo reservas.
 describe('central de solicitações no menu', () => {
@@ -51,11 +51,27 @@ describe('central de solicitações no menu', () => {
     expect(hrefs(w)).not.toContain('/minhas-reservas')
   })
 
+  it('solicitante retorna à central pela seta do topo', async () => {
+    const w = await montar(SolicitanteLayout, 'TECNICO', '/reservas')
+    const voltar = w.wrapper.get('button[aria-label="Voltar para solicitações"]')
+    await voltar.trigger('click')
+    await flushPromises()
+    expect(w.router.currentRoute.value.path).toBe('/minhas-solicitacoes')
+  })
+
   it('gestão acessa a central e mantém equipamentos em operação', async () => {
     const w = await montar(GestaoLayout, 'GESTOR')
     expect(hrefs(w)).toContain('/solicitacoes')
     expect(hrefs(w)).toContain('/equipamentos')
     expect(hrefs(w)).not.toContain('/equipamentos/reservas')
     expect(hrefs(w)).not.toContain('/equipamentos/minhas-reservas')
+  })
+
+  it('gestão retorna à central pela seta do topo', async () => {
+    const w = await montar(GestaoLayout, 'GESTOR', '/equipamentos/reservas')
+    const voltar = w.wrapper.get('button.gestao-topbar__back')
+    await voltar.trigger('click')
+    await flushPromises()
+    expect(w.router.currentRoute.value.path).toBe('/solicitacoes')
   })
 })

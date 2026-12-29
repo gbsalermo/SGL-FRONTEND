@@ -55,3 +55,11 @@ Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observa
 - VIS-08/09: em 320 px o contêiner da tabela tinha largura visível 288 px e conteúdo 823 px; foi possível rolar de 0 a 535 px. O modal não teve overflow horizontal; após rolar verticalmente foi possível preencher e clicar em Salvar. Os casos são simulados e não equivalem a testes de toque físico.
 - B32-01: após baixa simulada, a ficha exibiu Inativo e Indisponível para reserva, sem link de agenda. Cadastro, edição, flag e baixa com API sintética foram exercitados; persistência, efeitos colaterais da baixa e autorização real não foram verificados.
 - Os diálogos ainda não implementam gerenciamento completo de foco ou Escape; esse ajuste está previsto para 3.2-C. O shell mobile possui pendências próprias de 3.1. A validação pelo usuário permanece pendente.
+
+## Reexecução da suíte após ajustes da central de solicitações
+
+- A suíte padrão do frontend passou: **87 arquivos e 495 testes aprovados**.
+- Os testes direcionados da central e da seta de retorno passaram: **2 arquivos e 7 testes aprovados**. A suíte completa acrescentou cinco verificações para os destinos por perfil e o retorno à central nos layouts de solicitante e gestão.
+- `npm run build` passou após os ajustes visuais e de navegação.
+- O jsdom emitiu avisos `Window's scrollTo() method` durante alguns testes; não houve falha associada e a execução terminou aprovada.
+- Esses resultados não comprovam persistência nem autorização com o backend real. O ciclo de cadastro, edição, configuração de reserva e baixa continua dependendo da execução manual com banco isolado e registros fictícios, conforme o roteiro acima.
