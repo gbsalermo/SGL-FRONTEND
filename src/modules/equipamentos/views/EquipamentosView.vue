@@ -55,6 +55,12 @@ const podeEscrever = computed(() => Boolean(laboratorioId.value) && podeGerirLab
 const visiveis = computed(() =>
   mostrarInativos.value ? equipamentos.value : equipamentos.value.filter((e) => e.situacao !== 'INATIVO'))
 const semNenhum = computed(() => !carregando.value && equipamentos.value.length === 0)
+let cargaAtual = 0
+
+function podeAlterar(e: EquipamentoResponse) {
+  return !carregando.value && e.laboratorioId === laboratorioId.value
+    && e.situacao !== 'INATIVO' && podeGerirLaboratorio(session.usuario, e.laboratorioId)
+}
 
 function detalhe(e: EquipamentoResponse) {
   const nome = areaSolicitante.value ? 'solicitante-equipamento-detalhe' : 'gestao-equipamento-detalhe'
@@ -79,7 +85,9 @@ async function carregarLaboratorios() {
 }
 
 async function carregarEquipamentos() {
-  if (!laboratorioId.value) {
+  const carga = ++cargaAtual
+  const laboratorio = laboratorioId.value
+  if (!laboratorio) {
     equipamentos.value = []
     carregando.value = false
     return
@@ -87,16 +95,31 @@ async function carregarEquipamentos() {
   carregando.value = true
   erro.value = ''
   try {
-    equipamentos.value = await equipamentoService.listarPorLaboratorio(laboratorioId.value)
+    const resultado = await equipamentoService.listarPorLaboratorio(laboratorio)
+    if (carga === cargaAtual && laboratorio === laboratorioId.value) {
+      if (resultado.some((e) => e.laboratorioId !== laboratorio)) {
+        equipamentos.value = []
+        erro.value = 'A lista recebida contém equipamentos de outro laboratório. Recarregue a página.'
+      } else {
+        equipamentos.value = resultado
+      }
+    }
   } catch (e) {
-    erro.value = mensagemDeErro(e, 'Não foi possível carregar os equipamentos.')
+    if (carga === cargaAtual && laboratorio === laboratorioId.value) {
+      erro.value = mensagemDeErro(e, 'Não foi possível carregar os equipamentos.')
+    }
   } finally {
-    carregando.value = false
+    if (carga === cargaAtual && laboratorio === laboratorioId.value) carregando.value = false
   }
 }
 
 // Trocar de laboratório guarda a escolha na URL e recarrega a lista.
 watch(laboratorioId, (id) => {
+  equipamentos.value = []
+  formAberto.value = false
+  editando.value = null
+  baixando.value = null
+  erroDialogo.value = ''
   if (id && route.query.laboratorio !== id) void router.replace({ query: { ...route.query, laboratorio: id } })
   void carregarEquipamentos()
 })
@@ -108,6 +131,7 @@ function abrirCadastro() {
 }
 
 function abrirEdicao(e: EquipamentoResponse) {
+  if (!podeAlterar(e)) return
   editando.value = e
   erroDialogo.value = ''
   formAberto.value = true
@@ -129,6 +153,7 @@ async function salvarEquipamento(payload: EquipamentoRequest) {
 }
 
 function abrirBaixa(e: EquipamentoResponse) {
+  if (!podeAlterar(e)) return
   baixando.value = e
   erroDialogo.value = ''
 }
@@ -164,7 +189,7 @@ onMounted(async () => {
       </div>
       <label v-if="laboratorios.length > 0" class="equipamentos__campo">
         <span>Laboratório</span>
-        <select v-model="laboratorioId" data-test="laboratorio">
+        <select v-model="laboratorioId" :disabled="enviando" data-test="laboratorio">
           <option v-for="lab in laboratorios" :key="lab.id" :value="lab.id">{{ lab.nome }}</option>
         </select>
       </label>
@@ -201,7 +226,8 @@ onMounted(async () => {
 
       <p v-else-if="visiveis.length === 0" class="equipamentos__vazio">Nenhum equipamento ativo. Marque “Mostrar equipamentos inativos” para ver os demais.</p>
 
-      <table v-else class="equipamentos__tabela">
+      <div v-else class="equipamentos__tabela-container" role="region" aria-label="Lista de equipamentos" tabindex="0">
+      <table class="equipamentos__tabela">
         <thead>
           <tr>
             <th>Nome</th><th>Marca / modelo</th><th>Nº de série</th><th>Patrimônio</th><th>Situação</th><th>Próxima manutenção</th><th />
@@ -221,7 +247,7 @@ onMounted(async () => {
               <template v-else>—</template>
             </td>
             <td class="equipamentos__acoes">
-              <template v-if="podeEscrever && e.situacao !== 'INATIVO'">
+              <template v-if="podeAlterar(e)">
                 <button type="button" data-test="editar" @click="abrirEdicao(e)">Editar</button>
                 <button type="button" data-test="baixar" @click="abrirBaixa(e)">Dar baixa</button>
               </template>
@@ -229,11 +255,12 @@ onMounted(async () => {
           </tr>
         </tbody>
       </table>
+      </div>
     </template>
 
     <EquipamentoFormDialog
       :aberto="formAberto"
-      :laboratorio-id="laboratorioId"
+      :laboratorio-id="editando?.laboratorioId ?? laboratorioId"
       :equipamento="editando"
       :enviando="enviando"
       :erro="erroDialogo"
@@ -252,19 +279,20 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.equipamentos { display: flex; flex-direction: column; gap: 16px; }
+.equipamentos { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .equipamentos__cabecalho { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
 .equipamentos__cabecalho h1 { margin: 0 0 4px; }
 .equipamentos__cabecalho p { margin: 0; color: var(--sgl-text-muted); }
-.equipamentos__campo { display: grid; gap: 4px; font-size: 13px; }
-.equipamentos__campo select { padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
+.equipamentos__campo { display: grid; gap: 4px; min-width: 0; max-width: 100%; font-size: 13px; }
+.equipamentos__campo select { min-width: 0; max-width: 100%; padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
 .equipamentos__barra { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.equipamentos__botoes { display: flex; gap: 8px; align-items: center; }
+.equipamentos__botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .equipamentos__link-relatorios { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); text-decoration: none; }
 .equipamentos__check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 .equipamentos__erro { color: var(--sgl-error); }
 .equipamentos__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }
-.equipamentos__tabela { width: 100%; border-collapse: collapse; background: var(--sgl-surface); color: var(--sgl-text); }
+.equipamentos__tabela-container { min-width: 0; max-width: 100%; overflow-x: auto; }
+.equipamentos__tabela { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--sgl-surface); color: var(--sgl-text); }
 .equipamentos__tabela th, .equipamentos__tabela td { padding: 10px 12px; border-bottom: 1px solid var(--sgl-border); text-align: left; font-size: 14px; }
 .equipamentos__acoes { display: flex; gap: 8px; justify-content: flex-end; }
 .equipamentos__acoes button, .btn-primario { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); cursor: pointer; }

@@ -1,0 +1,57 @@
+# SGL — Bloco 3.2-A: roteiro de validação
+
+Base provisória: frontend `1939e43`, backend `758040b`. A branch `review/3.2-equipamentos` contém este conjunto; `review/etapa-03-integracao-visual` aguarda a validação do responsável. Não corresponde a homologação institucional nem autoriza merge na release ou main.
+
+## Preparação
+
+1. Confirme `git status` antes de trocar de branch: preserve alterações locais próprias antes de continuar. Trabalhe com frontend da branch específica e backend compatível com a release provisória.
+2. Execute o sistema em ambiente local de testes, com banco separado e dados fictícios. Cadastro, edição e principalmente baixa modificam dados: não use equipamento real ou produção. A baixa pode cancelar agendamentos e reservas futuras e suspender planos; utilize apenas registros de teste.
+3. Prepare dois laboratórios de teste na mesma unidade, A e B, cada um com equipamento de nome identificável. Para o teste de permissões, use uma pessoa responsável pelo A e apenas membro do B, e outra somente membro. Gestão deve enxergar ambos. Use dados e permissões reais de teste fornecidos pelo ambiente; não invente credenciais.
+4. Registre para cada cenário perfil, laboratório, dimensões de tela, resultado e eventual mensagem/imagem. O navegador redimensionado não substitui posterior teste físico em celular.
+
+## Roteiro funcional ponta a ponta
+
+### 1. Cadastro, edição e consulta
+
+1. Entre como gestor ou responsável pelo laboratório A. Selecione A e cadastre um equipamento fictício com nome, marca, modelo, número de série e patrimônio únicos. Verifique que a opção de reserva começa desmarcada.
+2. Salve e confirme que o equipamento aparece na lista de A, na ficha individual e não aparece na lista de B. Na ficha, confira os dados cadastrados.
+3. Volte, edite o equipamento, altere um dado identificável, habilite a opção de reserva e salve. Reabra edição e ficha; confira que os dados e a opção permaneceram marcados. Não é necessário concluir uma reserva para este bloco.
+4. Desabilite novamente a opção, salve e confira que a ficha não anuncia disponibilidade. Reabilite para o cenário de baixa. Observe mensagens de erro e sucesso; se alguma falha impedir o fluxo, registre e pare.
+
+**Esperado:** dados consistentes entre lista, edição e ficha; configuração de reserva coerente, sem alteração de laboratório. Não existe etapa de aprovação de cadastro neste fluxo específico; outros módulos devem ter seus próprios ciclos completos.
+
+### 2. Troca de laboratório e perfis
+
+1. Com equipamentos identificáveis em A e B, alterne repetidamente A → B → A, inclusive com rede lenta simulada nas ferramentas do navegador. Observe a tabela depois de cada carregamento.
+2. Como responsável pelo A e membro do B, confirme que A mostra Editar e Dar baixa e B apenas consulta. Repita a troca rápida em ambas as direções: nenhuma linha de B deve surgir sob o seletor A, ou vice-versa, nem receber ações por causa do laboratório errado.
+3. Abra a ficha de cada equipamento e volte; confira o laboratório. Se a API retornar algum erro de carregamento, confirme que não aparece uma lista antiga como se pertencesse ao laboratório atual.
+4. Repita com um perfil apenas membro: a consulta deve funcionar para laboratórios autorizados, sem botões de cadastro, edição ou baixa. Depois verifique gestão em ambos. A autorização efetiva do servidor exige teste integrado próprio; ocultação de botões é somente um dos critérios.
+
+**Esperado:** seletor, dados e ações sempre correspondem ao mesmo laboratório. Se a resposta contiver um laboratório inesperado, a tela deve apresentar erro em vez de disponibilizar ações.
+
+### 3. Baixa e equipamento inativo
+
+1. Em ambiente de teste, usando o equipamento de teste criado e habilitado para reserva, escolha Dar baixa. Verifique que não é possível confirmar sem motivo nem com data futura.
+2. Informe data válida e motivo de teste e confirme. Se a API bloquear por manutenção aberta ou outra regra, anote a mensagem e trate o pré-requisito em um cenário apropriado, sem modificar dados reais.
+3. Confira que a linha desaparece da lista padrão. Marque Mostrar equipamentos inativos e abra a ficha. Verifique situação Inativo, data/motivo e a mensagem de indisponibilidade para reserva; o selo verde e o link Ver agenda não devem aparecer.
+4. Confira que a linha inativa não oferece Editar ou Dar baixa. Não é necessário criar/cancelar reserva ou executar manutenção neste bloco; os efeitos integrados ficam para os blocos próprios.
+
+### 4. Mobile, tablet, desktop e tema
+
+1. Em 320, 390, 768, 1024 e largura desktop, abra a lista com nomes e números de série longos. Role a tabela horizontalmente dentro de seu contêiner e alcance Nome, Situação, Editar e Dar baixa; teste foco e navegação por teclado.
+2. Abra cadastro e edição em 320 e 390 px. Percorra todos os campos, role verticalmente até Cancelar e Salvar e verifique que os controles estão acessíveis, sem corte horizontal. Compare em claro e escuro. Repita a baixa quando houver dados fictícios descartáveis.
+3. Distinga eventuais dificuldades da navegação global já registradas no Bloco 3.1 das falhas específicas da tabela e do formulário. Registre capturas e as dimensões da janela.
+
+## Resultado e próximo passo
+
+Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observado e causa quando conhecida. Validação local do usuário pendente. Somente depois da confirmação integrar a branch específica na branch temporária; manter main/release e GitLab sem alterações. A listagem e ficha ainda aguardam 3.2-B e os ajustes mais amplos de formulário/acessibilidade aguardam 3.2-C.
+
+## Evidências deste conjunto
+
+- `VITE_API_BASE_URL=/api npm run build`: aprovado com Node 24.24.0 e npm 11.21.3.
+- Testes direcionados de troca de laboratório, ficha/flag, botão de relatório e formulário: executados no frontend; resultado informado na entrega junto ao commit. A ampliação geral da suíte permanece adiada.
+- Chromium headless com dados e respostas HTTP simulados: repetidos 12 cenários de perfil/tema/largura, além de duas verificações de rolagem e clique em 320/390 px. Sem endpoints simulados desconhecidos nem erros JS não tratados nesses cenários.
+- FRONT-01: resposta tardia A/B e B/A não substituiu a lista do laboratório selecionado; os botões ficaram associados ao laboratório correto. A validação real com o backend e perfis institucionais permanece pendente.
+- VIS-08/09: em 320 px o contêiner da tabela tinha largura visível 288 px e conteúdo 823 px; foi possível rolar de 0 a 535 px. O modal não teve overflow horizontal; após rolar verticalmente foi possível preencher e clicar em Salvar. Os casos são simulados e não equivalem a testes de toque físico.
+- B32-01: após baixa simulada, a ficha exibiu Inativo e Indisponível para reserva, sem link de agenda. Cadastro, edição, flag e baixa com API sintética foram exercitados; persistência, efeitos colaterais da baixa e autorização real não foram verificados.
+- Os diálogos ainda não implementam gerenciamento completo de foco ou Escape; esse ajuste está previsto para 3.2-C. O shell mobile possui pendências próprias de 3.1. A validação pelo usuário permanece pendente.

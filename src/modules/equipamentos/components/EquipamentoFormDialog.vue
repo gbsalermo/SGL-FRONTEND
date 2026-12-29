@@ -111,3 +111,16 @@ function salvar() {
     </section>
   </div>
 </template>
+
+<style scoped>
+.eq-card, .eq-form, .eq-form label, .eq-row { min-width: 0; }
+.eq-card { box-sizing: border-box; }
+.eq-form input:not([type='checkbox']), .eq-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.eq-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.eq-check span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .eq-card { padding: 20px 16px; }
+  .eq-row { grid-template-columns: minmax(0, 1fr); }
+  .eq-card footer { flex-wrap: wrap; }
+}
+</style>

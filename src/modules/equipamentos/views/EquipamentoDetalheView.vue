@@ -259,7 +259,8 @@ onMounted(carregar)
           <p>{{ equipamento.laboratorioNome }}</p>
         </div>
         <span class="eq-chip" :class="CHIP[equipamento.situacao]" data-test="situacao">{{ ROTULO_SITUACAO[equipamento.situacao] }}</span>
-        <template v-if="equipamento.reservavel">
+        <span v-if="equipamento.situacao === 'INATIVO'" class="eq-chip eq-chip--cinza">Indisponível para reserva — inativo</span>
+        <template v-else-if="equipamento.reservavel">
           <span class="eq-chip eq-chip--verde">Disponível para reserva</span>
           <router-link :to="rotaAgenda" data-test="ver-agenda">Ver agenda</router-link>
         </template>
