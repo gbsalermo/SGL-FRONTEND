@@ -40,19 +40,22 @@ async function montar(layout: typeof GestaoLayout | typeof SolicitanteLayout, pe
 
 const hrefs = (w: Awaited<ReturnType<typeof montar>>) => w.findAll('a').map((a) => a.attributes('href'))
 
-// Without a menu entry, "Minhas reservas" was reachable only by typing the address.
-describe('reservas no menu', () => {
+// A central de solicitações reúne abertura e acompanhamento, incluindo reservas.
+describe('central de solicitações no menu', () => {
   beforeEach(() => localStorage.clear())
 
-  it('solicitanteTemReservarEMinhasReservas', async () => {
+  it('solicitante acessa a central em um único item', async () => {
     const w = await montar(SolicitanteLayout, 'TECNICO')
-    expect(hrefs(w)).toContain('/reservas')
-    expect(hrefs(w)).toContain('/minhas-reservas')
+    expect(hrefs(w)).toContain('/minhas-solicitacoes')
+    expect(hrefs(w)).not.toContain('/reservas')
+    expect(hrefs(w)).not.toContain('/minhas-reservas')
   })
 
-  it('gestaoTemReservarEMinhasReservas', async () => {
+  it('gestão acessa a central e mantém equipamentos em operação', async () => {
     const w = await montar(GestaoLayout, 'GESTOR')
-    expect(hrefs(w)).toContain('/equipamentos/reservas')
-    expect(hrefs(w)).toContain('/equipamentos/minhas-reservas')
+    expect(hrefs(w)).toContain('/solicitacoes')
+    expect(hrefs(w)).toContain('/equipamentos')
+    expect(hrefs(w)).not.toContain('/equipamentos/reservas')
+    expect(hrefs(w)).not.toContain('/equipamentos/minhas-reservas')
   })
 })

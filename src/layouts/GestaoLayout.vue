@@ -689,35 +689,10 @@ onBeforeUnmount(() => {
           </svg>
           <span v-show="!recolhida">Equipamentos</span>
         </router-link>
-        <router-link to="/equipamentos/reservas" title="Reservar equipamento">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 13l2 2 4-4" />
-          </svg>
-          <span v-show="!recolhida">Reservar equipamento</span>
-        </router-link>
-        <router-link to="/equipamentos/minhas-reservas" title="Minhas reservas">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 12h8M8 16h5" />
-          </svg>
-          <span v-show="!recolhida">Minhas reservas</span>
-        </router-link>
-
-        <p v-show="!recolhida" class="gestao-nav__group">SOLICITAÇÕES</p>
-        <router-link to="/residuos/informar" title="Informar resíduo">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10v8m4-8v8M8 6l1-2h6l1 2M6 6l1 15h10l1-15"/></svg>
-          <span v-show="!recolhida">Informar resíduo</span>
-        </router-link>
-        <router-link to="/solicitacoes/novo" title="Novo pedido">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          <span v-show="!recolhida">Novo pedido</span>
-        </router-link>
-        <router-link to="/solucoes/nova?nova=1" title="Solicitar solução">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v7L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-9V3M8 15h8" /></svg>
-          <span v-show="!recolhida">Solicitar solução</span>
-        </router-link>
-        <router-link to="/solicitacoes/meus-pedidos" title="Meus pedidos">
+        <p v-show="!recolhida" class="gestao-nav__group">PARA VOCÊ</p>
+        <router-link to="/solicitacoes" title="Solicitações">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg>
-          <span v-show="!recolhida">Meus pedidos</span>
+          <span v-show="!recolhida">Solicitações</span>
         </router-link>
 
         <p v-show="!recolhida && (gereEquipe || ehAdministrador)" class="gestao-nav__group">ADMINISTRAÇÃO</p>

@@ -121,29 +121,6 @@ function sair() {
           </svg>
           <span>Dashboard</span>
         </router-link>
-        <router-link class="solicitante-nav__item" to="/meus-pedidos">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 4h14v16H5z" />
-            <path d="M8 8h8M8 12h8M8 16h5" />
-          </svg>
-          <span>Meus pedidos</span>
-        </router-link>
-
-        <router-link class="solicitante-nav__item" to="/minhas-solucoes">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 3h6M10 3v7L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-9V3M8 15h8" />
-          </svg>
-          <span>Minhas soluções</span>
-        </router-link>
-
-        <router-link class="solicitante-nav__item" to="/meus-residuos">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 5h10l-1 16H8L7 5ZM5 5h14M9 5V3h6v2" />
-            <path d="M10 9v8M14 9v8" />
-          </svg>
-          <span>Meus resíduos</span>
-        </router-link>
-
         <router-link v-if="ehResponsavel(session.usuario)" class="solicitante-nav__item" to="/meu-laboratorio">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6" />
@@ -159,39 +136,12 @@ function sair() {
           <span>Equipamentos</span>
         </router-link>
 
-        <!-- Reserva de equipamentos: para todos. -->
-        <router-link class="solicitante-nav__item" to="/reservas">
+        <p class="solicitante-nav__group solicitante-nav__group--spaced">PARA VOCÊ</p>
+        <router-link class="solicitante-nav__item" to="/minhas-solicitacoes">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM9 13l2 2 4-4" />
+            <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" />
           </svg>
-          <span>Reservar equipamento</span>
-        </router-link>
-        <router-link class="solicitante-nav__item" to="/minhas-reservas">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 12h8M8 16h5" />
-          </svg>
-          <span>Minhas reservas</span>
-        </router-link>
-
-        <p class="solicitante-nav__group solicitante-nav__group--spaced">SOLICITAÇÕES</p>
-
-        <router-link class="solicitante-nav__item" to="/pedidos/novo">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-          <span>Novo pedido</span>
-        </router-link>
-
-        <router-link class="solicitante-nav__item" to="/solucoes/solicitar?nova=1">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M9 3h6M10 3v7L4 19h16l-6-9V3" /></svg>
-          <span>Solicitar solução</span>
-        </router-link>
-
-        <router-link class="solicitante-nav__item" to="/residuos/novo">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 5h10l-1 16H8L7 5ZM5 5h14M9 5V3h6v2M10 9v8M14 9v8" />
-          </svg>
-          <span>Informar resíduo</span>
+          <span>Solicitações</span>
         </router-link>
       </nav>
 

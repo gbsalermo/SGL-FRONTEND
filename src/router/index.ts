@@ -126,6 +126,11 @@ export const router = createRouter({
           meta: { exigeVinculoComLaboratorio: true },
         },
         {
+          path: 'minhas-solicitacoes',
+          name: 'solicitante-central-solicitacoes',
+          component: () => import('@/modules/solicitacoes/views/CentralSolicitacoesView.vue'),
+        },
+        {
           // Relatórios de equipamentos e manutenções do(s) laboratório(s) da pessoa (só leitura).
           // Segmento fixo: o vue-router o prefere ao ":id" da ficha logo abaixo.
           path: 'meus-laboratorios/equipamentos/relatorios',
@@ -338,6 +343,21 @@ export const router = createRouter({
           path: 'solicitacoes/meus-pedidos',
           name: 'gestao-meus-pedidos',
           component: () => import('@/modules/pedidos/views/solicitante/MeusPedidosView.vue'),
+        },
+        {
+          path: 'solicitacoes',
+          name: 'gestao-central-solicitacoes',
+          component: () => import('@/modules/solicitacoes/views/CentralSolicitacoesView.vue'),
+        },
+        {
+          path: 'solicitacoes/minhas-solucoes',
+          name: 'gestao-minhas-solucoes',
+          component: () => import('@/modules/solucoes/views/SolucoesSolicitanteView.vue'),
+        },
+        {
+          path: 'solicitacoes/meus-residuos',
+          name: 'gestao-meus-residuos',
+          component: () => import('@/modules/residuos/views/solicitante/MeusResiduosView.vue'),
         },
       ],
     },
