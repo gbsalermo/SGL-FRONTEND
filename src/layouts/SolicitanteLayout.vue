@@ -178,6 +178,9 @@ function sair() {
 
     <div class="solicitante-workspace">
       <header class="solicitante-topbar">
+        <button v-if="mostrarVoltarSolicitacoes" class="solicitante-topbar__back" type="button" aria-label="Voltar para solicitações" title="Voltar para solicitações" @click="router.push('/minhas-solicitacoes')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+        </button>
         <div class="solicitante-topbar__context">
           <strong>{{ nomesDosLaboratoriosDaPessoa(session.usuario?.laboratorios ?? []) || 'Laboratório não vinculado' }}</strong>
           <span>{{ session.usuario?.unidadeNome ?? 'Unidade não vinculada' }}</span>
@@ -196,10 +199,6 @@ function sair() {
       </header>
 
       <main class="solicitante-main">
-        <router-link v-if="mostrarVoltarSolicitacoes" class="solicitante-main__back" to="/minhas-solicitacoes">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" /></svg>
-          Voltar para solicitações
-        </router-link>
         <router-view />
       </main>
     </div>
@@ -470,9 +469,9 @@ function sair() {
   background: radial-gradient(circle at top left, rgb(45 107 196 / 6%), transparent 28%), var(--sgl-background);
 }
 
-.solicitante-main__back { width: fit-content; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0 13px; border: 1px solid var(--sgl-border); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-primary); font-size: 14px; font-weight: 700; text-decoration: none; }
-.solicitante-main__back:hover { background: color-mix(in srgb, var(--sgl-primary) 6%, var(--sgl-surface)); }
-.solicitante-main__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.solicitante-topbar__back { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.solicitante-topbar__back:hover { background: rgb(255 255 255 / 8%); }
+.solicitante-topbar__back svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .profile-backdrop {
   position: fixed;

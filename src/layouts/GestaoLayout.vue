@@ -78,10 +78,10 @@ const rotuloEquipe = computed(() => rotuloDaEquipe(session.usuario))
 
 // O retorno no topbar é reservado a telas realmente aninhadas/detalhadas.
 // Seções principais acessadas pela sidebar não exibem uma seta de retorno.
-const podeVoltar = computed(() => /^\/estoque\/[^/]+$/.test(route.path) || /^\/produtos\/[^/]+$/.test(route.path))
-const mostrarVoltarSolicitacoes = computed(() => route.path.startsWith('/solicitacoes/') || [
+const podeVoltarSolicitacoes = computed(() => route.path.startsWith('/solicitacoes/') || [
   '/solucoes/nova', '/residuos/informar', '/equipamentos/reservas', '/equipamentos/minhas-reservas',
 ].includes(route.path))
+const podeVoltar = computed(() => /^\/estoque\/[^/]+$/.test(route.path) || /^\/produtos\/[^/]+$/.test(route.path) || podeVoltarSolicitacoes.value)
 
 const totalAlertas = computed(() =>
   alertas.value.pedidosPendentes
@@ -417,6 +417,11 @@ function abrirTodosPedidos() {
 }
 
 function voltar() {
+  if (podeVoltarSolicitacoes.value) {
+    void router.push('/solicitacoes')
+    return
+  }
+
   if (route.path.startsWith('/estoque/')) {
     void router.push('/estoque')
     return
@@ -848,13 +853,7 @@ onBeforeUnmount(() => {
         </button>
       </header>
 
-      <main class="gestao-main">
-        <router-link v-if="mostrarVoltarSolicitacoes" class="gestao-main__back" to="/solicitacoes">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11" /></svg>
-          Voltar para solicitações
-        </router-link>
-        <router-view />
-      </main>
+      <main class="gestao-main"><router-view /></main>
     </div>
   </div>
 </template>
@@ -1017,9 +1016,6 @@ button.gestao-tool { cursor: pointer; }
 .gestao-topbar__logout { min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 18%) !important; border-radius: 8px; font-size: 13px; }
 .gestao-topbar__logout svg { width: 18px; height: 18px; }
 .gestao-main { min-height: calc(100vh - 72px - var(--sgl-faixa-teste-altura, 0px)); padding: 28px 30px 40px; background: linear-gradient(135deg, #f8fafc 0%, #f2f5fa 100%); transition: background 180ms ease, color 180ms ease; }
-.gestao-main__back { width: fit-content; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0 13px; border: 1px solid var(--sgl-border); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-primary); font-size: 14px; font-weight: 700; text-decoration: none; }
-.gestao-main__back:hover { background: color-mix(in srgb, var(--sgl-primary) 6%, var(--sgl-surface)); }
-.gestao-main__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .gestao-panel-enter-active, .gestao-panel-leave-active { transition: opacity 150ms ease, transform 150ms ease; transform-origin: top right; }
 .gestao-panel-enter-from, .gestao-panel-leave-to { opacity: 0; transform: translateY(-4px) scale(.985); }
 @media (max-width: 900px) { .gestao-sidebar { position: static; width: 100%; height: auto; } .gestao-shell--collapsed .gestao-sidebar { width: 100%; } .gestao-workspace { margin-left: 0; } .gestao-brand img { width: 150px !important; object-fit: contain !important; } .gestao-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .gestao-nav p { grid-column: 1 / -1; } .gestao-subnav { grid-column: 1 / -1; } .gestao-topbar__collapse { display: none; } .gestao-main { padding: 18px 16px 30px; } .gestao-topbar { --sino-ancora: static; --sino-painel-top: 100%; --sino-painel-left: 8px; --sino-painel-right: 8px; --sino-painel-width: auto; --sino-painel-max-width: none; } .gestao-alert-panel { position: fixed; top: calc(96px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } .gestao-search-panel { position: fixed; top: calc(78px + var(--sgl-faixa-teste-altura, 0px)); right: 16px; left: 16px; width: auto; } }
