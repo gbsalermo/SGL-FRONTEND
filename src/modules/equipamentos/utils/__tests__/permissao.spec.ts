@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { laboratoriosVisiveis, podeGerirLaboratorio, podeVerEquipamentos } from '@/modules/equipamentos/utils/permissao'
+import { laboratoriosDoResponsavel, laboratoriosVisiveis, podeGerirLaboratorio, podeVerEquipamentos } from '@/modules/equipamentos/utils/permissao'
 
 describe('podeGerirLaboratorio', () => {
   it('gestão pode gerir qualquer laboratório', () => {
@@ -18,8 +18,25 @@ describe('podeGerirLaboratorio', () => {
   })
 })
 
+describe('laboratoriosDoResponsavel', () => {
+  it('retorna os laboratórios pelos quais a pessoa responde, sem incluir vínculos de membro', () => {
+    const usuario = {
+      papeis: [],
+      responsavelPor: [{ id: 'lab-1', nome: 'Química' }],
+      laboratorios: [{ id: 'lab-1', nome: 'Química' }, { id: 'lab-2', nome: 'Solos' }],
+    }
+    expect(laboratoriosDoResponsavel(usuario)).toEqual([
+      { id: 'lab-1', nome: 'Química' },
+    ])
+  })
+
+  it('sem usuario nao ve nenhum', () => {
+    expect(laboratoriosDoResponsavel(null)).toEqual([])
+  })
+})
+
 describe('laboratoriosVisiveis', () => {
-  it('junta responsavel e membro sem repetir o mesmo laboratorio', () => {
+  it('preserva os vínculos de laboratório para a ordenação da tela de reservas', () => {
     const usuario = {
       papeis: [],
       responsavelPor: [{ id: 'lab-1', nome: 'Química' }],
@@ -30,17 +47,20 @@ describe('laboratoriosVisiveis', () => {
       { id: 'lab-2', nome: 'Solos' },
     ])
   })
-
-  it('sem usuario nao ve nenhum', () => {
-    expect(laboratoriosVisiveis(null)).toEqual([])
-  })
 })
 
 describe('podeVerEquipamentos', () => {
-  it('membro ve, mas nao gere', () => {
+  it('membro não abre inventário, mas também não recebe permissão de gestão', () => {
     const membro = { papeis: [], laboratorios: [{ id: 'lab-2', nome: 'Solos' }] }
-    expect(podeVerEquipamentos(membro)).toBe(true)
+    expect(podeVerEquipamentos(membro)).toBe(false)
     expect(podeGerirLaboratorio(membro, 'lab-2')).toBe(false)
+  })
+
+  it('responsável abre inventário e gere apenas o próprio laboratório', () => {
+    const responsavel = { papeis: [], responsavelPor: [{ id: 'lab-1', nome: 'Química' }] }
+    expect(podeVerEquipamentos(responsavel)).toBe(true)
+    expect(podeGerirLaboratorio(responsavel, 'lab-1')).toBe(true)
+    expect(podeGerirLaboratorio(responsavel, 'lab-2')).toBe(false)
   })
 
   it('quem nao tem laboratorio nem papel de administrador nao ve', () => {

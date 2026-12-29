@@ -63,3 +63,11 @@ Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observa
 - `npm run build` passou após os ajustes visuais e de navegação.
 - O jsdom emitiu avisos `Window's scrollTo() method` durante alguns testes; não houve falha associada e a execução terminou aprovada.
 - Esses resultados não comprovam persistência nem autorização com o backend real. O ciclo de cadastro, edição, configuração de reserva e baixa continua dependendo da execução manual com banco isolado e registros fictícios, conforme o roteiro acima.
+
+## Ajuste de escopo por perfil — 29/12/2026
+
+- Conforme decisão do responsável, membros e estagiários não participam do inventário/gestão de equipamentos nesta interface: o menu e as rotas de lista, ficha e relatório no contexto do laboratório ficam restritos a gestão/administração e responsáveis. A central continua oferecendo Reservar equipamento e Minhas reservas.
+- O botão de cadastro permanece na tela Equipamentos e continua condicionado à permissão de gestão do laboratório; não foi criado acesso à Administração do sistema.
+- O atalho de Relatórios saiu da barra da lista. Gestão usa a seção geral Relatórios; responsáveis têm uma entrada própria na seção Relatórios do layout de laboratório.
+- Alteração limitada ao frontend. O backend ainda contém uma política que permite a membros consultar (GET) equipamentos de laboratórios vinculados. Não foi alterado; portanto o bloqueio aplicado aqui é de interface/rotas e a regra de API permanece uma ressalva para validação ou ajuste manual no backend.
+- Validação manual com perfis diferentes permanece pendente. O roteiro desta rodada inclui Gestão, responsável e membro/estagiário para confirmar que os dois últimos ficam na central de reservas, sem inventário.

@@ -17,7 +17,7 @@ Gestores de laboratório.
 
 ## Equipamentos e manutenções
 
-Na gestão, escolha **Equipamentos e manutenções** na lista de relatórios. Responsáveis e membros de laboratório abrem o mesmo relatório pelo botão **Relatórios** da tela **Equipamentos**; nesse caso, só aparecem os laboratórios em que a pessoa trabalha.
+Na gestão, escolha **Equipamentos e manutenções** na lista de relatórios. Responsáveis pelos laboratórios encontram o relatório na seção **Relatórios** do menu do laboratório; a lista fica limitada aos laboratórios pelos quais respondem.
 
 1. Escolha a aba **Equipamentos** (cadastro, última e próxima manutenção) ou **Manutenções** (histórico, custos e prazos).
 2. Em **Manutenções**, informe o período e, se quiser, laboratório, equipamento, tipo, status, prazo e como agrupar (por equipamento ou por laboratório).

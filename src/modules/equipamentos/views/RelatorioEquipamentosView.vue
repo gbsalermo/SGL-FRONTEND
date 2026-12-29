@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // Relatórios do módulo de equipamentos: "Equipamentos" e "Manutenções".
 // A mesma tela serve à gestão (dentro da central de Relatórios e na rota da gestão) e a
-// responsáveis/membros (rota da área "Meus laboratórios"). Quem decide o que cada um pode ver é a
-// API; aqui só montamos a lista de laboratórios que faz sentido oferecer.
+// responsáveis (rota da área "Meus laboratórios"). Membros/estagiários não usam esta interface.
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { ehGestao } from '@/modules/auth/papeis'
@@ -27,7 +26,7 @@ import type {
   RelatorioManutencoesResponse,
 } from '@/modules/equipamentos/types/relatorios'
 import { formatarData } from '@/modules/equipamentos/utils/datas'
-import { laboratoriosVisiveis } from '@/modules/equipamentos/utils/permissao'
+import { laboratoriosDoResponsavel } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { listarLaboratoriosOperacionais } from '@/modules/operacao/services/laboratoriosOperacionais'
 import { relatorioService } from '@/modules/relatorios/services/relatorioService'
@@ -117,7 +116,7 @@ async function carregarLaboratorios() {
       laboratorios.value = await listarLaboratoriosOperacionais(session.unidadeEmOperacaoId)
       laboratorioId.value = '' // gestão começa em "Todos os laboratórios"
     } else {
-      laboratorios.value = laboratoriosVisiveis(session.usuario)
+      laboratorios.value = laboratoriosDoResponsavel(session.usuario)
       laboratorioId.value = laboratorios.value[0]?.id ?? ''
     }
   } catch (e) {

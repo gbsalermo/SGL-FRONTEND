@@ -15,13 +15,13 @@ import {
   type SituacaoEquipamento,
 } from '@/modules/equipamentos/types/equipamento'
 import { formatarData } from '@/modules/equipamentos/utils/datas'
-import { laboratoriosVisiveis, podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
+import { laboratoriosDoResponsavel, podeGerirLaboratorio } from '@/modules/equipamentos/utils/permissao'
 import { mensagemDeErro } from '@/modules/equipe/mensagemDeErro'
 import { listarLaboratoriosOperacionais } from '@/modules/operacao/services/laboratoriosOperacionais'
 import { useSessionStore } from '@/stores/session'
 import '@/modules/equipamentos/components/chipSituacao.css'
 
-// A mesma tela serve a gestão e o responsável; só muda de onde vêm os laboratórios e os links.
+// A mesma tela serve à gestão e aos responsáveis pelos laboratórios.
 const session = useSessionStore()
 const route = useRoute()
 const router = useRouter()
@@ -47,10 +47,6 @@ const CHIP: Record<SituacaoEquipamento, string> = {
 }
 
 const areaSolicitante = computed(() => route.path.startsWith('/meus-laboratorios'))
-// O botão "Relatórios" leva à rota da área em que a pessoa está (solicitante ou gestão).
-const rotaRelatorios = computed(() => ({
-  name: areaSolicitante.value ? 'solicitante-relatorio-equipamentos' : 'gestao-relatorio-equipamentos',
-}))
 const podeEscrever = computed(() => Boolean(laboratorioId.value) && podeGerirLaboratorio(session.usuario, laboratorioId.value))
 const visiveis = computed(() =>
   mostrarInativos.value ? equipamentos.value : equipamentos.value.filter((e) => e.situacao !== 'INATIVO'))
@@ -70,11 +66,11 @@ function detalhe(e: EquipamentoResponse) {
 async function carregarLaboratorios() {
   try {
     // Gestão enxerga todos os laboratórios ativos da unidade; os demais, só aqueles de que são
-    // responsáveis ou em que trabalham como membros (o membro só consulta, não altera).
+    // responsáveis pelos laboratórios. Membros e estagiários usam apenas as reservas.
     if (ehGestao(session.usuario) && session.unidadeEmOperacaoId) {
       laboratorios.value = await listarLaboratoriosOperacionais(session.unidadeEmOperacaoId)
     } else {
-      laboratorios.value = laboratoriosVisiveis(session.usuario)
+      laboratorios.value = laboratoriosDoResponsavel(session.usuario)
     }
     // O laboratório lembrado na URL só vale se ainda estiver na lista.
     const daUrl = String(route.query.laboratorio ?? '')
@@ -207,8 +203,6 @@ onMounted(async () => {
           Mostrar equipamentos inativos
         </label>
         <div class="equipamentos__botoes">
-          <!-- Relatórios: qualquer pessoa que vê a tela pode gerar (a API limita aos seus laboratórios). -->
-          <router-link :to="rotaRelatorios" class="equipamentos__link-relatorios" data-test="relatorios">Relatórios</router-link>
           <button v-if="podeEscrever && !semNenhum" type="button" data-test="cadastrar" class="btn-primario" @click="abrirCadastro">
             Cadastrar equipamento
           </button>
@@ -287,7 +281,6 @@ onMounted(async () => {
 .equipamentos__campo select { min-width: 0; max-width: 100%; padding: 8px 10px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; }
 .equipamentos__barra { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .equipamentos__botoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.equipamentos__link-relatorios { padding: 6px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); text-decoration: none; }
 .equipamentos__check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
 .equipamentos__erro { color: var(--sgl-error); }
 .equipamentos__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; text-align: center; color: var(--sgl-text-muted); }

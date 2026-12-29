@@ -6,8 +6,11 @@ interface LaboratorioDaSessao {
   nome?: string | null
 }
 
-/** O usuário da sessão com os laboratórios em que trabalha (vínculo de membro). */
-type ComLaboratorios = ComAcesso & { laboratorios?: readonly LaboratorioDaSessao[] | null }
+/** O usuário da sessão com laboratórios vinculados e laboratórios pelos quais responde. */
+type ComLaboratorios = ComAcesso & {
+  laboratorios?: readonly LaboratorioDaSessao[] | null
+  responsavelPor?: readonly LaboratorioDaSessao[] | null
+}
 
 /**
  * Quem pode cadastrar/editar equipamentos e manutenções de um laboratório:
@@ -19,11 +22,22 @@ export function podeGerirLaboratorio(usuario: ComAcesso | null | undefined, labo
 }
 
 /**
- * Laboratórios cujos equipamentos a pessoa pode VER fora da gestão: aqueles de que é
- * responsável somados àqueles em que trabalha como membro. Um laboratório que aparece nas
- * duas listas entra uma vez só (vale o primeiro, que é o de responsável).
- * Mesma regra da API (AcessoLaboratorioPolicy.podeVer).
+ * Laboratórios que o responsável pode gerir fora da área de gestão.
+ * Vínculo como membro não abre a interface de inventário de equipamentos.
  */
+export function laboratoriosDoResponsavel(usuario: ComLaboratorios | null | undefined): { id: string; nome: string }[] {
+  const todos = [...(usuario?.responsavelPor ?? [])]
+  const vistos = new Set<string>()
+  const resultado: { id: string; nome: string }[] = []
+  for (const lab of todos) {
+    if (vistos.has(lab.id)) continue
+    vistos.add(lab.id)
+    resultado.push({ id: lab.id, nome: lab.nome ?? lab.id })
+  }
+  return resultado
+}
+
+/** Laboratórios relacionados à pessoa, usados apenas para ordenar opções na tela de reservas. */
 export function laboratoriosVisiveis(usuario: ComLaboratorios | null | undefined): { id: string; nome: string }[] {
   const todos = [...(usuario?.responsavelPor ?? []), ...(usuario?.laboratorios ?? [])]
   const vistos = new Set<string>()
@@ -36,7 +50,7 @@ export function laboratoriosVisiveis(usuario: ComLaboratorios | null | undefined
   return resultado
 }
 
-/** Mostra o menu/rota de equipamentos: administradores ou quem tem algum laboratório visível. */
+/** Mostra a interface de inventário para gestão e responsáveis, não para membros/estagiários. */
 export function podeVerEquipamentos(usuario: ComLaboratorios | null | undefined): boolean {
-  return ehAdmin(usuario) || laboratoriosVisiveis(usuario).length > 0
+  return ehAdmin(usuario) || ehResponsavel(usuario)
 }

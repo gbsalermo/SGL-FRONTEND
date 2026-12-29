@@ -391,8 +391,8 @@ export const router = createRouter({
  * Every matched record's rule must hold (a child narrows its parent). `papeis`: any of these roles;
  * `categorias`: any of these job categories; `somenteSemPapelDeGestao`: the solicitante area, which
  * people with a management role do not use yet (they keep the gestão layout); `exigeResponsavelOuAdmin`:
- * the laboratory team screen; `exigeVinculoComLaboratorio`: the equipment screens, open to anyone
- * who is responsável for or a member of some laboratory (read-only for members).
+ * the laboratory team screen; `exigeVinculoComLaboratorio`: equipment inventory/report screens for
+ * management, administrators and laboratory responsáveis. Members/interns use reservation routes.
  */
 export function permiteAcesso(meta: RouteMeta, usuario: UsuarioSessao | null) {
   const papeis = meta.papeis as PapelSistema[] | undefined
@@ -402,7 +402,7 @@ export function permiteAcesso(meta: RouteMeta, usuario: UsuarioSessao | null) {
   if (meta.somenteSemPapelDeGestao && ehGestao(usuario)) return false
   // A laboratory's team is managed by its responsável (an association, not a role) or an administrator.
   if (meta.exigeResponsavelOuAdmin && !(ehResponsavel(usuario) || ehAdmin(usuario))) return false
-  // Equipamentos: cada pessoa vê os laboratórios em que trabalha (membro) ou de que é responsável.
+  // Inventário de equipamentos: gestão/administração ou responsável pelo laboratório.
   if (meta.exigeVinculoComLaboratorio && !podeVerEquipamentos(usuario)) return false
   return true
 }
