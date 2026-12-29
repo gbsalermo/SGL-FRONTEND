@@ -37,18 +37,11 @@ async function montar(path: string, perfil: 'PESQUISADOR' | 'GESTOR') {
   return wrapper
 }
 
-describe('EquipamentosView - botão Relatórios', () => {
+describe('EquipamentosView - acesso aos relatórios', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('botaoRelatoriosLevaARotaDaAreaAtual (solicitante)', async () => {
+  it('não mistura um atalho de relatórios na área de acompanhamento', async () => {
     const wrapper = await montar('/meus-laboratorios/equipamentos', 'PESQUISADOR')
-    const destino = JSON.parse(wrapper.get('[data-test="relatorios"]').attributes('data-to') ?? '{}')
-    expect(destino.name).toBe('solicitante-relatorio-equipamentos')
-  })
-
-  it('botaoRelatoriosLevaARotaDaAreaAtual (gestão)', async () => {
-    const wrapper = await montar('/equipamentos', 'GESTOR')
-    const destino = JSON.parse(wrapper.get('[data-test="relatorios"]').attributes('data-to') ?? '{}')
-    expect(destino.name).toBe('gestao-relatorio-equipamentos')
+    expect(wrapper.find('[data-test="relatorios"]').exists()).toBe(false)
   })
 })

@@ -1,6 +1,6 @@
 # SGL — Bloco 3.2-A: roteiro de validação
 
-Base provisória: frontend `1939e43`, backend `758040b`. A branch de trabalho é `review/etapa-03-revisao-visual`, para os blocos 3.1 a 3.9 da Etapa 3. A branch `review/etapa-03-integracao-visual` aguarda a validação da Etapa 3 completa antes de receber sua integração. Não corresponde a homologação institucional nem autoriza merge na release ou main.
+Base provisória: frontend `1939e43`, backend `758040b`. O trabalho deste bloco ocorre em `review/3.2-equipamentos`. Cada etapa 3.x terá sua própria branch; a branch `review/etapa-03-integracao-visual` receberá o conjunto das etapas somente depois da validação. Não corresponde a homologação institucional nem autoriza merge na release ou main.
 
 ## Preparação
 
@@ -20,12 +20,14 @@ Base provisória: frontend `1939e43`, backend `758040b`. A branch de trabalho é
 
 **Esperado:** dados consistentes entre lista, edição e ficha; configuração de reserva coerente, sem alteração de laboratório. Não existe etapa de aprovação de cadastro neste fluxo específico; outros módulos devem ter seus próprios ciclos completos.
 
-### 2. Troca de laboratório e perfis
+### 2. Visão centralizada e perfis
 
 1. Com equipamentos identificáveis em A e B, alterne repetidamente A → B → A, inclusive com rede lenta simulada nas ferramentas do navegador. Observe a tabela depois de cada carregamento.
-2. Como responsável pelo A e membro do B, confirme que A mostra Editar e Dar baixa e B apenas consulta. Repita a troca rápida em ambas as direções: nenhuma linha de B deve surgir sob o seletor A, ou vice-versa, nem receber ações por causa do laboratório errado.
+2. Como responsável pelo A, confirme que a tela limita os equipamentos aos laboratórios sob sua responsabilidade e oferece as ações permitidas. Como membro do B, confirme que Equipamentos não aparece no menu e que abrir a rota diretamente retorna ao início. Repita a troca rápida entre laboratórios quando o perfil tiver mais de um laboratório sob responsabilidade.
 3. Abra a ficha de cada equipamento e volte; confira o laboratório. Se a API retornar algum erro de carregamento, confirme que não aparece uma lista antiga como se pertencesse ao laboratório atual.
-4. Repita com um perfil apenas membro: a consulta deve funcionar para laboratórios autorizados, sem botões de cadastro, edição ou baixa. Depois verifique gestão em ambos. A autorização efetiva do servidor exige teste integrado próprio; ocultação de botões é somente um dos critérios.
+4. Repita com membro e estagiário: o acesso da interface deve permanecer na central de solicitações, com reserva e acompanhamento das próprias reservas. Depois verifique Gestão em ambos os laboratórios. A autorização efetiva da API exige validação própria; o bloqueio do menu e da rota no frontend não altera a política do servidor.
+5. No painel, pesquise por nome, modelo, série e patrimônio. Filtre por cada situação e confirme que os cartões e contadores acompanham o laboratório selecionado.
+6. Expanda **Acompanhar** em um equipamento com histórico conhecido. Compare última reserva, próxima reserva, pessoa associada e próximo horário livre com a agenda do mesmo equipamento. Feche o resumo e confirme que nenhum dado de outro equipamento ficou aberto.
 
 **Esperado:** seletor, dados e ações sempre correspondem ao mesmo laboratório. Se a resposta contiver um laboratório inesperado, a tela deve apresentar erro em vez de disponibilizar ações.
 
@@ -38,9 +40,10 @@ Base provisória: frontend `1939e43`, backend `758040b`. A branch de trabalho é
 
 ### 4. Mobile, tablet, desktop e tema
 
-1. Em 320, 390, 768, 1024 e largura desktop, abra a lista com nomes e números de série longos. Role a tabela horizontalmente dentro de seu contêiner e alcance Nome, Situação, Editar e Dar baixa; teste foco e navegação por teclado.
-2. Abra cadastro e edição em 320 e 390 px. Percorra todos os campos, role verticalmente até Cancelar e Salvar e verifique que os controles estão acessíveis, sem corte horizontal. Compare em claro e escuro. Repita a baixa quando houver dados fictícios descartáveis.
-3. Distinga eventuais dificuldades da navegação global já registradas no Bloco 3.1 das falhas específicas da tabela e do formulário. Registre capturas e as dimensões da janela.
+1. Em 320, 390, 768, 1024 e largura desktop, confira os cartões de resumo, a área de busca/filtros, identificadores longos e botões de ação. Não deve haver rolagem horizontal da página; todas as ações precisam permanecer alcançáveis.
+2. Expanda o resumo de acompanhamento em telas estreitas e confirme que os três dados continuam legíveis e empilham sem corte. Teste foco e navegação por teclado, inclusive nos controles de expandir e recolher.
+3. Abra cadastro e edição em 320 e 390 px. Percorra todos os campos, role verticalmente até Cancelar e Salvar e verifique que os controles estão acessíveis, sem corte horizontal. Compare em claro e escuro. Repita a baixa quando houver dados fictícios descartáveis.
+4. Distinga eventuais dificuldades da navegação global já registradas no Bloco 3.1 das falhas específicas do painel e dos formulários. Registre capturas e as dimensões da janela.
 
 ## Resultado e próximo passo
 
@@ -71,3 +74,12 @@ Marque cada roteiro como aprovado, reprovado ou bloqueado, com resultado observa
 - O atalho de Relatórios saiu da barra da lista. Gestão usa a seção geral Relatórios; responsáveis têm uma entrada própria na seção Relatórios do layout de laboratório.
 - Alteração limitada ao frontend. O backend ainda contém uma política que permite a membros consultar (GET) equipamentos de laboratórios vinculados. Não foi alterado; portanto o bloqueio aplicado aqui é de interface/rotas e a regra de API permanece uma ressalva para validação ou ajuste manual no backend.
 - Validação manual com perfis diferentes permanece pendente. O roteiro desta rodada inclui Gestão, responsável e membro/estagiário para confirmar que os dois últimos ficam na central de reservas, sem inventário.
+
+## Ajuste visual da visão centralizada — 29/12/2026
+
+- A tabela simples foi reorganizada como painel por laboratório: cartões de resumo para total, situação em uso/manutenção/inativo e liberação para reserva; cartões de equipamento com identificação, situação, previsão de manutenção e ações no contexto do próprio item.
+- Pesquisa por nome/modelo/série/patrimônio e filtro por situação foram incluídos. Inativos aparecem pelo filtro explícito, preservando a baixa como estado consultável.
+- **Acompanhar** expande um resumo dentro da lista. Sob demanda, o frontend consulta a agenda existente para mostrar a reserva mais recente em 30 dias, a próxima reserva em 30 dias, o nome associado e o próximo horário livre no calendário disponível. Não cria nem cancela reservas.
+- O botão Cadastrar equipamento permanece na própria tela e abre o formulário existente para perfis autorizados. Relatórios continuam fora do painel de acompanhamento, na área de Relatórios definida para cada perfil.
+- A ficha individual continua disponível para consulta detalhada e para os fluxos de manutenção que serão avaliados em blocos próprios.
+- Alteração apenas no frontend. Não foi executada suíte nem validação visual em navegador nesta rodada; a verificação manual de conteúdo, perfis, tamanhos de tela, agenda real e dados do laboratório está pendente com o usuário.
