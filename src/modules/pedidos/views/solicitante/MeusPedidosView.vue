@@ -11,6 +11,7 @@ import { useSessionStore } from '@/stores/session'
 const route = useRoute()
 const router = useRouter()
 const session = useSessionStore()
+const rotaNovoPedido = computed(() => route.path.startsWith('/solicitacoes/') ? '/solicitacoes/novo' : '/pedidos/novo')
 
 const pedidos = ref<PedidoResponse[]>([])
 const pedidosOrientandos = ref<PedidoResponse[]>([])
@@ -217,7 +218,7 @@ watch(() => route.query.visao, valor => {
         <p class="page-subtitle">{{ visao === 'MEUS' ? 'Acompanhe suas solicitações de materiais e o status de atendimento.' : 'Acompanhe os pedidos dos estagiários sob sua orientação nos laboratórios autorizados. Consulta somente para leitura.' }}</p>
       </div>
 
-      <button v-if="visao === 'MEUS'" class="primary-action" type="button" @click="router.push('/pedidos/novo')">
+      <button v-if="visao === 'MEUS'" class="primary-action" type="button" @click="router.push(rotaNovoPedido)">
         <span>+</span>
         Novo pedido
       </button>

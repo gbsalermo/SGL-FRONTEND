@@ -8,6 +8,7 @@ import { useSessionStore } from '@/stores/session'
 const route = useRoute()
 const router = useRouter()
 const session = useSessionStore()
+const rotaNovaSolucao = computed(() => route.path.startsWith('/solicitacoes/') ? '/solucoes/nova' : '/solucoes/solicitar')
 const pedidos = ref<PedidoSolucao[]>([])
 const carregando = ref(false)
 const erro = ref('')
@@ -82,7 +83,7 @@ onMounted(carregarPedidos)
         <h1>Minhas soluções</h1>
         <p class="page-subtitle">Acompanhe suas solicitações de soluções e o status de preparação e entrega.</p>
       </div>
-      <button class="primary-action" type="button" @click="router.push('/solucoes/solicitar')">
+      <button class="primary-action" type="button" @click="router.push(rotaNovaSolucao)">
         <span>+</span> Solicitar solução
       </button>
     </header>

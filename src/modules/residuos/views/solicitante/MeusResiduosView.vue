@@ -12,6 +12,7 @@ type FiltroStatusResiduo = StatusResiduo | 'TODOS' | 'ATIVOS'
 const route = useRoute()
 const router = useRouter()
 const session = useSessionStore()
+const rotaNovoResiduo = computed(() => route.path.startsWith('/solicitacoes/') ? '/residuos/informar' : '/residuos/novo')
 
 const residuos = ref<ResiduoResponse[]>([])
 const carregando = ref(false)
@@ -145,7 +146,7 @@ onMounted(carregar)
         <h1>Meus resíduos</h1>
         <p>Acompanhe os materiais informados pelo seu laboratório até a destinação final.</p>
       </div>
-      <button class="primary-action" type="button" @click="router.push('/residuos/novo')">+ Informar resíduo</button>
+      <button class="primary-action" type="button" @click="router.push(rotaNovoResiduo)">+ Informar resíduo</button>
     </header>
 
     <div class="summary-grid">
