@@ -4,13 +4,16 @@ import { describe, expect, it, vi } from 'vitest'
 import { useSessionStore } from '@/stores/session'
 import { usuarioDeTeste } from '@/test/sessaoDeTeste'
 
-const mocks = vi.hoisted(() => ({ listar: vi.fn(), criar: vi.fn() }))
+const mocks = vi.hoisted(() => ({ listar: vi.fn(), criar: vi.fn(), agenda: vi.fn() }))
 vi.mock('vue-router', () => ({
   useRoute: () => ({ path: '/meus-laboratorios/equipamentos', query: {} }),
   useRouter: () => ({ replace: vi.fn() }),
 }))
 vi.mock('@/modules/equipamentos/services/equipamentoService', () => ({
   equipamentoService: { listarPorLaboratorio: mocks.listar, criar: mocks.criar },
+}))
+vi.mock('@/modules/reservas/services/reservaService', () => ({
+  reservaService: { agenda: mocks.agenda },
 }))
 import EquipamentosView from '@/modules/equipamentos/views/EquipamentosView.vue'
 
@@ -111,5 +114,19 @@ describe('EquipamentosView - troca de laboratório', () => {
     }))
     expect((w.get('[data-test="laboratorio"]').element as HTMLSelectElement).value).toBe('b')
     expect(mocks.listar).toHaveBeenLastCalledWith('b')
+  })
+
+  it('mostraAvisoSemConsultarAgendaQuandoEquipamentoNaoFoiLiberado', async () => {
+    setActivePinia(createPinia())
+    useSessionStore().usuario = usuarioDeTeste('PESQUISADOR', { laboratorios: [labA], responsavelPor: [labA] })
+    mocks.listar.mockReset().mockResolvedValue([{ ...equipamento('EQ-1', 'a'), reservavel: false }])
+    mocks.agenda.mockReset()
+    const w = mount(EquipamentosView, { global: { stubs: { RouterLink: routerLink, 'router-link': routerLink } } })
+    await flushPromises()
+
+    await w.get('[data-test="acompanhar"]').trigger('click')
+
+    expect(w.text()).toContain('Agenda indisponível: equipamento não liberado para reserva.')
+    expect(mocks.agenda).not.toHaveBeenCalled()
   })
 })

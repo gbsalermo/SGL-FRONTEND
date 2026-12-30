@@ -177,6 +177,7 @@ async function abrirAcompanhamento(e: EquipamentoResponse) {
     return
   }
   acompanhamentoAberto.value = e.id
+  if (!e.reservavel || e.situacao === 'INATIVO') return
   if (acompanhamentos.value[e.id] && !acompanhamentos.value[e.id].erro) return
 
   acompanhamentos.value[e.id] = {
@@ -236,6 +237,8 @@ async function salvarEquipamento(payload: EquipamentoRequest) {
     if (editando.value) await equipamentoService.atualizar(editando.value.id, payload)
     else await equipamentoService.criar(payload)
     formAberto.value = false
+    acompanhamentoAberto.value = null
+    acompanhamentos.value = {}
     if (laboratorioId.value !== payload.laboratorioId) {
       laboratorioId.value = payload.laboratorioId
     } else {
@@ -398,7 +401,7 @@ onMounted(async () => {
             </div>
 
             <div class="equipamento-card__acoes">
-              <button type="button" class="equipamento-card__acompanhar" :aria-expanded="acompanhamentoAberto === e.id" @click="abrirAcompanhamento(e)">
+              <button type="button" class="equipamento-card__acompanhar" data-test="acompanhar" :aria-expanded="acompanhamentoAberto === e.id" @click="abrirAcompanhamento(e)">
                 {{ acompanhamentoAberto === e.id ? 'Ocultar resumo' : 'Acompanhar' }}
               </button>
               <button v-if="podeAlterar(e)" type="button" data-test="editar" @click="abrirEdicao(e)">Editar</button>
@@ -407,7 +410,9 @@ onMounted(async () => {
           </div>
 
           <section v-if="acompanhamentoAberto === e.id" class="equipamento-card__detalhes" :aria-label="`Resumo de ${e.nome}`">
-            <p v-if="acompanhamentos[e.id]?.carregando" class="equipamento-card__carregando">Carregando reservas e disponibilidade...</p>
+            <p v-if="e.situacao === 'INATIVO'" class="equipamento-card__carregando">Agenda indisponível: equipamento inativo.</p>
+            <p v-else-if="!e.reservavel" class="equipamento-card__carregando">Agenda indisponível: equipamento não liberado para reserva.</p>
+            <p v-else-if="acompanhamentos[e.id]?.carregando" class="equipamento-card__carregando">Carregando reservas e disponibilidade...</p>
             <p v-else-if="acompanhamentos[e.id]?.erro" class="equipamentos__erro" role="alert">{{ acompanhamentos[e.id]?.erro }}</p>
             <div v-else class="equipamento-card__indicadores">
               <div>
