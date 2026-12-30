@@ -236,7 +236,11 @@ async function salvarEquipamento(payload: EquipamentoRequest) {
     if (editando.value) await equipamentoService.atualizar(editando.value.id, payload)
     else await equipamentoService.criar(payload)
     formAberto.value = false
-    await carregarEquipamentos()
+    if (laboratorioId.value !== payload.laboratorioId) {
+      laboratorioId.value = payload.laboratorioId
+    } else {
+      await carregarEquipamentos()
+    }
   } catch (e) {
     erroDialogo.value = mensagemDeErro(e, 'Não foi possível salvar o equipamento.')
   } finally {
@@ -434,6 +438,7 @@ onMounted(async () => {
     <EquipamentoFormDialog
       :aberto="formAberto"
       :laboratorio-id="editando?.laboratorioId ?? laboratorioId"
+      :laboratorios="laboratorios"
       :equipamento="editando"
       :enviando="enviando"
       :erro="erroDialogo"

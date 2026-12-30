@@ -10,6 +10,7 @@ import './dialogo.css'
 const props = defineProps<{
   aberto: boolean
   laboratorioId: string
+  laboratorios: { id: string; nome: string }[]
   /** Quando informado, o diálogo edita este equipamento; sem ele, cadastra um novo. */
   equipamento?: EquipamentoResponse | null
   enviando?: boolean
@@ -28,11 +29,14 @@ const numeroSerie = ref('')
 const anoFabricacao = ref<number | null>(null)
 const patrimonio = ref('')
 const observacao = ref('')
+const laboratorioSelecionado = ref('')
 // Desligado por padrão: o responsável escolhe quais equipamentos aparecem para reserva.
 const reservavel = ref(false)
 
 // Só o nome é obrigatório; o resto pode ser completado depois.
-const podeSalvar = computed(() => nome.value.trim() !== '' && !props.enviando)
+const podeSalvar = computed(() => nome.value.trim() !== ''
+  && props.laboratorios.some((laboratorio) => laboratorio.id === laboratorioSelecionado.value)
+  && !props.enviando)
 
 // Recarrega os campos a cada abertura para não sobrar dado da vez anterior.
 watch(
@@ -40,6 +44,7 @@ watch(
   (aberto) => {
     if (!aberto) return
     const e = props.equipamento
+    laboratorioSelecionado.value = e?.laboratorioId ?? props.laboratorioId
     nome.value = e?.nome ?? ''
     marca.value = e?.marca ?? ''
     modelo.value = e?.modelo ?? ''
@@ -58,7 +63,7 @@ const opcional = (texto: string) => texto.trim() || null
 function salvar() {
   if (!podeSalvar.value) return
   emit('salvar', {
-    laboratorioId: props.laboratorioId,
+    laboratorioId: laboratorioSelecionado.value,
     nome: nome.value.trim(),
     marca: opcional(marca.value),
     modelo: opcional(modelo.value),
@@ -77,6 +82,13 @@ function salvar() {
       <h2>{{ equipamento ? 'Editar equipamento' : 'Cadastrar equipamento' }}</h2>
       <form class="eq-form" @submit.prevent>
         <p v-if="erro" class="eq-erro" role="alert">{{ erro }}</p>
+        <label>
+          <span>Laboratório *</span>
+          <select v-model="laboratorioSelecionado" data-test="laboratorio-form" :disabled="Boolean(equipamento) || enviando" required>
+            <option v-for="lab in laboratorios" :key="lab.id" :value="lab.id">{{ lab.nome }}</option>
+          </select>
+          <small v-if="equipamento" class="eq-dica">O equipamento permanece vinculado a este laboratório.</small>
+        </label>
         <label>
           <span>Nome *</span>
           <input v-model="nome" type="text" data-test="nome" maxlength="150" />
@@ -115,7 +127,7 @@ function salvar() {
 <style scoped>
 .eq-card, .eq-form, .eq-form label, .eq-row { min-width: 0; }
 .eq-card { box-sizing: border-box; }
-.eq-form input:not([type='checkbox']), .eq-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+.eq-form input:not([type='checkbox']), .eq-form select, .eq-form textarea { box-sizing: border-box; width: 100%; min-width: 0; }
 .eq-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .eq-check span { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 560px) {
