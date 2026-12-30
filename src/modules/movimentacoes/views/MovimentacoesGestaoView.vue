@@ -216,11 +216,11 @@ onMounted(carregar)
       <button class="secondary-action" type="button" @click="carregar">Atualizar</button>
     </header>
 
-    <div class="summary-grid">
-      <article><span>Movimentações</span><strong>{{ resumo.total }}</strong><small>Registros da unidade</small></article>
-      <article class="positive"><span>Entradas</span><strong>{{ resumo.entradas }}</strong><small>Entradas de lote registradas</small></article>
-      <article><span>Saídas</span><strong>{{ resumo.saidas }}</strong><small>Baixas vinculadas ao estoque</small></article>
-      <article :class="{ danger: resumo.descartes > 0 }"><span>Descartes</span><strong>{{ resumo.descartes }}</strong><small>Descartes por vencimento</small></article>
+    <div class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Movimentações</span><strong>{{ resumo.total }}</strong><small>Registros da unidade</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success"><span>Entradas</span><strong>{{ resumo.entradas }}</strong><small>Entradas de lote registradas</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Saídas</span><strong>{{ resumo.saidas }}</strong><small>Baixas vinculadas ao estoque</small></article>
+      <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--danger': resumo.descartes > 0 }]"><span>Descartes</span><strong>{{ resumo.descartes }}</strong><small>Descartes por vencimento</small></article>
     </div>
 
     <section class="filter-card">

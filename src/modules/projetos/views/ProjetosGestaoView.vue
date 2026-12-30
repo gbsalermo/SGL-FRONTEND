@@ -796,23 +796,23 @@ onMounted(carregar)
       </div>
     </header>
 
-    <section class="summary-grid" aria-label="Resumo de projetos">
-      <article>
+    <section class="summary-grid sgl-metric-grid" aria-label="Resumo de projetos">
+      <article class="sgl-metric-card sgl-metric-card--standard">
         <span>Total</span>
         <strong>{{ resumo.total }}</strong>
         <small>na Unidade atual</small>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
         <span>Ativos</span>
         <strong>{{ resumo.ativos }}</strong>
         <small>ciclo em andamento</small>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard" :class="{ 'sgl-metric-card--warning': resumo.atrasados > 0 }">
         <span>Em atraso</span>
         <strong>{{ resumo.atrasados }}</strong>
         <small>situação de execução</small>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
         <span>Concluídos</span>
         <strong>{{ resumo.concluidos }}</strong>
         <small>histórico preservado</small>

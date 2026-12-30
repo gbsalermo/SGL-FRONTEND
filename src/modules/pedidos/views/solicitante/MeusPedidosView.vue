@@ -233,18 +233,18 @@ watch(() => route.query.visao, valor => {
       Pedido enviado com sucesso. Ele já aparece na sua lista como pendente.
     </div>
 
-    <div class="summary-grid">
-      <article class="summary-card">
+    <div class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning">
         <span>Pendentes</span>
         <strong>{{ resumo.pendentes }}</strong>
         <small>Aguardando análise</small>
       </article>
-      <article class="summary-card">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info">
         <span>Aprovados</span>
         <strong>{{ resumo.aprovados }}</strong>
         <small>Em atendimento</small>
       </article>
-      <article class="summary-card">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
         <span>Entregues</span>
         <strong>{{ resumo.entregues }}</strong>
         <small>Solicitações concluídas</small>
@@ -475,11 +475,6 @@ watch(() => route.query.visao, valor => {
 
 .success-banner { margin-bottom: 20px; padding: 13px 16px; border: 1px solid #b7e2c9; border-radius: 8px; background: #effaf3; color: #176b3c; font-size: 13px; }
 .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-.summary-card { min-height: 116px; padding: 17px 19px; border: 1px solid var(--sgl-border); border-radius: 9px; background: #fff; box-shadow: 0 5px 18px rgb(15 37 71 / 4%); }
-.summary-card span, .summary-card small { display: block; color: var(--sgl-text-muted); }
-.summary-card span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.045em; }
-.summary-card strong { display: block; margin: 7px 0 4px; font-size: 27px; }
-.summary-card small { font-size: 12px; }
 
 .filter-surface { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 12px; margin-bottom: 18px; padding: 14px; border: 1px solid var(--sgl-border); border-radius: 9px; background: #fff; box-shadow: 0 5px 18px rgb(15 37 71 / 4%); }
 .search-control { min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #cbd5e1; border-radius: 6px; }

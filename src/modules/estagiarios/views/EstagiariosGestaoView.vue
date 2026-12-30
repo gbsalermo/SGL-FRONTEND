@@ -1121,26 +1121,26 @@ onMounted(carregar)
 
     <BolsasGestaoDialog v-if="modalBolsasAberto" @fechar="modalBolsasAberto = false" />
 
-    <section class="metrics-grid">
-      <article class="metric-card metric-card--success">
+    <section class="metrics-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
         <span>Operacionais</span>
         <strong>{{ operacionais.length }}</strong>
         <small>com participação ativa</small>
       </article>
 
-      <article class="metric-card metric-card--warning">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning">
         <span>Sem atividade</span>
         <strong>{{ semAtividade.length }}</strong>
         <small>aguardando contexto operacional</small>
       </article>
 
-      <article class="metric-card metric-card--info">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info">
         <span>Até 30 dias</span>
         <strong>{{ encerramEmBreve }}</strong>
         <small>próximos do término previsto</small>
       </article>
 
-      <article class="metric-card">
+      <article class="sgl-metric-card sgl-metric-card--standard">
         <span>Encerrados</span>
         <strong>{{ encerrados.length }}</strong>
         <small>vínculos finalizados</small>
@@ -2385,96 +2385,6 @@ onMounted(carregar)
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 18px;
-}
-
-.metric-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 112px;
-  padding: 18px 20px;
-  border: 1px solid #dce4ef;
-  border-radius: 10px;
-  background: #fff;
-}
-
-.metric-card::before {
-  position: absolute;
-  top: 18px;
-  left: 18px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #6d7c90;
-  content: '';
-}
-
-.metric-card--success,
-.metric-card--warning,
-.metric-card--info {
-  border-color: #dce4ef;
-  background: #fff;
-}
-
-.metric-card--success::before {
-  background: #1aa35b;
-}
-
-.metric-card--warning::before {
-  background: #e3a008;
-}
-
-.metric-card--info::before {
-  background: #2474d9;
-}
-
-.metric-card span {
-  display: block;
-  padding-left: 19px;
-  color: #55657a;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.metric-card strong {
-  display: block;
-  margin-top: 10px;
-  color: #132944;
-  font-size: 28px;
-}
-
-.metric-card small {
-  display: block;
-  margin-top: 6px;
-  color: #8390a2;
-  font-size: 12.5px;
-}
-
-.metric-card {
-  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-2px);
-}
-
-.metric-card--success:hover {
-  border-color: #7bc89b;
-  background: #eefaf2;
-}
-
-.metric-card--warning:hover {
-  border-color: #e1bd58;
-  background: #fff5d7;
-}
-
-.metric-card--info:hover {
-  border-color: #78a9e9;
-  background: #edf5ff;
-}
-
-.metric-card:not(.metric-card--success):not(.metric-card--warning):not(.metric-card--info):hover {
-  border-color: #a9b5c4;
-  background: #f5f7fa;
 }
 
 .feedback {

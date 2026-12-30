@@ -461,25 +461,25 @@ onActivated(() => {
         </button>
       </header>
 
-      <div class="overview-grid">
-        <button class="overview-card overview-card--red" type="button" @click="abrir('/meus-pedidos?status=PENDENTE')">
-          <span class="overview-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg></span>
-          <span class="overview-copy"><small>Pedidos pendentes</small><strong>{{ pedidosPendentes.length }}</strong><em>Aguardando análise</em></span>
+      <div class="overview-grid sgl-metric-grid">
+        <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--danger" type="button" @click="abrir('/meus-pedidos?status=PENDENTE')">
+          <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg></span>
+          <span class="sgl-metric-card__content"><small>Pedidos pendentes</small><strong>{{ pedidosPendentes.length }}</strong><em>Aguardando análise</em></span>
         </button>
 
-        <button class="overview-card overview-card--green" type="button" @click="abrir('/meus-pedidos?status=APROVADO')">
-          <span class="overview-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.7 2.7L16.5 9" /></svg></span>
-          <span class="overview-copy"><small>Pedidos aprovados</small><strong>{{ pedidosAprovados.length }}</strong><em>Prontos para atendimento</em></span>
+        <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--success" type="button" @click="abrir('/meus-pedidos?status=APROVADO')">
+          <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.7 2.7L16.5 9" /></svg></span>
+          <span class="sgl-metric-card__content"><small>Pedidos aprovados</small><strong>{{ pedidosAprovados.length }}</strong><em>Prontos para atendimento</em></span>
         </button>
 
-        <button class="overview-card overview-card--orange" type="button" @click="abrir('/meus-residuos?status=ATIVOS')">
-          <span class="overview-icon"><svg viewBox="0 0 24 24"><path d="M7 5h10l-1 16H8L7 5ZM5 5h14M9 5V3h6v2M10 9v8M14 9v8" /></svg></span>
-          <span class="overview-copy"><small>Resíduos ativos</small><strong>{{ residuosAtivos.length }}</strong><em>Em acompanhamento</em></span>
+        <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--warning" type="button" @click="abrir('/meus-residuos?status=ATIVOS')">
+          <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><path d="M7 5h10l-1 16H8L7 5ZM5 5h14M9 5V3h6v2M10 9v8M14 9v8" /></svg></span>
+          <span class="sgl-metric-card__content"><small>Resíduos ativos</small><strong>{{ residuosAtivos.length }}</strong><em>Em acompanhamento</em></span>
         </button>
 
-        <button class="overview-card overview-card--blue" type="button" @click="abrir('/meus-pedidos?status=ENTREGUE')">
-          <span class="overview-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg></span>
-          <span class="overview-copy"><small>Pedidos entregues</small><strong>{{ pedidosEntregues.length }}</strong><em>Solicitações concluídas</em></span>
+        <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--success" type="button" @click="abrir('/meus-pedidos?status=ENTREGUE')">
+          <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg></span>
+          <span class="sgl-metric-card__content"><small>Pedidos entregues</small><strong>{{ pedidosEntregues.length }}</strong><em>Solicitações concluídas</em></span>
         </button>
       </div>
     </section>
@@ -727,43 +727,6 @@ onActivated(() => {
 .refresh-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .overview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.overview-card {
-  min-width: 0;
-  min-height: 132px;
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  padding: 18px;
-  border: 1px solid #dfe5ee;
-  border-radius: 11px;
-  background: #fff;
-  color: inherit;
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgb(15 37 71 / 5%);
-  transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
-}
-.overview-card:hover { transform: translateY(-3px); box-shadow: 0 13px 26px rgb(15 37 71 / 10%); }
-.overview-icon { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 13px; }
-.overview-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.overview-copy { min-width: 0; display: grid; gap: 4px; }
-.overview-copy small { color: #526178; font-size: 13px; }
-.overview-copy strong { color: #16233c; font-size: 29px; line-height: 1; }
-.overview-copy em { margin-top: 6px; color: #7a8799; font-size: 11px; font-style: normal; }
-.overview-card--red:hover { border-color: #e9b9b9; }
-.overview-card--red .overview-icon { background: #fff0f0; color: #ef3333; }
-.overview-card--red .overview-copy strong { color: #e43a3a; }
-.overview-card--green:hover { border-color: #bcdcc7; }
-.overview-card--green .overview-icon { background: #eaf8ef; color: #159247; }
-.overview-card--green .overview-copy strong { color: #168c47; }
-.overview-card--orange:hover { border-color: #f1cba8; }
-.overview-card--orange .overview-icon { background: #fff1e7; color: #f17a18; }
-.overview-card--orange .overview-copy strong { color: #ed7617; }
-.overview-card--blue:hover { border-color: #b9cce9; }
-.overview-card--blue .overview-icon { background: #eaf2ff; color: #1d62d2; }
-.overview-card--blue .overview-copy strong { color: #1c5ccc; }
 
 .tracking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
 .tracking-card { min-width: 0; padding: 20px; border: 1px solid #dce4ee; border-radius: 12px; background: #fff; box-shadow: 0 7px 22px rgb(15 37 71 / 5%); }

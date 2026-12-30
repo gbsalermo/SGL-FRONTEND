@@ -197,10 +197,10 @@ onMounted(async () => {
         </div>
       </section>
 
-      <section class="metrics-grid">
-        <article><span>Pessoas</span><strong>{{ resultado.totalPessoas }}</strong></article>
-        <article><span>Ativas</span><strong>{{ resultado.ativos }}</strong></article>
-        <article><span>Inativas</span><strong>{{ resultado.inativos }}</strong></article>
+      <section class="metrics-grid sgl-metric-grid">
+        <article class="sgl-metric-card sgl-metric-card--standard"><span>Pessoas</span><strong>{{ resultado.totalPessoas }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success"><span>Ativas</span><strong>{{ resultado.ativos }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard"><span>Inativas</span><strong>{{ resultado.inativos }}</strong></article>
         <article class="profiles-card">
           <span>Perfis encontrados</span>
           <div>

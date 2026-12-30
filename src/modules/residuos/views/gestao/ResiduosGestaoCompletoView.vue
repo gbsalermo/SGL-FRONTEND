@@ -686,13 +686,13 @@ onMounted(carregar)
       <AtualizadoEm :at="lastUpdatedAt" :busy="refreshing || carregando" @refresh="refreshNow" />
     </header>
 
-    <div class="metrics-grid metrics-grid--six">
-      <article><span>A receber</span><strong>{{ quantidadeStatus('INFORMADO') }}</strong><small>aguardando conferência física</small></article>
-      <article><span>Em análise</span><strong>{{ quantidadeStatus('EM_ANALISE') }}</strong><small>prévia disponível · impressão bloqueada</small></article>
-      <article><span>Liberados</span><strong>{{ quantidadeStatus('LIBERADO_PARA_ARMAZENAMENTO') }}</strong><small>rótulo disponível</small></article>
-      <article><span>Armazenados</span><strong>{{ quantidadeStatus('ARMAZENADO_TEMPORARIAMENTE') }}</strong><small>aguardando destinação</small></article>
-      <article><span>Despachados</span><strong>{{ quantidadeStatus('DESPACHADO') }}</strong><small>ciclo concluído</small></article>
-      <article><span>Cancelados</span><strong>{{ quantidadeStatus('CANCELADO') }}</strong><small>encerrados administrativamente</small></article>
+    <div class="metrics-grid metrics-grid--six sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning"><span>A receber</span><strong>{{ quantidadeStatus('INFORMADO') }}</strong><small>aguardando conferência física</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Em análise</span><strong>{{ quantidadeStatus('EM_ANALISE') }}</strong><small>prévia disponível · impressão bloqueada</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Liberados</span><strong>{{ quantidadeStatus('LIBERADO_PARA_ARMAZENAMENTO') }}</strong><small>rótulo disponível</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Armazenados</span><strong>{{ quantidadeStatus('ARMAZENADO_TEMPORARIAMENTE') }}</strong><small>aguardando destinação</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success"><span>Despachados</span><strong>{{ quantidadeStatus('DESPACHADO') }}</strong><small>ciclo concluído</small></article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--danger"><span>Cancelados</span><strong>{{ quantidadeStatus('CANCELADO') }}</strong><small>encerrados administrativamente</small></article>
     </div>
 
     <div v-if="sucesso" class="feedback feedback--success">{{ sucesso }}</div>

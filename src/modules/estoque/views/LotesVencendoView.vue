@@ -140,18 +140,18 @@ onMounted(carregar)
       </div>
     </header>
 
-    <div class="summary-grid">
-      <article class="summary-card summary-card--amber">
+    <div class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning">
         <span>Lotes em até 30 dias</span>
         <strong>{{ lotesVencendo.length }}</strong>
         <small>Ordenados pela validade mais próxima</small>
       </article>
-      <article class="summary-card summary-card--orange">
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning">
         <span>Em até 7 dias</span>
         <strong>{{ vencendo7Dias }}</strong>
         <small>Precisam de atenção prioritária</small>
       </article>
-      <article class="summary-card" :class="{ 'summary-card--red': vencendoHoje > 0 }">
+      <article class="sgl-metric-card sgl-metric-card--standard" :class="{ 'sgl-metric-card--danger': vencendoHoje > 0 }">
         <span>Vencem hoje</span>
         <strong>{{ vencendoHoje }}</strong>
         <small>{{ vencendoHoje > 0 ? 'Ação recomendada ainda hoje' : 'Nenhum lote vence hoje' }}</small>
@@ -227,16 +227,6 @@ onMounted(carregar)
 .secondary-action { border: 1px solid #cbd5e1; background: #fff; color: #334155; }
 .primary-action:disabled { opacity: .55; cursor: wait; }
 .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 16px; }
-.summary-card { padding: 17px 18px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; box-shadow: 0 5px 18px rgb(15 23 42 / 4%); }
-.summary-card span { display: block; color: #64748b; font-size: 12px; font-weight: 800; }
-.summary-card strong { display: block; margin-top: 7px; color: #0d2b5e; font-size: 28px; line-height: 1; }
-.summary-card small { display: block; margin-top: 7px; color: #8793a5; font-size: 11px; }
-.summary-card--amber { border-color: #f3dcae; background: #fffdf8; }
-.summary-card--amber strong { color: #b97408; }
-.summary-card--orange { border-color: #f5cf9f; background: #fffaf3; }
-.summary-card--orange strong { color: #d8740c; }
-.summary-card--red { border-color: #fecaca; background: #fff8f8; }
-.summary-card--red strong { color: #c92c2c; }
 .warning-box { margin-bottom: 14px; padding: 11px 13px; border: 1px solid #f4d390; border-radius: 8px; background: #fffbeb; color: #8b5b08; font-size: 12px; }
 .filter-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px; margin-bottom: 16px; padding: 14px 15px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
 .filter-card label { display: flex; min-width: 0; flex-direction: column; gap: 6px; }

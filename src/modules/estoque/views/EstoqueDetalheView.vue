@@ -551,11 +551,11 @@ onMounted(carregar)
         </div>
       </section>
       <p v-if="sucessoMinimo" class="minimum-editor__success">{{ sucessoMinimo }}</p>
-      <div class="summary-grid">
-        <article class="quantity-card"><span>Quantidade disponível</span><strong>{{ rotuloQuantidadeExibida }}</strong><small>{{ legendaQuantidade }}</small></article>
+      <div class="summary-grid sgl-metric-grid">
+        <article class="quantity-card sgl-metric-card sgl-metric-card--standard"><span>Quantidade disponível</span><strong>{{ rotuloQuantidadeExibida }}</strong><small>{{ legendaQuantidade }}</small></article>
         <article class="view-card"><label for="quantity-view">Visualizar por embalagem</label><select id="quantity-view" v-model="visualizacaoQuantidade"><option value="UNITARIA">Saldo total ({{ medidaEstoque }})</option><option v-for="opcao in opcoesEmbalagem" :key="opcao.chave" :value="opcao.chave">{{ rotuloTipoEmbalagem(opcao.tipo, 2) }} — {{ formatoQuantidade(opcao.multiplicador) }} {{ medidaEstoque }} por embalagem</option></select><small>O filtro muda apenas a forma de visualizar o mesmo saldo.</small></article>
-        <article :class="{ warning: proximos > 0 }"><span>Vencem em até 30 dias</span><strong>{{ proximos }}</strong><small>{{ proximos === 1 ? 'lote próximo do vencimento' : 'lotes próximos do vencimento' }}</small></article>
-        <article :class="{ danger: vencidos > 0 }"><span>Lotes vencidos</span><strong>{{ vencidos }}</strong><small>{{ vencidos > 0 ? `${quantidadeComMedida(quantidadeVencida)} aguardando descarte` : 'Nenhum vencido com saldo' }}</small></article>
+        <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--warning': proximos > 0 }]"><span>Vencem em até 30 dias</span><strong>{{ proximos }}</strong><small>{{ proximos === 1 ? 'lote próximo do vencimento' : 'lotes próximos do vencimento' }}</small></article>
+        <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--danger': vencidos > 0 }]"><span>Lotes vencidos</span><strong>{{ vencidos }}</strong><small>{{ vencidos > 0 ? `${quantidadeComMedida(quantidadeVencida)} aguardando descarte` : 'Nenhum vencido com saldo' }}</small></article>
       </div>
 
       <div v-if="sucessoEntrada" class="success-box">{{ sucessoEntrada }} <button v-if="ultimoLoteCriadoId" class="secondary-action" type="button" @click="router.push('/lotes/' + encodeURIComponent(ultimoLoteCriadoId) + '/documento-entrada')">Imprimir documento de entrada</button></div>

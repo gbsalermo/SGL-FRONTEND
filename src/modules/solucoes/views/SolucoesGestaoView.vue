@@ -164,8 +164,13 @@ onMounted(async () => { await carregar(); await abrirPedidoDaRota() })
       <AtualizadoEm :at="lastUpdatedAt" :busy="refreshing || carregando" @refresh="refreshNow" />
     </header>
 
-    <div class="metrics-grid metrics-grid--solucoes">
-      <article v-for="item in indicadores" :key="item.status">
+    <div class="metrics-grid metrics-grid--solucoes sgl-metric-grid">
+      <article
+        v-for="item in indicadores"
+        :key="item.status"
+        class="sgl-metric-card sgl-metric-card--standard"
+        :class="item.status === 'PENDENTE' ? 'sgl-metric-card--warning' : item.status === 'ENTREGUE' ? 'sgl-metric-card--success' : item.status === 'REJEITADO' || item.status === 'CANCELADO' ? 'sgl-metric-card--danger' : 'sgl-metric-card--info'"
+      >
         <span>{{ item.titulo }}</span>
         <strong>{{ total(item.status) }}</strong>
         <small>{{ item.detalhe }}</small>

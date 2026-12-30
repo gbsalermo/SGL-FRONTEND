@@ -219,11 +219,11 @@ onMounted(carregar)
       <button class="secondary-action" type="button" @click="carregar">Atualizar</button>
     </header>
 
-    <div class="summary-grid">
-      <article><span>Produtos em estoque</span><strong>{{ resumo.produtos }}</strong><small>Registros ativos</small></article>
-      <article :class="{ warning: resumo.baixo > 0 }"><span>Estoque baixo</span><strong>{{ resumo.baixo }}</strong><small>Abaixo do mínimo cadastrado</small></article>
-      <article :class="{ danger: resumo.zerados > 0 }"><span>Zerados</span><strong>{{ resumo.zerados }}</strong><small>Sem saldo disponível</small></article>
-      <article :class="{ danger: resumo.vencidos > 0 }"><span>Produtos com lote vencido</span><strong>{{ resumo.vencidos }}</strong><small>Somente vencidos que ainda possuem saldo</small></article>
+    <div class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Produtos em estoque</span><strong>{{ resumo.produtos }}</strong><small>Registros ativos</small></article>
+      <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--warning': resumo.baixo > 0 }]"><span>Estoque baixo</span><strong>{{ resumo.baixo }}</strong><small>Abaixo do mínimo cadastrado</small></article>
+      <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--danger': resumo.zerados > 0 }]"><span>Zerados</span><strong>{{ resumo.zerados }}</strong><small>Sem saldo disponível</small></article>
+      <article :class="['sgl-metric-card', 'sgl-metric-card--standard', { 'sgl-metric-card--danger': resumo.vencidos > 0 }]"><span>Produtos com lote vencido</span><strong>{{ resumo.vencidos }}</strong><small>Somente vencidos que ainda possuem saldo</small></article>
     </div>
 
     <section class="filter-card">

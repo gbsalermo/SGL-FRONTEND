@@ -1,0 +1,321 @@
+/* Cartão de indicador compartilhado, baseado no padrão consolidado em Estagiários. */
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard,
+body.sgl-light-active .gestao-main .admin-page .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  overflow: hidden;
+  padding: 18px 20px;
+  border: 1px solid #dce4ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #132944;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard::before,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard::before {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6d7c90;
+  content: '';
+}
+
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > span:first-child,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > span:first-child,
+body.sgl-light-active .gestao-main .admin-page .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > span:first-child {
+  display: block;
+  padding-left: 19px;
+  color: #55657a;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > strong,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > strong,
+body.sgl-light-active .gestao-main .admin-page .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > strong {
+  display: block;
+  margin-top: 10px;
+  color: #132944;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > small,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > small,
+body.sgl-light-active .gestao-main .admin-page .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > small {
+  display: block;
+  margin-top: 6px;
+  color: #8390a2;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success::before,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success::before { background: #1aa35b; }
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning::before,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning::before { background: #e3a008; }
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info::before,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info::before { background: #2474d9; }
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger::before,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger::before { background: #d64545; }
+
+@media (hover: hover) and (pointer: fine) {
+.sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:hover,
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:hover {
+    transform: translateY(-2px);
+    border-color: #a9b5c4;
+    background: #f5f7fa;
+  }
+
+  .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover,
+  .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover {
+    border-color: #7bc89b;
+    background: #eefaf2;
+  }
+
+  .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover,
+  .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover {
+    border-color: #e1bd58;
+    background: #fff5d7;
+  }
+
+  .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover,
+  .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover {
+    border-color: #78a9e9;
+    background: #edf5ff;
+  }
+
+  .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover,
+  .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover {
+    border-color: #e19a9a;
+    background: #fff0f0;
+  }
+}
+
+.sgl-metric-grid > .sgl-metric-card--interactive {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+
+.sgl-metric-grid > .sgl-metric-card--interactive:focus-visible {
+  outline: 2px solid var(--sgl-focus-ring, #2d6bc4);
+  outline-offset: 3px;
+}
+
+.sgl-metric-grid > .sgl-metric-card--icon {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--icon::before { display: none; }
+
+.sgl-metric-card__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #eef2f8;
+  color: #64748b;
+}
+
+.sgl-metric-card__icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sgl-metric-card--success .sgl-metric-card__icon { background: #eaf8ef; color: #168c47; }
+.sgl-metric-card--warning .sgl-metric-card__icon { background: #fff5df; color: #ae7700; }
+.sgl-metric-card--info .sgl-metric-card__icon { background: #eaf2ff; color: #1d62d2; }
+.sgl-metric-card--danger .sgl-metric-card__icon { background: #fff0f0; color: #d64545; }
+
+.sgl-metric-card__content {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sgl-metric-card__content > small {
+  color: #55657a;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.sgl-metric-card__content > strong {
+  color: #132944;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.sgl-metric-card__content > em {
+  margin-top: 2px;
+  overflow: hidden;
+  color: #8390a2;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard,
+body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard {
+  min-height: 112px !important;
+  padding: 18px 20px !important;
+  border-color: #30455f !important;
+  border-radius: 10px !important;
+  background: #111f33 !important;
+  box-shadow: none !important;
+  color: #eef4fb !important;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard::before,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard::before {
+  background: #8293a9;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > span:first-child,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > span:first-child,
+body.sgl-dark-active .gestao-main .sgl-metric-card__content > small,
+body.sgl-dark-active .solicitante-main .sgl-metric-card__content > small {
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  color: #d4dfeb !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > strong,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > strong,
+body.sgl-dark-active .gestao-main .sgl-metric-card__content > strong,
+body.sgl-dark-active .solicitante-main .sgl-metric-card__content > strong {
+  margin-top: 10px !important;
+  font-size: 28px !important;
+  line-height: 1.1 !important;
+  color: #f3f7fc !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > small,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:not(.sgl-metric-card--icon) > small,
+body.sgl-dark-active .gestao-main .sgl-metric-card__content > em,
+body.sgl-dark-active .solicitante-main .sgl-metric-card__content > em {
+  margin-top: 6px !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+  color: #aebed1 !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card--success,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card--success { border-color: #30455f !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card--warning,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card--warning { border-color: #30455f !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card--info,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card--info { border-color: #30455f !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card--danger,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card--danger { border-color: #30455f !important; }
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success::before,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success::before { background: #54c785 !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning::before,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning::before { background: #e9bd4d !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info::before,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info::before { background: #70a5ed !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger::before,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger::before { background: #ef7782 !important; }
+
+body.sgl-dark-active .gestao-main .sgl-metric-card--success .sgl-metric-card__icon,
+body.sgl-dark-active .solicitante-main .sgl-metric-card--success .sgl-metric-card__icon { background: #173328 !important; color: #70d39b !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-card--warning .sgl-metric-card__icon,
+body.sgl-dark-active .solicitante-main .sgl-metric-card--warning .sgl-metric-card__icon { background: #302716 !important; color: #efc45e !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-card--info .sgl-metric-card__icon,
+body.sgl-dark-active .solicitante-main .sgl-metric-card--info .sgl-metric-card__icon { background: #183553 !important; color: #8ab7ff !important; }
+body.sgl-dark-active .gestao-main .sgl-metric-card--danger .sgl-metric-card__icon,
+body.sgl-dark-active .solicitante-main .sgl-metric-card--danger .sgl-metric-card__icon { background: #321923 !important; color: #ff8e9b !important; }
+
+body.sgl-dark-active .gestao-main .sgl-metric-grid > .sgl-metric-card--icon,
+body.sgl-dark-active .solicitante-main .sgl-metric-grid > .sgl-metric-card--icon {
+  grid-template-columns: 44px minmax(0, 1fr) !important;
+  gap: 12px !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-card__content > strong,
+body.sgl-dark-active .solicitante-main .sgl-metric-card__content > strong {
+  margin-top: 0 !important;
+}
+
+body.sgl-dark-active .gestao-main .sgl-metric-card__content > em,
+body.sgl-dark-active .solicitante-main .sgl-metric-card__content > em {
+  margin-top: 2px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:hover,
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard:hover {
+    transform: translateY(-2px) !important;
+    border-color: #6e7e93 !important;
+    background: #192536 !important;
+  }
+
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover,
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--success:hover {
+    border-color: #3f9367 !important;
+    background: #173328 !important;
+  }
+
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover,
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--warning:hover {
+    border-color: #b08a2d !important;
+    background: #302716 !important;
+  }
+
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover,
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--info:hover {
+    border-color: #568ccb !important;
+    background: #183553 !important;
+  }
+
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover,
+  body.sgl-dark-active .gestao-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover,
+  body.sgl-dark-active .solicitante-main .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard.sgl-metric-card--danger:hover {
+    border-color: #a54d5d !important;
+    background: #321923 !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard,
+  .sgl-metric-grid > button.sgl-metric-card.sgl-metric-card--standard,
+  body.sgl-light-active .gestao-main .admin-page .sgl-metric-grid > article.sgl-metric-card.sgl-metric-card--standard { padding: 16px; }
+
+  .sgl-metric-grid > .sgl-metric-card--icon {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .sgl-metric-card__icon { width: 38px; height: 38px; }
+  .sgl-metric-card__icon svg { width: 20px; height: 20px; }
+}

@@ -149,20 +149,20 @@ onMounted(carregar)
       <button class="primary-action" type="button" @click="router.push(rotaNovoResiduo)">+ Informar resíduo</button>
     </header>
 
-    <div class="summary-grid">
-      <article>
+    <div class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard">
         <span>Total informado</span>
         <strong>{{ residuos.length }}</strong>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning">
         <span>Aguardando Gestão</span>
         <strong>{{ residuos.filter((item) => item.status === 'INFORMADO').length }}</strong>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info">
         <span>Em análise</span>
         <strong>{{ residuos.filter((item) => item.status === 'EM_ANALISE').length }}</strong>
       </article>
-      <article>
+      <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
         <span>Concluídos</span>
         <strong>{{ residuos.filter((item) => item.status === 'DESPACHADO').length }}</strong>
       </article>

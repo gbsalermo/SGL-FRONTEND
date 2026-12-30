@@ -596,26 +596,26 @@ onMounted(() => carregarDashboard())
       <span>{{ erro }}</span>
     </div>
 
-    <div class="dashboard-kpis" aria-label="Indicadores principais">
-      <button class="kpi-card kpi-card--blue" type="button" @click="abrir('/pedidos?status=PENDENTE')">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5" /></svg></span>
-        <span><small>Pedidos</small><strong>{{ pedidosPendentes.length }}</strong><em>Aguardando aprovação · {{ pedidosAguardandoEntrega.length }} entrega(s) pendente(s)</em></span>
+    <div class="dashboard-kpis sgl-metric-grid" aria-label="Indicadores principais">
+      <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--info" type="button" @click="abrir('/pedidos?status=PENDENTE')">
+        <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5" /></svg></span>
+        <span class="sgl-metric-card__content"><small>Pedidos</small><strong>{{ pedidosPendentes.length }}</strong><em>Aguardando aprovação · {{ pedidosAguardandoEntrega.length }} entrega(s) pendente(s)</em></span>
       </button>
-      <button class="kpi-card kpi-card--red" type="button" @click="abrir('/pedidos?status=PENDENTE&urgencia=URGENTE')">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg></span>
-        <span><small>Urgentes</small><strong>{{ pedidosUrgentes.length }}</strong><em>Requerem prioridade</em></span>
+      <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--danger" type="button" @click="abrir('/pedidos?status=PENDENTE&urgencia=URGENTE')">
+        <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg></span>
+        <span class="sgl-metric-card__content"><small>Urgentes</small><strong>{{ pedidosUrgentes.length }}</strong><em>Requerem prioridade</em></span>
       </button>
-      <button class="kpi-card kpi-card--orange" type="button" @click="abrir('/estoque?situacao=BAIXO')">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg></span>
-        <span><small>Baixo estoque</small><strong>{{ estoquesBaixos.length }}</strong><em>Itens abaixo do mínimo</em></span>
+      <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--warning" type="button" @click="abrir('/estoque?situacao=BAIXO')">
+        <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /></svg></span>
+        <span class="sgl-metric-card__content"><small>Baixo estoque</small><strong>{{ estoquesBaixos.length }}</strong><em>Itens abaixo do mínimo</em></span>
       </button>
-      <button class="kpi-card kpi-card--purple" type="button" @click="abrir('/residuos')">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3M8 14h8" /></svg></span>
-        <span><small>Resíduos a analisar</small><strong>{{ residuosPendentesAnalise.length }}</strong><em>Pendentes ou em análise</em></span>
+      <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--info" type="button" @click="abrir('/residuos')">
+        <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 17l-5-9V3M8 14h8" /></svg></span>
+        <span class="sgl-metric-card__content"><small>Resíduos a analisar</small><strong>{{ residuosPendentesAnalise.length }}</strong><em>Pendentes ou em análise</em></span>
       </button>
-      <button class="kpi-card kpi-card--amber" type="button" @click="abrir('/estoque/lotes-vencendo')">
-        <span class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M8 14h3M13 14h3" /></svg></span>
-        <span><small>Vencendo em 30 dias</small><strong>{{ lotesVencendo30Dias.length }}</strong><em>{{ lotesVencidos.length }} lote(s) já vencido(s)</em></span>
+      <button class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--interactive sgl-metric-card--icon sgl-metric-card--warning" type="button" @click="abrir('/estoque/lotes-vencendo')">
+        <span class="sgl-metric-card__icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16M8 14h3M13 14h3" /></svg></span>
+        <span class="sgl-metric-card__content"><small>Vencendo em 30 dias</small><strong>{{ lotesVencendo30Dias.length }}</strong><em>{{ lotesVencidos.length }} lote(s) já vencido(s)</em></span>
       </button>
     </div>
 
@@ -902,66 +902,6 @@ onMounted(() => carregarDashboard())
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 12px;
 }
-.kpi-card {
-  min-width: 0;
-  min-height: 102px;
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid var(--sgl-border);
-  border-radius: 9px;
-  background: var(--sgl-surface);
-  color: var(--sgl-text);
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-}
-.kpi-card:hover {
-  transform: translateY(-4px);
-  border-color: #9fb6d8;
-  background: #fbfdff;
-  box-shadow: 0 12px 26px rgb(13 43 94 / 16%);
-}
-.kpi-card > span:last-child { min-width: 0; display: grid; }
-.kpi-card small { color: #46566e; font-size: 11px; font-weight: 700; }
-.kpi-card strong { margin-top: 2px; color: #111a2f; font-size: 24px; line-height: 1; }
-.kpi-card em {
-  margin-top: 8px;
-  overflow: hidden;
-  color: var(--sgl-text-muted);
-  font-size: 9.5px;
-  font-style: normal;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.kpi-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-}
-.kpi-icon svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.kpi-card--blue .kpi-icon { background: #edf4ff; color: #1e5bc8; }
-.kpi-card--red .kpi-icon { background: #fff0f0; color: #e43131; }
-.kpi-card--orange .kpi-icon { background: #fff4e7; color: #ed7b13; }
-.kpi-card--purple .kpi-icon { background: #f3efff; color: #7347dd; }
-.kpi-card--amber .kpi-icon { background: #fff6e7; color: #e58b16; }
-.kpi-card--red { border-color: #f1cccc; }
-.kpi-card--orange,
-.kpi-card--amber { border-color: #f1ddbb; }
-
 .dashboard-content-grid {
   min-width: 0;
   display: grid;

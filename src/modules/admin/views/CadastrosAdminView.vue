@@ -805,13 +805,13 @@ onMounted(() => {
       </div>
     </header>
 
-    <section class="summary-grid">
-      <article><span>Laboratórios ativos</span><strong>{{ resumo.laboratorios }}</strong></article>
-      <article><span>Projetos ativos</span><strong>{{ resumo.projetos }}</strong></article>
-      <article><span>Produtos ativos</span><strong>{{ resumo.produtos }}</strong></article>
-      <article><span>Classes ativas</span><strong>{{ resumo.classesResiduo }}</strong></article>
-      <article><span>Locais ativos</span><strong>{{ resumo.locaisArmazenamento }}</strong></article>
-      <article><span>Usuários ativos</span><strong>{{ resumo.usuarios }}</strong><small>vindos do cadastro institucional</small></article>
+    <section class="summary-grid sgl-metric-grid">
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Laboratórios ativos</span><strong>{{ resumo.laboratorios }}</strong></article>
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Projetos ativos</span><strong>{{ resumo.projetos }}</strong></article>
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Produtos ativos</span><strong>{{ resumo.produtos }}</strong></article>
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Classes ativas</span><strong>{{ resumo.classesResiduo }}</strong></article>
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Locais ativos</span><strong>{{ resumo.locaisArmazenamento }}</strong></article>
+      <article class="sgl-metric-card sgl-metric-card--standard"><span>Usuários ativos</span><strong>{{ resumo.usuarios }}</strong><small>vindos do cadastro institucional</small></article>
     </section>
 
     <div class="scope-note">

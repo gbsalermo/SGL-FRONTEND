@@ -157,15 +157,15 @@ onMounted(async () => {
     <div v-if="erro" class="feedback">{{ erro }}</div>
 
     <template v-if="resultado">
-      <section class="summary-grid">
-        <article><span>Total</span><strong>{{ resultado.total }}</strong></article>
-        <article><span>A receber</span><strong>{{ resultado.informados }}</strong></article>
-        <article><span>Em análise</span><strong>{{ resultado.emAnalise }}</strong></article>
-        <article><span>Liberados</span><strong>{{ resultado.liberados }}</strong></article>
-        <article><span>Armazenados</span><strong>{{ resultado.armazenados }}</strong></article>
-        <article><span>Despachados</span><strong>{{ resultado.despachados }}</strong></article>
-        <article><span>Cancelados</span><strong>{{ resultado.cancelados }}</strong></article>
-        <article><span>Alto risco</span><strong>{{ resultado.altoRisco }}</strong></article>
+      <section class="summary-grid sgl-metric-grid">
+        <article class="sgl-metric-card sgl-metric-card--standard"><span>Total</span><strong>{{ resultado.total }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--warning"><span>A receber</span><strong>{{ resultado.informados }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Em análise</span><strong>{{ resultado.emAnalise }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Liberados</span><strong>{{ resultado.liberados }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info"><span>Armazenados</span><strong>{{ resultado.armazenados }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success"><span>Despachados</span><strong>{{ resultado.despachados }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--danger"><span>Cancelados</span><strong>{{ resultado.cancelados }}</strong></article>
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--danger"><span>Alto risco</span><strong>{{ resultado.altoRisco }}</strong></article>
       </section>
 
       <section class="result-card">

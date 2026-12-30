@@ -293,28 +293,28 @@ onMounted(async () => {
     </p>
 
     <template v-else-if="laboratorioId">
-      <section v-if="!carregando" class="equipamentos__resumo" aria-label="Resumo dos equipamentos">
-        <article class="equipamentos__indicador">
+      <section v-if="!carregando" class="equipamentos__resumo sgl-metric-grid" aria-label="Resumo dos equipamentos">
+        <article class="sgl-metric-card sgl-metric-card--standard">
           <span>Total de equipamentos</span>
           <strong>{{ equipamentos.length }}</strong>
           <small>neste laboratório</small>
         </article>
-        <article class="equipamentos__indicador">
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--success">
           <span>Em uso</span>
           <strong>{{ totalEmUso }}</strong>
           <small>em operação</small>
         </article>
-        <article class="equipamentos__indicador">
+        <article class="sgl-metric-card sgl-metric-card--standard" :class="{ 'sgl-metric-card--warning': totalManutencao > 0 }">
           <span>Em manutenção</span>
           <strong>{{ totalManutencao }}</strong>
           <small>com acompanhamento</small>
         </article>
-        <article class="equipamentos__indicador">
+        <article class="sgl-metric-card sgl-metric-card--standard sgl-metric-card--info">
           <span>Liberados para reserva</span>
           <strong>{{ totalReservaveis }}</strong>
           <small>configurados para uso</small>
         </article>
-        <article class="equipamentos__indicador">
+        <article class="sgl-metric-card sgl-metric-card--standard" :class="{ 'sgl-metric-card--danger': totalInativos > 0 }">
           <span>Inativos</span>
           <strong>{{ totalInativos }}</strong>
           <small>baixados ou indisponíveis</small>
@@ -460,11 +460,6 @@ onMounted(async () => {
 .equipamentos__campo select, .equipamentos__busca input { min-width: 0; max-width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; font-weight: 400; }
 .equipamentos__cabecalho .equipamentos__campo { min-width: min(300px, 100%); }
 .equipamentos__resumo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.equipamentos__indicador { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); box-shadow: 0 6px 18px rgb(15 37 71 / 5%); transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease; }
-.equipamentos__indicador:hover { transform: translateY(-3px); border-color: #b9cce9; box-shadow: 0 13px 26px rgb(15 37 71 / 10%); }
-.equipamentos__indicador span { color: var(--sgl-text-muted); font-size: 13px; font-weight: 600; }
-.equipamentos__indicador strong { color: var(--sgl-text); font-size: 26px; line-height: 1; }
-.equipamentos__indicador small { color: var(--sgl-text-muted); font-size: 12px; }
 .equipamentos__painel { overflow: hidden; border: 1px solid var(--sgl-border); border-radius: 12px; background: var(--sgl-surface); }
 .equipamentos__painel-cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--sgl-border); }
 .equipamentos__painel-cabecalho h2 { margin: 0; color: var(--sgl-text); font-size: 18px; }
@@ -511,8 +506,6 @@ onMounted(async () => {
 @media (max-width: 680px) {
   .equipamentos__cabecalho h1 { font-size: 24px; }
   .equipamentos__resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .equipamentos__indicador { padding: 12px; }
-  .equipamentos__indicador strong { font-size: 22px; }
   .equipamentos__filtros { grid-template-columns: 1fr; padding: 12px; }
   .equipamentos__lista { gap: 10px; padding: 10px; }
   .equipamentos__painel-cabecalho { align-items: stretch; padding: 14px 12px; }
