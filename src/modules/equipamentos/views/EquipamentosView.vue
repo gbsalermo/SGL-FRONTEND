@@ -351,7 +351,11 @@ onMounted(async () => {
       <p v-if="carregando" class="equipamentos__estado">Carregando equipamentos...</p>
 
       <div v-else-if="semNenhum" class="equipamentos__estado" data-test="estado-vazio">
-        <span class="equipamentos__estado-icone" aria-hidden="true">▱</span>
+        <span class="equipamentos__estado-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z" />
+          </svg>
+        </span>
         <p>Este laboratório ainda não tem equipamentos cadastrados.</p>
       </div>
 
@@ -456,7 +460,8 @@ onMounted(async () => {
 .equipamentos__campo select, .equipamentos__busca input { min-width: 0; max-width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--sgl-border-strong); border-radius: 8px; background: var(--sgl-surface); color: var(--sgl-text); font: inherit; font-weight: 400; }
 .equipamentos__cabecalho .equipamentos__campo { min-width: min(300px, 100%); }
 .equipamentos__resumo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.equipamentos__indicador { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); }
+.equipamentos__indicador { display: grid; gap: 7px; padding: 16px; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); box-shadow: 0 6px 18px rgb(15 37 71 / 5%); transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease; }
+.equipamentos__indicador:hover { transform: translateY(-3px); border-color: #b9cce9; box-shadow: 0 13px 26px rgb(15 37 71 / 10%); }
 .equipamentos__indicador span { color: var(--sgl-text-muted); font-size: 13px; font-weight: 600; }
 .equipamentos__indicador strong { color: var(--sgl-text); font-size: 26px; line-height: 1; }
 .equipamentos__indicador small { color: var(--sgl-text-muted); font-size: 12px; }
@@ -465,9 +470,9 @@ onMounted(async () => {
 .equipamentos__painel-cabecalho h2 { margin: 0; color: var(--sgl-text); font-size: 18px; }
 .equipamentos__painel-cabecalho p { margin: 4px 0 0; color: var(--sgl-text-muted); font-size: 13px; }
 .equipamentos__filtros { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px); gap: 12px; padding: 14px 20px; background: var(--sgl-surface-subtle, var(--sgl-background)); }
-.equipamentos__lista { display: grid; gap: 0; }
-.equipamento-card { border-bottom: 1px solid var(--sgl-border); }
-.equipamento-card:last-child { border-bottom: 0; }
+.equipamentos__lista { display: grid; gap: 12px; padding: 14px 16px; }
+.equipamento-card { overflow: hidden; border: 1px solid var(--sgl-border); border-radius: 10px; background: var(--sgl-surface); box-shadow: 0 6px 18px rgb(15 37 71 / 5%); transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease; }
+.equipamento-card:hover, .equipamento-card:focus-within { transform: translateY(-3px); border-color: #b9cce9; box-shadow: 0 13px 26px rgb(15 37 71 / 10%); }
 .equipamento-card__principal { display: grid; grid-template-columns: minmax(220px, 1.25fr) minmax(230px, 1fr) auto; align-items: center; gap: 18px; padding: 18px 20px; }
 .equipamento-card__identidade { min-width: 0; }
 .equipamento-card__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
@@ -493,7 +498,8 @@ onMounted(async () => {
 .equipamento-card__carregando { margin: 0; color: var(--sgl-text-muted); font-size: 13px; }
 .equipamentos__estado { display: grid; justify-items: center; gap: 8px; margin: 0; padding: 32px 20px; color: var(--sgl-text-muted); text-align: center; }
 .equipamentos__vazio { padding: 24px; border: 1px dashed var(--sgl-border-strong); border-radius: 10px; color: var(--sgl-text-muted); text-align: center; }
-.equipamentos__estado-icone { color: var(--sgl-primary); font-size: 30px; }
+.equipamentos__estado-icone { width: 56px; height: 56px; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--sgl-primary) 10%, transparent); color: var(--sgl-primary); }
+.equipamentos__estado-icone svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .equipamentos__erro { color: var(--sgl-error); }
 .btn-primario { min-height: 40px; padding: 8px 14px; border: 1px solid var(--sgl-action-primary-border, var(--sgl-primary)); border-radius: 8px; background: var(--sgl-action-primary, var(--sgl-primary)); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 
@@ -508,6 +514,7 @@ onMounted(async () => {
   .equipamentos__indicador { padding: 12px; }
   .equipamentos__indicador strong { font-size: 22px; }
   .equipamentos__filtros { grid-template-columns: 1fr; padding: 12px; }
+  .equipamentos__lista { gap: 10px; padding: 10px; }
   .equipamentos__painel-cabecalho { align-items: stretch; padding: 14px 12px; }
   .equipamentos__painel-cabecalho .btn-primario { width: 100%; }
   .equipamento-card__principal { grid-template-columns: 1fr; gap: 14px; padding: 16px 12px; }
